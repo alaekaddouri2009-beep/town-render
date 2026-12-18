@@ -95,7 +95,7 @@ jobs:
           series="${BLENDER_VERSION%.*}"
           url="https://download.blender.org/release/Blender${series}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
           echo "Downloading $url"
-          curl -fL "$url" -o /tmp/blender.tar.xz
+          curl -fL --retry 6 --retry-delay 10 --retry-all-errors "$url" -o /tmp/blender.tar.xz || curl -fL --retry 6 --retry-delay 10 --retry-all-errors "https://mirrors.ocf.berkeley.edu/blender/release/Blender${series}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
           sudo mkdir -p /opt/blender
           sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
           /opt/blender/blender --version
