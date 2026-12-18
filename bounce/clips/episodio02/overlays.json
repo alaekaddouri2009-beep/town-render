@@ -1,0 +1,92 @@
+[
+ {
+  "beat": 0,
+  "word": 6,
+  "dur": 1.6,
+  "kind": "titular",
+  "text": "¡MENTIRA = VUELO!",
+  "color": "FFD400"
+ },
+ {
+  "beat": 1,
+  "word": 12,
+  "dur": 1.2,
+  "kind": "titular",
+  "text": "¡PUM!",
+  "color": "FF5252"
+ },
+ {
+  "beat": 2,
+  "word": 5,
+  "dur": 1.6,
+  "kind": "titular",
+  "text": "20 AÑOS",
+  "color": "FFD400"
+ },
+ {
+  "beat": 4,
+  "word": 13,
+  "dur": 2.4,
+  "kind": "titular",
+  "text": "EL SIN VUELO",
+  "color": "FFD400"
+ },
+ {
+  "beat": 4,
+  "word": 2,
+  "dur": 2.0,
+  "kind": "caja",
+  "text": "@nico",
+  "x": 0.5
+ },
+ {
+  "beat": 9,
+  "word": 13,
+  "dur": 2.2,
+  "kind": "titular",
+  "text": "12:00",
+  "color": "FF5252"
+ },
+ {
+  "beat": 10,
+  "word": 13,
+  "dur": 2.0,
+  "kind": "titular",
+  "text": "10 MINUTOS",
+  "color": "FF5252"
+ },
+ {
+  "beat": 12,
+  "word": 2,
+  "dur": 2.0,
+  "kind": "caja",
+  "text": "@conserje",
+  "x": 0.5
+ },
+ {
+  "beat": 13,
+  "word": 0,
+  "dur": 1.4,
+  "kind": "titular",
+  "text": "¡PUM!",
+  "color": "FF5252",
+  "fx": "punch"
+ },
+ {
+  "beat": 14,
+  "word": 4,
+  "dur": 1.8,
+  "kind": "titular",
+  "text": "¡DING DING DING!",
+  "color": "69F0AE",
+  "fx": "flash"
+ },
+ {
+  "beat": 17,
+  "word": 16,
+  "dur": 2.6,
+  "kind": "titular",
+  "text": "CONTINUARÁ...",
+  "color": "FF80AB"
+ }
+]

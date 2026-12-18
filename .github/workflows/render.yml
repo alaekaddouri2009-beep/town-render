@@ -14,7 +14,7 @@ on:
       clip:
         description: "Clip folder"
         required: true
-        default: "bounce/clips/episodio01"
+        default: "bounce/clips/episodio02"
       res:
         description: "Render resolution (scaled to 1080x1920 at assemble)"
         required: true
@@ -26,11 +26,11 @@ on:
       speed:
         description: "Final playback speed multiplier"
         required: true
-        default: "1.0"
+        default: "1.12"
       output:
         description: "Final mp4 name"
         required: true
-        default: "episodio-01.mp4"
+        default: "episodio-02.mp4"
 
 permissions:
   contents: read
@@ -57,7 +57,7 @@ jobs:
           print("segments=" + json.dumps(list(range(n))))
           PY
         env:
-          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
 
   render:
     needs: prepare
@@ -107,7 +107,7 @@ jobs:
         env:
           BLENDER: /opt/blender/blender
           SEG: ${{ matrix.seg }}
-          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
         run: |
           xvfb-run -a python bounce/run.py "$CLIP/story.py" \
             --fps 24 --res "${{ inputs.res || '540x960' }}" --samples "${{ inputs.samples || '1' }}" \
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: seg-${{ matrix.seg }}
-          path: ${{ inputs.clip || 'bounce/clips/episodio01' }}/segs/${{ matrix.seg }}
+          path: ${{ inputs.clip || 'bounce/clips/episodio02' }}/segs/${{ matrix.seg }}
           if-no-files-found: error
           retention-days: 7
 
@@ -149,7 +149,7 @@ jobs:
 
       - name: Restore segment folders
         env:
-          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
         run: |
           mkdir -p "$CLIP/segs"
           for d in artifacts/seg-*; do
@@ -161,29 +161,37 @@ jobs:
 
       - name: Join frames + captions + audio mix + encode
         env:
-          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
         run: |
           python bounce/tools/story_render.py "$CLIP" --only-post \
             --res "${{ inputs.res || '540x960' }}" --samples "${{ inputs.samples || '1' }}" \
-            --speed "${{ inputs.speed || '1.0' }}"
+            --speed "${{ inputs.speed || '1.12' }}"
+
+      - name: Overlay post (titulares, cajas, frase karaoke, fx)
+        env:
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
+        run: |
+          sudo apt-get install -y -qq libass9 || true
+          python bounce/tools/overlay_post.py "$CLIP" --speed "${{ inputs.speed || '1.12' }}"
 
       - name: Scale to 1080x1920
         env:
-          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio02' }}
         run: |
-          ffmpeg -y -v error -i "$CLIP/out.mp4" \
+          SRC="$CLIP/out.mp4"; [ -f "$CLIP/out_overlay.mp4" ] && SRC="$CLIP/out_overlay.mp4"
+          ffmpeg -y -v error -i "$SRC" \
             -vf scale=1080:1920:flags=lanczos \
             -c:v libx264 -crf 18 -pix_fmt yuv420p -r 30 -c:a aac \
-            "${{ inputs.output || 'episodio-01.mp4' }}"
+            "${{ inputs.output || 'episodio-02.mp4' }}"
           ffprobe -v error -show_entries stream=width,height,r_frame_rate \
             -show_entries format=duration -of default=noprint_wrappers=1 \
-            "${{ inputs.output || 'episodio-01.mp4' }}"
+            "${{ inputs.output || 'episodio-02.mp4' }}"
 
       - uses: actions/upload-artifact@v4
         with:
           name: episodio
           path: |
-            ${{ inputs.output || 'episodio-01.mp4' }}
-            ${{ inputs.clip || 'bounce/clips/episodio01' }}/out.mp4
+            ${{ inputs.output || 'episodio-02.mp4' }}
+            ${{ inputs.clip || 'bounce/clips/episodio02' }}/out.mp4
           if-no-files-found: error
           retention-days: 30

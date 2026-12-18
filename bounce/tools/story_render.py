@@ -110,6 +110,8 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
+if os.path.exists(os.path.join(clip, "no_word_captions")):
+    words = []  # phrase captions come from overlay_post instead
 for k, w in enumerate(words):
     t0 = times[k][0]
     t1 = times[k + 1][0] if k + 1 < len(words) else tm["duration"]

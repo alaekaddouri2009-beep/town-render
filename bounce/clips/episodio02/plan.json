@@ -1,0 +1,1001 @@
+{
+ "cast": {
+  "nico": "ben",
+  "mia": "mia",
+  "leo": "red",
+  "alcalde": "mayor",
+  "abuela": "grandma",
+  "profe": "teacher",
+  "panadero": "pizza_guy",
+  "conserje": "gary"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, si dices una mentira, sales volando hacia atrás.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -4,
+     0.5,
+     0
+    ],
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "fall_back",
+     "at": "w8"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w6",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Verás. El panadero dijo: mi pan es el más fresco del mundo. ¡Pum! Directo a la fuente.",
+   "set": "park",
+   "place": {
+    "panadero": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "panadero",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "panadero",
+     "do": "fall_back",
+     "at": "w12"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "shock",
+     "at": "w13"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w12",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "La abuela juró que tenía veinte años. Voló por encima del parque saludando como una reina.",
+   "set": "park",
+   "place": {
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     -4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "abuela",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "jump",
+     "dx": 0,
+     "dy": -3,
+     "height": 2.2,
+     "at": "w7"
+    },
+    {
+     "who": "abuela",
+     "do": "wave",
+     "at": "w11"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w7",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Y el profesor dijo que nunca ponía deberes. Aterrizó en la cafetería, dentro de la sopa.",
+   "set": "cafeteria",
+   "place": {
+    "profe": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     -4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "profe",
+     "do": "point",
+     "xy": [
+      0,
+      -6
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "profe",
+     "do": "fall_back",
+     "at": "w8"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w11"
+    },
+    {
+     "who": "nico",
+     "do": "hop",
+     "at": "w12"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w8",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "¿Yo? Soy Nico. Y yo no puedo mentir. Ni una mentirita. Me llaman el Sin Vuelo.",
+   "set": "school_front",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "at": "w13"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w14"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "sad",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w13",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Intenté decir que había hecho los deberes. Mi boca soltó la verdad sola: están sin hacer.",
+   "set": "bedroom",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "worried",
+     "at": "w1"
+    },
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "hands_on_head",
+     "at": "w11"
+    },
+    {
+     "who": "nico",
+     "do": "fall",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Intenté decir que la sopa de Mia estaba rica. Dije: sabe a calcetín mojado. Mia no me habló en dos días.",
+   "set": "cafeteria",
+   "place": {
+    "nico": [
+     -2.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     2.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "worried",
+     "at": "w8"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "angry",
+     "at": "w12"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w15"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "sad",
+     "at": "w17"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Intenté esconder que rompí la ventana del gimnasio. Grité la verdad delante de todo el colegio.",
+   "set": "school_hall",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -5,
+     0.5,
+     0
+    ],
+    "mia": [
+     5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w11"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "sad",
+     "at": "w13"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w8",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Todos se reían de mí. En un pueblo que vuela, el único que camina es el raro.",
+   "set": "school_front",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -5,
+     0.5,
+     0
+    ],
+    "mia": [
+     5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "nico",
+     "do": "walk",
+     "to": [
+      0,
+      3.5
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "sad",
+     "at": "w12"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "Pero el viernes desapareció la campana de oro del colegio. Y a las doce en punto, el alcalde cerraría el pueblo entero.",
+   "set": "school_front",
+   "place": {
+    "alcalde": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "point",
+     "xy": [
+      0,
+      -6
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "alcalde",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w14"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "worried",
+     "at": "w17"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w13",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Todos miraron a Nico. El que no miente seguro que esconde algo, dijeron. Quedaban diez minutos.",
+   "set": "school_front",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     0,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    },
+    {
+     "who": "nico",
+     "do": "look",
+     "turn": -40,
+     "at": "w13"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ]
+  },
+  {
+   "text": "El alcalde preguntó uno por uno: ¿robaste tú la campana? Y cada mentira sonaba igual: ¡pum, pum, pum!",
+   "set": "school_front",
+   "place": {
+    "alcalde": [
+     -4,
+     0.5,
+     0
+    ],
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "point",
+     "xy": [
+      0,
+      0.5
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w14"
+    },
+    {
+     "who": "mia",
+     "do": "fall_back",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w14",
+     0.8
+    ],
+    [
+     "boing",
+     "w15",
+     0.8
+    ],
+    [
+     "boing",
+     "w16",
+     0.9
+    ]
+   ]
+  },
+  {
+   "text": "Entonces llegó el conserje, sonriendo demasiado. Yo no he tocado esa campana en mi vida.",
+   "set": "school_front",
+   "place": {
+    "conserje": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "conserje",
+     "do": "walk",
+     "to": [
+      0,
+      2.5
+     ],
+     "at": "w2"
+    },
+    {
+     "who": "conserje",
+     "do": "wave",
+     "at": "w7"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ]
+  },
+  {
+   "text": "¡Pum! Salió volando tan lejos que aterrizó justo encima de la campana, escondida en el tejado.",
+   "set": "school_front",
+   "place": {
+    "conserje": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "conserje",
+     "do": "fall_back",
+     "at": "w0"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w0",
+     1.0
+    ],
+    [
+     "whoosh",
+     "w1",
+     0.7
+    ],
+    [
+     "sparkle",
+     "w11",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "La campana sonó sola: ¡ding, ding, ding! Y todo el pueblo aterrizó a la vez.",
+   "set": "school_front",
+   "place": {
+    "nico": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     0,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nico",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.4,
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.2,
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.2,
+     "at": "w7"
+    },
+    {
+     "who": "alcalde",
+     "do": "hop",
+     "at": "w11"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w4",
+     0.8
+    ],
+    [
+     "ding",
+     "w5",
+     0.8
+    ],
+    [
+     "ding",
+     "w6",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "El alcalde me puso una medalla. Nico, tu verdad nos salvó. Por primera vez, nadie se rió.",
+   "set": "school_front",
+   "place": {
+    "alcalde": [
+     -2.5,
+     0.5,
+     0
+    ],
+    "nico": [
+     2.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     5.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "nico",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.5,
+     "at": "w8"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w12"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "joy",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "En este pueblo, si mientes, vuelas. Y yo sigo caminando. Pero ahora camino delante.",
+   "set": "school_front",
+   "place": {
+    "nico": [
+     0,
+     -2,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w4"
+    },
+    {
+     "who": "nico",
+     "do": "run",
+     "to": [
+      0,
+      4
+     ],
+     "at": "w8"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w12"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w4",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w9",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Mañana Mia me pedirá que mienta para salvarla. ¿Qué haré si la verdad la pone en peligro? Continuará.",
+   "set": "park",
+   "place": {
+    "nico": [
+     -2.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     2.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "worried",
+     "at": "w3"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "worried",
+     "at": "w9"
+    },
+    {
+     "who": "nico",
+     "do": "look",
+     "turn": 40,
+     "at": "w14"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}
