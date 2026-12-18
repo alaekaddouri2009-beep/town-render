@@ -54,3 +54,19 @@ bounce/clips/episodio02/audio/vo_raw.wav
 bounce/clips/episodio02/audio/mix.wav
 bounce/clips/episodio02/audio/final_audio.wav
 bounce/clips/episodio02/audio/beats/
+
+# episodio01r inputs DO go to the repo; rendered frames/post outputs do not
+!bounce/clips/episodio01r/
+!bounce/clips/episodio01r/**
+bounce/clips/episodio01r/segs/
+bounce/clips/episodio01r/frames/
+bounce/clips/episodio01r/__pycache__/
+bounce/clips/episodio01r/out.mp4
+bounce/clips/episodio01r/out_overlay.mp4
+bounce/clips/episodio01r/silent.mp4
+bounce/clips/episodio01r/sfx.json
+bounce/clips/episodio01r/amb.json
+bounce/clips/episodio01r/overlay.ass
+bounce/clips/episodio01r/audio/vo_raw.wav
+bounce/clips/episodio01r/audio/mix.wav
+bounce/clips/episodio01r/audio/final_audio.wav

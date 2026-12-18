@@ -1,0 +1,124 @@
+[
+ {
+  "beat": 0,
+  "word": 9,
+  "dur": 1.8,
+  "kind": "titular",
+  "text": "¡GRITA SU NOMBRE!",
+  "color": "FFD400"
+ },
+ {
+  "beat": 1,
+  "word": 4,
+  "dur": 1.4,
+  "kind": "titular",
+  "text": "¡ABUELA ROSA!",
+  "color": "69F0AE"
+ },
+ {
+  "beat": 3,
+  "word": 3,
+  "dur": 1.4,
+  "kind": "titular",
+  "text": "¡LEO!",
+  "color": "FF80AB"
+ },
+ {
+  "beat": 4,
+  "word": 14,
+  "dur": 2.4,
+  "kind": "titular",
+  "text": "EL SIN CRUSH",
+  "color": "FFD400"
+ },
+ {
+  "beat": 4,
+  "word": 2,
+  "dur": 2.0,
+  "kind": "caja",
+  "text": "@leo",
+  "x": 0.5
+ },
+ {
+  "beat": 5,
+  "word": 9,
+  "dur": 1.2,
+  "kind": "titular",
+  "text": "¡NADA!",
+  "color": "FF5252"
+ },
+ {
+  "beat": 6,
+  "word": 7,
+  "dur": 1.2,
+  "kind": "titular",
+  "text": "¡NADA!",
+  "color": "FF5252"
+ },
+ {
+  "beat": 7,
+  "word": 8,
+  "dur": 1.4,
+  "kind": "titular",
+  "text": "¡NADA!",
+  "color": "FF5252"
+ },
+ {
+  "beat": 9,
+  "word": 7,
+  "dur": 2.0,
+  "kind": "titular",
+  "text": "12:00",
+  "color": "FF5252"
+ },
+ {
+  "beat": 10,
+  "word": 1,
+  "dur": 2.0,
+  "kind": "titular",
+  "text": "10 MINUTOS",
+  "color": "FF5252"
+ },
+ {
+  "beat": 11,
+  "word": 17,
+  "dur": 1.4,
+  "kind": "titular",
+  "text": "¡PUM PUM PUM!",
+  "color": "FF80AB"
+ },
+ {
+  "beat": 13,
+  "word": 10,
+  "dur": 1.8,
+  "kind": "titular",
+  "text": "¡MIA!",
+  "color": "FF80AB",
+  "fx": "punch"
+ },
+ {
+  "beat": 13,
+  "word": 13,
+  "dur": 1.8,
+  "kind": "titular",
+  "text": "¡LA ESTRELLA!",
+  "color": "FFD400",
+  "fx": "flash"
+ },
+ {
+  "beat": 16,
+  "word": 9,
+  "dur": 2.0,
+  "kind": "titular",
+  "text": "¿QUIÉN ES?",
+  "color": "FF5252"
+ },
+ {
+  "beat": 17,
+  "word": 0,
+  "dur": 2.6,
+  "kind": "titular",
+  "text": "CONTINUARÁ...",
+  "color": "FF80AB"
+ }
+]

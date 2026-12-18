@@ -1,0 +1,1193 @@
+{
+ "cast": {
+  "leo": "red",
+  "mia": "mia",
+  "holly": "holly",
+  "panadero": "pizza_guy",
+  "abuela": "grandma",
+  "alcalde": "mayor",
+  "santa": "santa"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, el árbol de Navidad solo se enciende si gritas el nombre de tu crush.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     -3,
+     0.5,
+     0
+    ],
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "holly": [
+     3,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      -14,
+      -8
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w11"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w16",
+     "face": "worried"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w9",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Verás. El panadero gritó: ¡Abuela Rosa! Y una rama entera se encendió de golpe.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "panadero": [
+     0,
+     0.5,
+     0
+    ],
+    "abuela": [
+     4.5,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "panadero",
+     "do": "pose",
+     "at": "w3",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "abuela",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "panadero",
+     "do": "jump",
+     "at": "w11",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.4
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w13",
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w11",
+     0.8
+    ],
+    [
+     "ding",
+     "w13",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "La abuela gritó: ¡Panadero! Y otra rama brilló mientras bailaba en la nieve con su bastón.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "panadero": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "leo": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "abuela",
+     "do": "pose",
+     "at": "w2",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "panadero",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "abuela",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "abuela",
+     "do": "hop",
+     "at": "w12"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w15",
+     "face": "confused"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w7",
+     0.8
+    ],
+    [
+     "ding",
+     "w12",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Y Mia gritó: ¡Leo! Una luz rosa parpadeó en lo alto, pero Leo miró al suelo.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4,
+     0.5,
+     0
+    ],
+    "holly": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "jump",
+     "at": "w2",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.5
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w13",
+     "turn": -40
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w15",
+     "face": "sad"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w7",
+     0.7
+    ],
+    [
+     "ding",
+     "w6",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "¿Yo? Soy Leo. Y yo no tengo crush. Ni uno solo. Me llaman el Sin Crush.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "holly": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w12",
+     "xy": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w14"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w15",
+     "face": "sad"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w14",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Intenté gritar el nombre de mi perro: ¡Toby! Clic... Nada. Ni una lucecita triste.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    1,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "at": "w7",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.3
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w8",
+     "face": "confused"
+    },
+    {
+     "who": "leo",
+     "do": "fall",
+     "at": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w8",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Intenté gritar mi comida favorita: ¡Pizza! Clic... Nada. El árbol hasta pareció reírse de mí.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "panadero": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      -14,
+      -8
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "at": "w5",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.5
+    },
+    {
+     "who": "panadero",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w7"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6",
+     0.4
+    ],
+    [
+     "boing",
+     "w7",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Intenté con un megáfono gigante: ¡Santa! Clic, clic... Nada. Y Santa se encogió de hombros.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2.5,
+     0.5,
+     0
+    ],
+    "santa": [
+     2.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     5.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "at": "w3",
+     "to": [
+      -2.5,
+      2.5
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "santa",
+     "do": "face",
+     "at": "w6",
+     "face": "confused"
+    },
+    {
+     "who": "leo",
+     "do": "fall",
+     "at": "w8"
+    },
+    {
+     "who": "santa",
+     "do": "wave",
+     "at": "w12"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3",
+     0.5
+    ],
+    [
+     "ding",
+     "w6",
+     0.4
+    ],
+    [
+     "ding",
+     "w7",
+     0.4
+    ]
+   ]
+  },
+  {
+   "text": "Todos tenían su luz menos yo. En un pueblo que brilla, el único apagado era Leo.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     -5,
+     0.5,
+     0
+    ],
+    "holly": [
+     5,
+     0.5,
+     0
+    ],
+    "panadero": [
+     -2.5,
+     -3,
+     0
+    ],
+    "abuela": [
+     2.5,
+     -3,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w0"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "at": "w12",
+     "to": [
+      0,
+      3.5
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w15",
+     "face": "sad"
+    }
+   ]
+  },
+  {
+   "text": "Pero había un problema: si a las doce la estrella no brillaba, Santa no encontraría el pueblo.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "alcalde": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ],
+    "santa": [
+     0,
+     -3.5,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "point",
+     "at": "w7",
+     "xy": [
+      -14,
+      -8
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "santa",
+     "do": "look",
+     "at": "w14",
+     "turn": 40
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w16",
+     "face": "worried"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w7",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Quedaban diez minutos. El alcalde señaló la estrella y gritó: ¡Falta una luz, la de Leo!",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "alcalde": [
+     -3,
+     0.5,
+     0
+    ],
+    "leo": [
+     2,
+     0.5,
+     0
+    ],
+    "mia": [
+     5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "pose",
+     "at": "w1",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "alcalde",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      -14,
+      -8
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w10",
+     "xy": [
+      2,
+      0.5
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w15",
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w1",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Todo el pueblo me miró. Mia me miró más que nadie. Y mi corazón hizo pum, pum, pum.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     -4,
+     0.5,
+     0
+    ],
+    "holly": [
+     4,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     0,
+     -3.5,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "who": "holly",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w15"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w16"
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "at": "w17",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.2
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w15",
+     0.5
+    ],
+    [
+     "ding",
+     "w16",
+     0.6
+    ],
+    [
+     "ding",
+     "w17",
+     0.7
+    ]
+   ]
+  },
+  {
+   "text": "Entonces lo entendí. No era que no tuviera crush. Era que me daba vergüenza decirlo en voz alta.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w2",
+     "turn": 35
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w8",
+     "face": "worried"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w13",
+     "pose": "hands_on_head"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w17",
+     "face": "worried"
+    }
+   ]
+  },
+  {
+   "text": "Respiré, cerré los ojos y grité con todas mis fuerzas: ¡Mia! La estrella explotó en luz dorada.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ],
+    "holly": [
+     -4.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "both_arms_up"
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "at": "w10",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.8
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w13"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w16",
+     "face": "joy"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w5",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w13",
+     1.0
+    ],
+    [
+     "ding",
+     "w16",
+     0.8
+    ]
+   ]
+  },
+  {
+   "text": "El árbol entero brilló de arriba abajo. Santa aterrizó en la plaza y Mia me agarró la mano. Todos gritaron, saltaron y bailaron en la nieve.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2,
+     0.5,
+     0
+    ],
+    "mia": [
+     1.5,
+     0.5,
+     0
+    ],
+    "santa": [
+     5,
+     0.5,
+     0
+    ],
+    "holly": [
+     -5.5,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     -3.5,
+     0
+    ]
+   },
+   "life": [
+    4,
+    2
+   ],
+   "do": [
+    {
+     "who": "holly",
+     "do": "jump",
+     "at": "w3",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.4
+    },
+    {
+     "who": "santa",
+     "do": "drop",
+     "at": "w8",
+     "height": 6
+    },
+    {
+     "who": "mia",
+     "do": "walk",
+     "at": "w15",
+     "to": [
+      -0.5,
+      0.5
+     ]
+    },
+    {
+     "who": "abuela",
+     "do": "hop",
+     "at": "w19"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w20"
+    },
+    {
+     "who": "leo",
+     "do": "jump",
+     "at": "w22",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3",
+     0.8
+    ],
+    [
+     "boing",
+     "w8",
+     0.7
+    ],
+    [
+     "ding",
+     "w25",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "En este pueblo, el árbol se enciende gritando el nombre de tu crush. Y el mío, desde siempre, era Mia. Por primera vez, nadie se rió de mí.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     -2,
+     0.5,
+     0
+    ],
+    "mia": [
+     2,
+     0.5,
+     0
+    ],
+    "holly": [
+     5.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    2,
+    1
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      -14,
+      -8
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w19"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w22",
+     "face": "joy"
+    },
+    {
+     "who": "holly",
+     "do": "wave",
+     "at": "w25"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.6
+    ]
+   ]
+  },
+  {
+   "text": "Pero cuando la estrella se apagó, quedó una luz roja parpadeando justo detrás de mí. Y esa luz se estaba acercando. ¿Quién grita mi nombre en la oscuridad?",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w5",
+     "turn": -45
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "leo",
+     "do": "backwards",
+     "at": "w20",
+     "dist": 2,
+     "dur": 1.2
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "at": "w27",
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w9",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Continuará.",
+   "set": "north_pole",
+   "look": "night",
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     3.5,
+     0.5,
+     0
+    ]
+   },
+   "life": [
+    0,
+    0
+   ],
+   "do": [
+    {
+     "who": "leo",
+     "do": "look",
+     "at": "w0",
+     "turn": -50
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w0",
+     "face": "worried"
+    }
+   ]
+  }
+ ]
+}
