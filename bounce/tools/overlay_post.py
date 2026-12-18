@@ -48,7 +48,11 @@ def build_ass(clip, speed):
     words, times = tm["words"], tm["times"]
     i = 0
     while i < len(words):
-        grp = words[i:i + 5]
+        grp = []
+        for w in words[i:i + 5]:
+            if grp and len(" ".join(grp + [w])) > 24:
+                break
+            grp.append(w)
         t0 = times[i][0] / speed
         t1 = (times[i + len(grp)][0] if i + len(grp) < len(words) else tm["duration"]) / speed
         for j, w in enumerate(grp):

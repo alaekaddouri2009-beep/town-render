@@ -68,6 +68,29 @@
      "w9",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "wide",
+     "height": "high",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "close",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    }
    ]
   },
   {
@@ -134,6 +157,29 @@
      "w13",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "close",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
    ]
   },
   {
@@ -202,6 +248,29 @@
      "w12",
      0.5
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "close",
+     "height": "high",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
    ]
   },
   {
@@ -273,6 +342,29 @@
      "w6",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    }
    ]
   },
   {
@@ -333,6 +425,29 @@
      "w14",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "wide",
+     "height": "high",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
    ]
   },
   {
@@ -388,6 +503,29 @@
      "w8",
      0.4
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
    ]
   },
   {
@@ -461,6 +599,29 @@
      "w7",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "close",
+     "height": "high",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "wide",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    }
    ]
   },
   {
@@ -537,6 +698,29 @@
      "w7",
      0.4
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "wide",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
    ]
   },
   {
@@ -587,18 +771,37 @@
     },
     {
      "who": "leo",
-     "do": "walk",
-     "at": "w12",
-     "to": [
-      0,
-      3.5
-     ]
-    },
-    {
-     "who": "leo",
      "do": "face",
      "at": "w15",
      "face": "sad"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "wide",
+     "height": "high",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
     }
    ]
   },
@@ -667,6 +870,29 @@
      "w7",
      0.7
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    }
    ]
   },
   {
@@ -732,6 +958,29 @@
      "w1",
      0.7
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "close",
+     "height": "high",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "wide",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
    ]
   },
   {
@@ -818,6 +1067,29 @@
      "w17",
      0.7
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "wide",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
    ]
   },
   {
@@ -864,6 +1136,29 @@
      "do": "face",
      "at": "w17",
      "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "wide",
+     "height": "high",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "close",
+     "height": "chest",
+     "az": 30,
+     "follow": true
     }
    ]
   },
@@ -941,6 +1236,29 @@
      "w16",
      0.8
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "close",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
    ]
   },
   {
@@ -1037,6 +1355,43 @@
      "w25",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "close",
+     "height": "high",
+     "az": 30,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w18",
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w24",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
    ]
   },
   {
@@ -1097,6 +1452,43 @@
      "w6",
      0.6
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "wide",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w18",
+     "size": "close",
+     "height": "high",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w24",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
    ]
   },
   {
@@ -1152,6 +1544,43 @@
      "w9",
      0.5
     ]
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "wide",
+     "height": "high",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "size": "close",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w18",
+     "size": "medium",
+     "height": "high",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w24",
+     "size": "wide",
+     "height": "chest",
+     "az": 30,
+     "follow": true
+    }
    ]
   },
   {
@@ -1186,6 +1615,15 @@
      "do": "face",
      "at": "w0",
      "face": "worried"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "size": "medium",
+     "height": "high",
+     "az": 25,
+     "follow": true
     }
    ]
   }
