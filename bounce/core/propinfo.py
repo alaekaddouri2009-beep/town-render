@@ -1,4 +1,4 @@
-﻿"""Prop library metadata (no Blender). The geometry lives in render/proplib.py; this file says how big each prop is,
+"""Prop library metadata (no Blender). The geometry lives in render/proplib.py; this file says how big each prop is,
 whether it can be held, how a hand holds it, and where the furniture surfaces are in each set.
 
 Use in plan.json:

@@ -1,4 +1,4 @@
-﻿"""JUMPING move family: jump, land, hop, tantrum_hops, pop_up.
+"""JUMPING move family: jump, land, hop, tantrum_hops, pop_up.
 
 Timing source: STYLE.md section 3 "Jump", analysis/motion_wQiOezOSMAM_a.md (CAMO jump f1-f17, DAD landing
 f118-f129, RED tantrum hop f80-f89), motion_wQiOezOSMAM_b.md (tantrum jump P3), motion_6Bl1NGISmJQ_a.md

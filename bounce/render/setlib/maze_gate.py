@@ -1,4 +1,4 @@
-﻿"""maze_gate: the town square in front of the maze's great gate (saved set; metadata in maze_gate.json).
+"""maze_gate: the town square in front of the maze's great gate (saved set; metadata in maze_gate.json).
 
 Actors on the town plaza around the origin. Behind them (-y) the maze's outer wall (36 studs tall, y -17..-14) with
 the great gate (x -7..7) between two tall pillars under a stone arch; through the gate a straight hall runs into the

@@ -1,4 +1,4 @@
-﻿"""Place real Roblox models (converted by rbx/model.py) in a Blender scene.
+"""Place real Roblox models (converted by rbx/model.py) in a Blender scene.
 
 place(model_id, loc=(x, y, z), yaw=0, scale=1) -> root object.   Models are in studs, base on z = 0, centred on x/y.
 """

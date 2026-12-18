@@ -1,4 +1,4 @@
-﻿"""maze_exit: outside the maze at sunrise, right by the tiny door (saved set; metadata in maze_exit.json). Dusk look
+"""maze_exit: outside the maze at sunrise, right by the tiny door (saved set; metadata in maze_exit.json). Dusk look
 (it reads as sunrise).
 
 The maze's outer wall (y -11..-8) runs behind the actors with the tiny door at x = 0 (frame on the outside, no

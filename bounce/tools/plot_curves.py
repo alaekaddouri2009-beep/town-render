@@ -1,4 +1,4 @@
-﻿"""Plot every animated channel of every actor (cv2, no matplotlib) so critics can see the easing shapes.
+"""Plot every animated channel of every actor (cv2, no matplotlib) so critics can see the easing shapes.
 One row per channel that moves; x = time (1 px per 1/30 s * scale), labelled ticks every 10 frames.
 Also `plot_ease(path)` draws all ease presets."""
 import math

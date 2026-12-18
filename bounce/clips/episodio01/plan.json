@@ -1,0 +1,356 @@
+{
+ "cast": {
+  "leo": "red",
+  "mia": "mia",
+  "alcalde": "mayor",
+  "santa": "santa",
+  "holly": "holly"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, el árbol de Navidad solo se enciende si gritas el nombre de tu crush.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "leo": [
+     -3,
+     0.5,
+     0
+    ],
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "holly": [
+     3,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w13"
+    },
+    {
+     "who": "holly",
+     "do": "hop",
+     "at": "w15"
+    }
+   ]
+  },
+  {
+   "text": "Leo lo intentó primero, pero le dio vergüenza.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      -6
+     ],
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "worried",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -40,
+     "at": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Gritó el nombre de su perro. Nada.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "leo": [
+     0,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.2,
+     "at": "w0"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "confused",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sad",
+     "at": "w5"
+    }
+   ]
+  },
+  {
+   "text": "Mia gritó «¡Leo!» delante de todos. Nada.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "holly": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "jump",
+     "dx": 0,
+     "dy": 0,
+     "height": 1.4,
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "face": "joy",
+     "at": "w3"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "sad",
+     "at": "w6"
+    }
+   ]
+  },
+  {
+   "text": "El alcalde gritó el nombre de su ex. Peor.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "alcalde": [
+     0,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4.5,
+     0.5,
+     0
+    ],
+    "mia": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "alcalde",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "alcalde",
+     "do": "fall_back",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "shock",
+     "at": "w7"
+    }
+   ]
+  },
+  {
+   "text": "Ni Santa pudo: gritó «¡galletas!» y se durmió.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "santa": [
+     0,
+     0.5,
+     0
+    ],
+    "holly": [
+     4.5,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "santa",
+     "do": "wave",
+     "at": "w3"
+    },
+    {
+     "who": "santa",
+     "do": "fall_back",
+     "at": "w6"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "face": "confused",
+     "at": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Entonces, desde la nieve, alguien gritó un nombre...",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "leo": [
+     -2,
+     0.5,
+     0
+    ],
+    "mia": [
+     2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w5"
+    }
+   ]
+  },
+  {
+   "text": "Y el árbol empezó a brillar. Continuará.",
+   "set": "north_pole",
+   "life": [
+    1,
+    1
+   ],
+   "place": {
+    "leo": [
+     -3,
+     0.5,
+     0
+    ],
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "holly": [
+     3,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "joy",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w4"
+    },
+    {
+     "who": "holly",
+     "do": "wave",
+     "at": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.6
+    ]
+   ]
+  }
+ ]
+}

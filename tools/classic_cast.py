@@ -1,4 +1,4 @@
-﻿"""The opt-in "classic" look: the same cast in real catalog shirts and pants, with classic Roblox faces.
+"""The opt-in "classic" look: the same cast in real catalog shirts and pants, with classic Roblox faces.
 
     python tools/classic_cast.py search        -> out/classic_clothes_<name>.jpg: the top catalog matches per character
     python tools/classic_cast.py build         -> avatars_classic/<name>.json + assets/avatars_classic/<name>/

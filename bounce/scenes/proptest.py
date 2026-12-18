@@ -1,4 +1,4 @@
-﻿"""Prop library check: python bounce/run.py bounce/scenes/proptest.py --fps 24 --sheet-only -> one still per prop."""
+"""Prop library check: python bounce/run.py bounce/scenes/proptest.py --fps 24 --sheet-only -> one still per prop."""
 import os, sys
 B = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [os.path.join(B, "core"), os.path.join(B, "moves"), os.path.join(B, "camera")]

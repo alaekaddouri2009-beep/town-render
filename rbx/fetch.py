@@ -1,4 +1,4 @@
-﻿"""Download Roblox assets by id, with an on-disk cache (assets/cache/<id>.bin).
+"""Download Roblox assets by id, with an on-disk cache (assets/cache/<id>.bin).
 
 Everything the bundled characters and sets need is already in the cache, so nothing is downloaded for them.
 New clothing / hair needs a free Roblox Open Cloud API key (ROBLOX_API_KEY in keys.env, permission

@@ -1,4 +1,4 @@
-﻿# Characters
+# Characters
 
 The easiest way: **tell Antigravity who you want** ("make a gym coach with a beard and a red shirt"). It runs everything
 below for you. This page is for when you're curious, or want to use your own Roblox clothes.

@@ -1,4 +1,4 @@
-﻿# python3 tools/voice.py vo_raw.(wav|mp3) script.txt [target_wps=3.5]
+# python3 tools/voice.py vo_raw.(wav|mp3) script.txt [target_wps=3.5]
 #   -> audio/vo.wav (48 kHz mono, pauses tightened, sped up to the reference pace) + timings.json ([[start,end],...] per caption word)
 # Word timing = forced alignment of the known script with pocketsphinx (pip install pocketsphinx; model is bundled, works offline).
 # Measured on the reference short: median error 0.03 s. Fallback when pocketsphinx is missing: pause detection + spread by syllables.

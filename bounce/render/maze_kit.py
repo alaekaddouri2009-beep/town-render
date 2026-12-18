@@ -1,4 +1,4 @@
-﻿"""Maze kit (2026-11-20, "the maze"): shared pieces for the maze sets in render/setlib/maze_*.py.
+"""Maze kit (2026-11-20, "the maze"): shared pieces for the maze sets in render/setlib/maze_*.py.
 
     mats = M.materials(lk)
     M.wall(B, mats, x0, y0, x1, y1, H)               axis-aligned stone wall block (grooves + cap + moss foot)

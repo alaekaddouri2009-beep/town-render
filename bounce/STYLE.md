@@ -1,4 +1,4 @@
-﻿# The bounce style — replication bible (v1, 2026-11-17)
+# The bounce style — replication bible (v1, 2026-11-17)
 
 Reverse-engineered from three Potemer Roblox Shorts (Shower Curtain, Family Groceries, Forsaken Slap — 85M
 views), 967 frames at 30 fps plus 60 fps checks. Sources: `analysis/motion_*.md`, `analysis/camera_look.md`,

@@ -1,4 +1,4 @@
-﻿"""Using the set (2026-11-19, OLD_VIDEO_ISSUES #3, #8, #9, #24): lie / sleep, eat, ride a bike, sit on a swing, hand
+"""Using the set (2026-11-19, OLD_VIDEO_ISSUES #3, #8, #9, #24): lie / sleep, eat, ride a bike, sit on a swing, hand
 something over, and the always-on micro-motion that keeps busy characters from freezing between actions.
 
     alive_layer(a, t0, t1)                       additive drift (no pins), safe on top of any action

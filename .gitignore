@@ -11,3 +11,27 @@ cast_lineup.png
 
 # your own recording notes
 FILMING_NOTES.md
+
+# local env / renders (CI render)
+venv/
+episodio-*.mp4
+comparativa-*.png
+comparativa-*.jpg
+frames-prueba.jpg
+
+# episodio01 inputs DO go to the repo (plan, timings, voice);
+# rendered frames and post outputs do not
+!bounce/clips/episodio01/
+!bounce/clips/episodio01/**
+bounce/clips/episodio01/segs/
+bounce/clips/episodio01/frames/
+bounce/clips/episodio01/__pycache__/
+bounce/clips/episodio01/out.mp4
+bounce/clips/episodio01/silent.mp4
+bounce/clips/episodio01/sfx.json
+bounce/clips/episodio01/amb.json
+bounce/clips/episodio01/audio/_tight.wav
+bounce/clips/episodio01/audio/_tmp.wav
+bounce/clips/episodio01/audio/vo_raw.wav
+bounce/clips/episodio01/audio/mix.wav
+bounce/clips/episodio01/audio/final_audio.wav

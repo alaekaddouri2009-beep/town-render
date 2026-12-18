@@ -1,4 +1,4 @@
-﻿"""Side-by-side strip: a reference clip (top) against our render (bottom), time-aligned.
+"""Side-by-side strip: a reference clip (top) against our render (bottom), time-aligned.
 
     python bounce/tools/compare.py <ref id> <ref start frame> <ref end frame> <our frames dir> <our start frame>
            <out.jpg> [--our-fps 30] [--step 1]

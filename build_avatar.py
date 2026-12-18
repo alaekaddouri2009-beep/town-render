@@ -1,4 +1,4 @@
-﻿"""Turn an avatar spec (avatars/<name>.json) into render-ready files:
+"""Turn an avatar spec (avatars/<name>.json) into render-ready files:
 
     assets/avatars/<name>/avatar.json   geometry + joints + attachments (Roblox space, studs)
     assets/avatars/<name>/body.png      composited R6 clothing atlas

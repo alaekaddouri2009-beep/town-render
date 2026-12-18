@@ -1,4 +1,4 @@
-﻿# Installed for you by:  python setup_check.py --fix
+# Installed for you by:  python setup_check.py --fix
 numpy
 scipy
 pillow

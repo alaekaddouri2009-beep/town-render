@@ -1,4 +1,4 @@
-﻿"""maze_aerial: the whole town and the maze ring around it, for aerial shots (saved set; metadata in
+"""maze_aerial: the whole town and the maze ring around it, for aerial shots (saved set; metadata in
 maze_aerial.json).
 
 The town (houses, trees, a plaza at the origin) fills x/y -56..56, walled in by the maze's inner wall with the great

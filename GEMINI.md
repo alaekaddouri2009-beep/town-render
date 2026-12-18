@@ -1,4 +1,4 @@
-﻿# Town Story Engine: read this first
+# Town Story Engine: read this first
 
 This folder makes vertical "In this town..." Roblox-style story Shorts (about 30-150 s): blocky characters in real
 Roblox clothing, bouncy animation, a cut every second or two, one-word captions and a narrator. Blender draws the

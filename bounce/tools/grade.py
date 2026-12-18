@@ -1,4 +1,4 @@
-﻿"""Vivid colour grade applied to rendered frames (post, no re-render needed).
+"""Vivid colour grade applied to rendered frames (post, no re-render needed).
 
     python bounce/tools/grade.py <src_dir> <dst_dir> [--preset vivid] [--jobs N]
 

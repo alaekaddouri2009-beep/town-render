@@ -1,4 +1,4 @@
-﻿"""Export real Roblox R6 animations (KeyframeSequence assets) to assets/anims/r6.json.
+"""Export real Roblox R6 animations (KeyframeSequence assets) to assets/anims/r6.json.
 
     python -m rbx.anims
 

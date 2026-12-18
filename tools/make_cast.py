@@ -1,4 +1,4 @@
-﻿"""Build the standing cast: clean painted outfits + real catalog hair and hats.
+"""Build the standing cast: clean painted outfits + real catalog hair and hats.
 
     python tools/make_cast.py            build everyone (keeps accessory choices already saved in avatars/<name>.json)
     python tools/make_cast.py --research also re-pick accessories from the catalog

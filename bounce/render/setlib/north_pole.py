@@ -1,4 +1,4 @@
-﻿"""north_pole: snowy plaza in front of Santa's Workshop (saved set; metadata in north_pole.json).
+"""north_pole: snowy plaza in front of Santa's Workshop (saved set; metadata in north_pole.json).
 
 Actors on the plaza around the origin, the workshop behind them (-y), its lit arch on the path, a big decorated
 tree on screen-left, Santa's sleigh + reindeer on screen-right, snowy pines and cabins all around.

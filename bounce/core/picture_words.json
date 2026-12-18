@@ -1,4 +1,4 @@
-﻿{
+{
  "_doc": "Words a line can name that MUST be visibly staged in that beat (user rule 2026-11-19: the picture shows what the narrator says). Each entry: words (forms that trigger it), need (ANY one of these satisfies it; 'a+b' = both). Evidence: set:<set>, prop:<name> (a plan prop with that name), model:<name> (a prop with a real model, not a box), held:<item> (do hold/selfie/photo), verb:<verb>, creature:<style> (turkeys entry), bus, crowd (followers block or 6+ extras). Add words as new stories need them. A beat may waive one with \"not_shown\": {\"word\": \"why\"}; check prints every waiver for the user.",
  "entries": [
   {

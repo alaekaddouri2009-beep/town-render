@@ -1,4 +1,4 @@
-﻿"""Measure our render's camera the way the reference was measured, and plot it against reference shots.
+"""Measure our render's camera the way the reference was measured, and plot it against reference shots.
 
     python bounce/camera/measure_cam.py <out dir> [segments.json]     -> <out dir>/cam_compare.png + cam_compare.txt
 

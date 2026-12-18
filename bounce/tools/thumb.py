@@ -1,4 +1,4 @@
-﻿"""Thumbnail character renders: posed R6 characters, transparent background, studio light, high resolution.
+"""Thumbnail character renders: posed R6 characters, transparent background, studio light, high resolution.
 
     python bounce/tools/thumb.py lineup                  # every avatar in avatars_classic, neutral -> pick a cast
     python bounce/tools/thumb.py render                  # the CHARS below -> bounce/out/thumbs/<name>_full.png + _close.png

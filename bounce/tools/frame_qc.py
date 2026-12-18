@@ -1,4 +1,4 @@
-﻿"""Rendered-frame QC (runs after `make_video.py preview`): finds frames where the camera shows nothing, e.g. it sits
+"""Rendered-frame QC (runs after `make_video.py preview`): finds frames where the camera shows nothing, e.g. it sits
 inside a wall, counter or body (sp #40 was a solid teal frame) or a shot is aimed at empty floor. Set geometry is
 invisible to the plan checks, so this looks at the pixels. usage: python frame_qc.py <clip dir>"""
 import os

@@ -1,4 +1,4 @@
-﻿"""FALLING and HITS move family (bounce style, STYLE.md section 3 "Fall / death / collapse", "Hit reaction").
+"""FALLING and HITS move family (bounce style, STYLE.md section 3 "Fall / death / collapse", "Hit reaction").
 
 Every function: name(actor, t, ..., scene=None) -> end time (seconds). Timings in the docstrings are reference
 frames (fr, 1/30 s) counted from t. Tunables live in P. Round 2: runs on the core (no private patches):

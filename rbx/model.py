@@ -1,4 +1,4 @@
-﻿"""Convert a real Roblox model (a free Creator Store asset, .rbxm) into render-ready geometry.
+"""Convert a real Roblox model (a free Creator Store asset, .rbxm) into render-ready geometry.
 
     python -m rbx.model <asset id> [more ids...]        -> assets/models/<id>/model.npz (+ textures), prints a summary
 

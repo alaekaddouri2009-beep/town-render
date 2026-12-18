@@ -1,4 +1,4 @@
-﻿"""Prop library (Blender side): chunky, bevelled, Roblox-style props built from code. Sizes and hand grips:
+"""Prop library (Blender side): chunky, bevelled, Roblox-style props built from code. Sizes and hand grips:
 core/propinfo.py. Every builder makes its parts around a root empty: base at z = 0, front facing +y, 1 unit = 1 stud.
 
     root = build("cookie_jar")            # -> empty with the parts parented to it

@@ -1,0 +1,6 @@
+# Minimal deps for the render/assemble path in CI.
+# Voice generation (edge-tts, pocketsphinx, soundfile, scipy) happens
+# locally before push; CI only renders frames and mixes existing audio.
+numpy
+pillow
+opencv-python-headless

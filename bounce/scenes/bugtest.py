@@ -1,4 +1,4 @@
-﻿"""Cooties kit check: python bounce/run.py bounce/scenes/bugtest.py --fps 24 --sheet-only -> one still per check.
+"""Cooties kit check: python bounce/run.py bounce/scenes/bugtest.py --fps 24 --sheet-only -> one still per check.
 
 Frames: a kid at bug stage 0.5 (spots on the arm), 1 (spots everywhere), 2 (antennae), 3 (wings), flying, cured;
 then each creature style (beetle with cap, ladybug + sash, firefly, cootie swarm bug, the Cootie Queen).

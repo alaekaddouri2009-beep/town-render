@@ -1,4 +1,4 @@
-﻿"""ACTING move family: pose-to-pose gestures, reactions, loops and weight.
+"""ACTING move family: pose-to-pose gestures, reactions, loops and weight.
 
     pose(a, t, name_or_dict)     snap to a named pose (2-fr travel, the spring lands it)
     point(a, t, at_xy, angry)    whip an arm at a world point; angry = sustained wobble

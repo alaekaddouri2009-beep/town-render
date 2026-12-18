@@ -1,4 +1,4 @@
-﻿"""Minimal Roblox model reader (.rbxm binary and .rbxmx XML). Pure Python + numpy.
+"""Minimal Roblox model reader (.rbxm binary and .rbxmx XML). Pure Python + numpy.
 
 load(bytes) -> list of root Instance objects.
 Only the property types needed for avatars are decoded; others are skipped.

@@ -1,4 +1,4 @@
-﻿"""maze_deadend: the dead end at the maze's outer wall, with the tiny door nobody ever saw (saved set; metadata in
+"""maze_deadend: the dead end at the maze's outer wall, with the tiny door nobody ever saw (saved set; metadata in
 maze_deadend.json). Night by default.
 
 The hall (x -10..10) runs from +y and stops at the outer wall (y -14..-10) behind the actors. Low in that wall, at

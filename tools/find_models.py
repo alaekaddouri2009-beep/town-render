@@ -1,4 +1,4 @@
-﻿"""Search Roblox's free model library, convert the usable hits, and make one preview sheet.
+"""Search Roblox's free model library, convert the usable hits, and make one preview sheet.
 
     python tools/find_models.py "small house" "mailbox" "car"      -> out/models/search_sheet.jpg + printed table
 

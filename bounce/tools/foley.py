@@ -1,4 +1,4 @@
-﻿"""Automatic foley + ambience from a baked segment (events, actor positions, camera, set).
+"""Automatic foley + ambience from a baked segment (events, actor positions, camera, set).
 
     import foley
     fx, amb = foley.segment(bake, t_base, set_name, prev_set)

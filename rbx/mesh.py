@@ -1,4 +1,4 @@
-﻿"""Roblox .mesh parser (versions 1.x - 5.x). Pure Python, no dependencies.
+"""Roblox .mesh parser (versions 1.x - 5.x). Pure Python, no dependencies.
 
 parse_mesh(bytes) -> dict(version, verts[(x,y,z)], normals, uvs[(u,v)], colors, faces[(a,b,c)])
 UVs are returned exactly as stored (v=0 at the TOP of the image).

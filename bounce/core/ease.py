@@ -1,4 +1,4 @@
-﻿"""Easing curves for the bounce style.
+"""Easing curves for the bounce style.
 
 Every curve maps u in [0, 1] (time through one key-to-key transition) to progress, with f(0) = 0 and f(1) = 1.
 Progress may dip below 0 (anticipation: the part first moves AWAY from the target) and rise above 1

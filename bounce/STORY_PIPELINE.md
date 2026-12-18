@@ -1,4 +1,4 @@
-﻿# Story pipeline: script to finished "In this world" Short (bounce engine)
+# Story pipeline: script to finished "In this world" Short (bounce engine)
 
 This is the template every new video follows. The smallest complete example is `examples/demo/` (script.txt +
 plan.json); `python make_video.py demo` renders it. The steps are:

@@ -1,4 +1,4 @@
-﻿"""SITTING, STANDING and IDLE/HOLDS (bounce style, see STYLE.md 2-3 and analysis/notes_sit.md).
+"""SITTING, STANDING and IDLE/HOLDS (bounce style, see STYLE.md 2-3 and analysis/notes_sit.md).
 
     sit(a, t, seat=None, scene=None, face=None)    collapse onto the floor, or onto a box seat (seat=dict(h=1.2))
     stand_up(a, t, kind="unroll"|"pop", face=None) grounded 5-fr unroll (default) or the comedy pop

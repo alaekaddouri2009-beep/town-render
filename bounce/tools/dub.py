@@ -1,4 +1,4 @@
-﻿"""Dub a finished clip into another language without restaging it.
+"""Dub a finished clip into another language without restaging it.
 
     python bounce/tools/dub.py <dst_clip_dir> [max_pause=0.22]
 

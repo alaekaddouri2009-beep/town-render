@@ -1,4 +1,4 @@
-﻿"""Rebuild Roblox's R6 body texture atlas (1024x512) the way the engine does:
+"""Rebuild Roblox's R6 body texture atlas (1024x512) the way the engine does:
 body-colour base layers, then pants, then shirt, drawn with Roblox's own
 compositing meshes (content/avatar/compositing/*.mesh).
 """

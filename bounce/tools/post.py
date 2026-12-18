@@ -1,4 +1,4 @@
-﻿"""After the Blender render: burn flashes + captions, contact sheets, MP4.
+"""After the Blender render: burn flashes + captions, contact sheets, MP4.
 
 Caption look measured on the references (groceries f150, shower f60, at 540x960):
   title  white semibold (Builder Sans-like; we use Segoe UI Variable Semibold Display, tracked -3.5 %), black

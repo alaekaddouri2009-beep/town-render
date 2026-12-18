@@ -1,4 +1,4 @@
-﻿"""Bounce engine runner: scene script -> baked JSON -> Blender frames -> captions -> MP4 + contact sheet.
+"""Bounce engine runner: scene script -> baked JSON -> Blender frames -> captions -> MP4 + contact sheet.
 
     python bounce/run.py bounce/scenes/demo.py                    # 24 fps, 540x960 preview
     python bounce/run.py bounce/scenes/demo.py --fps 24 --res 1080x1920 --samples 32 --out bounce/out/demo_final

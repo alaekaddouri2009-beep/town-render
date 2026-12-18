@@ -1,4 +1,4 @@
-﻿# Town Story Engine — In This Town Roblox Video Free Skill
+# Town Story Engine — In This Town Roblox Video Free Skill
 
 Make **"In this town..."** story videos: the vertical Roblox-style Shorts where a weird rule runs a whole town.
 Blocky characters in real Roblox clothing, bouncy animation, a narrator, one-word captions, fast cuts. You

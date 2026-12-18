@@ -1,1 +1,1 @@
-﻿Scripts you write (or Antigravity writes) are saved here.
+Scripts you write (or Antigravity writes) are saved here.

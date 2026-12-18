@@ -1,4 +1,4 @@
-﻿# Tutorial: from nothing to your first video
+# Tutorial: from nothing to your first video
 
 Follow these steps in order. Each one says **what to do** and **what you'll see**. The whole thing takes about
 20-30 minutes, and most of that is waiting.

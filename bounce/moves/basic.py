@@ -1,4 +1,4 @@
-﻿"""Move library: each move writes keys / layers onto an Actor and returns the time it ends.
+"""Move library: each move writes keys / layers onto an Actor and returns the time it ends.
 
 All timing numbers live in STYLE (seconds / degrees / studs) so the tuning agents change one table, not code.
 They start from first guesses and are replaced by the measured values in bounce/analysis/STYLE.md.

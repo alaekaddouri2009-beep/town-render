@@ -1,4 +1,4 @@
-﻿# Bounce engine — how to work in it (for animators, critics and the camera/look team)
+# Bounce engine — how to work in it (for animators, critics and the camera/look team)
 
 Folder: `bounce/`. The style to hit is in `STYLE.md` (read it first). This file is for people changing the engine
 itself; to make videos you only need `STORY_PIPELINE.md` and `plan.json`.

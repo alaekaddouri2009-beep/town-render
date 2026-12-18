@@ -1,4 +1,4 @@
-﻿"""Sets, looks, props and effects for the bounce renderer (Blender side).
+"""Sets, looks, props and effects for the bounce renderer (Blender side).
 
 Looks (LOOKS, chosen per set in SET_LOOK, overridable from bake.json "look" or --look):
     day       Roblox Future daylight: warm sun (2 deg penumbra), blue-violet ambient, bloom 0.3, sat 1.1x,

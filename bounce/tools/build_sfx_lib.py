@@ -1,4 +1,4 @@
-﻿"""One-off: turn downloaded CC0 / royalty-free packs into assets/sfx (48 kHz mono wav, trimmed, peak-normalised).
+"""One-off: turn downloaded CC0 / royalty-free packs into assets/sfx (48 kHz mono wav, trimmed, peak-normalised).
 
     python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>
 

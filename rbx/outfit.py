@@ -1,4 +1,4 @@
-﻿"""Clean, consistent painted outfits for R6 avatars.
+"""Clean, consistent painted outfits for R6 avatars.
 
 Instead of a catalog shirt (every one has a different art style), this paints simple solid-colour clothes
 straight onto Roblox's real body meshes, in their real texture layout: one sweater/tee/hoodie style,

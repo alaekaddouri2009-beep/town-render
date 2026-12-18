@@ -1,4 +1,4 @@
-﻿"""maze_hall: inside the maze, a long stone hall (saved set; metadata in maze_hall.json). Night by default.
+"""maze_hall: inside the maze, a long stone hall (saved set; metadata in maze_hall.json). Night by default.
 
 The hall runs along y through the origin, 20 studs wide (x -10..10) between 36-stud walls, with a side opening on
 the left wall (y -36..-24) and on the right wall (y 20..32) for turning corners. Beyond each wall a parallel hall,

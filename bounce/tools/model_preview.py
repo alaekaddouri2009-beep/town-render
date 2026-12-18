@@ -1,4 +1,4 @@
-﻿"""Contact sheet of converted Roblox models (to pick set dressing).
+"""Contact sheet of converted Roblox models (to pick set dressing).
 
     python bounce/tools/model_preview.py out.png <model_id> [<model_id> ...]
 
@@ -58,7 +58,7 @@ import props as P  # noqa: E402
 
 
 sc = bpy.context.scene
-sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE"
+sc.render.engine = "BLENDER_EEVEE_NEXT" if "BLENDER_EEVEE_NEXT" in [e.identifier for e in bpy.types.RenderSettings.bl_rna.properties["engine"].enum_items] else "BLENDER_EEVEE_NEXT"
 sc.render.resolution_x = sc.render.resolution_y = 320
 sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True
 sc.world.node_tree.nodes["Background"].inputs[0].default_value = (0.55, 0.6, 0.7, 1)

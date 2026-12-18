@@ -1,4 +1,4 @@
-﻿"""Keyframe timeline for R6 actors and the camera. Pure Python (runs outside Blender); `Scene.bake()` writes the
+"""Keyframe timeline for R6 actors and the camera. Pure Python (runs outside Blender); `Scene.bake()` writes the
 per-frame data the Blender renderer reads.
 
 Units: time in SECONDS (render fps is chosen at bake time), distances in studs, angles in degrees.

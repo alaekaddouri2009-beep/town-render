@@ -1,0 +1,190 @@
+name: render-episode
+
+# Parallel render of a Town Story Engine episode.
+# One matrix job per segment (episodio01 has 8 segments / 476 frames),
+# then an assemble job joins frames, burns word captions, mixes audio
+# (voice + sfx + music) and scales to 1080x1920.
+# Manual trigger only: Actions tab -> render-episode -> Run workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      clip:
+        description: "Clip folder"
+        required: true
+        default: "bounce/clips/episodio01"
+      res:
+        description: "Render resolution (scaled to 1080x1920 at assemble)"
+        required: true
+        default: "540x960"
+      samples:
+        description: "Eevee samples"
+        required: true
+        default: "1"
+      speed:
+        description: "Final playback speed multiplier"
+        required: true
+        default: "1.0"
+      output:
+        description: "Final mp4 name"
+        required: true
+        default: "episodio-01.mp4"
+
+permissions:
+  contents: read
+
+env:
+  BLENDER_VERSION: "4.5.3"
+  LIBGL_ALWAYS_SOFTWARE: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      segments: ${{ steps.segs.outputs.segments }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: segs
+        name: Count segments from plan.json
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          clip = os.environ["CLIP"]
+          plan = json.load(open(os.path.join(clip, "plan.json")))
+          n = len(plan["beats"])
+          print("segments=" + json.dumps(list(range(n))))
+          print(f"# {n} segments", flush=True)
+          PY
+        env:
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: ${{ fromJSON(needs.prepare.outputs.segments) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: System deps (Xvfb + Mesa EGL/GL software rendering)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libegl1 libgl1 libglx-mesa0 \
+            libx11-6 libxi6 libxkbcommon0 libsm6 libxext6 libxrender1
+
+      - name: Cache Blender
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+
+      - name: Install Blender ${{ env.BLENDER_VERSION }}
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          series="${BLENDER_VERSION%.*}"
+          url="https://download.blender.org/release/Blender${series}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          echo "Downloading $url"
+          curl -fL "$url" -o /tmp/blender.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+          /opt/blender/blender --version
+
+      - name: Python deps
+        run: pip install -r requirements-ci.txt
+
+      - name: Render segment ${{ matrix.seg }}
+        env:
+          BLENDER: /opt/blender/blender
+          SEG: ${{ matrix.seg }}
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+        run: |
+          xvfb-run -a python bounce/run.py "$CLIP/story.py" \
+            --fps 24 --res "${{ inputs.res || '540x960' }}" --samples "${{ inputs.samples || '1' }}" \
+            --sheet-only --out "$CLIP/segs/${{ matrix.seg }}"
+          ls "$CLIP/segs/${{ matrix.seg }}/frames" | wc -l
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.seg }}
+          path: ${{ inputs.clip || 'bounce/clips/episodio01' }}/segs/${{ matrix.seg }}
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+
+      - name: System deps (ffmpeg)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Python deps
+        run: pip install -r requirements-ci.txt
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: artifacts
+
+      - name: Restore segment folders
+        env:
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+        run: |
+          mkdir -p "$CLIP/segs"
+          for d in artifacts/seg-*; do
+            i="${d##*-}"
+            mkdir -p "$CLIP/segs/$i"
+            cp -r "$d"/. "$CLIP/segs/$i/"
+            echo "seg $i: $(ls "$CLIP/segs/$i/frames" | wc -l) frames"
+          done
+
+      - name: Join frames + captions + audio mix + encode
+        env:
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+        run: |
+          python bounce/tools/story_render.py "$CLIP" --only-post \
+            --res "${{ inputs.res || '540x960' }}" --samples "${{ inputs.samples || '1' }}" \
+            --speed "${{ inputs.speed || '1.0' }}"
+
+      - name: Scale to 1080x1920
+        env:
+          CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
+        run: |
+          ffmpeg -y -v error -i "$CLIP/out.mp4" \
+            -vf scale=1080:1920:flags=lanczos \
+            -c:v libx264 -crf 18 -pix_fmt yuv420p -r 30 -c:a aac \
+            "${{ inputs.output || 'episodio-01.mp4' }}"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate \
+            -show_entries format=duration -of default=noprint_wrappers=1 \
+            "${{ inputs.output || 'episodio-01.mp4' }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episodio
+          path: |
+            ${{ inputs.output || 'episodio-01.mp4' }}
+            ${{ inputs.clip || 'bounce/clips/episodio01' }}/out.mp4
+          if-no-files-found: error
+          retention-days: 30

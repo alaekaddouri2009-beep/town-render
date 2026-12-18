@@ -1,4 +1,4 @@
-﻿# python audio_tools/mix.py [total_seconds]   run inside the clip folder   (reads audio/vo.wav, sfx.json, optional audio/music.(wav|mp3)) -> audio/final_audio.wav
+# python audio_tools/mix.py [total_seconds]   run inside the clip folder   (reads audio/vo.wav, sfx.json, optional audio/music.(wav|mp3)) -> audio/final_audio.wav
 # numpy only. Builds a quiet upbeat bed if no music file exists, places sound effects, ducks the bed under the voice,
 # then masters to the reference loudness (-14 LUFS, true peak -1 dB).
 import json, os, sys, wave, subprocess, glob

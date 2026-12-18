@@ -1,4 +1,4 @@
-﻿"""Render a segmented story clip end to end.
+"""Render a segmented story clip end to end.
 
     python bounce/tools/story_render.py <clip_dir> [--res 540x960] [--samples 12] [--quality preview|final]
                                         [--segs 0,3,5] [--only-post]

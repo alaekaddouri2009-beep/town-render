@@ -1,4 +1,4 @@
-﻿"""Make the narration for a video: <clip>/audio/vo_raw.(mp3|wav), from the clip's script.txt.
+"""Make the narration for a video: <clip>/audio/vo_raw.(mp3|wav), from the clip's script.txt.
 
     python audio_tools/make_voice.py <clip_dir>                 use the voice picked in settings.json
     python audio_tools/make_voice.py <clip_dir> --provider kokoro --voice am_puck

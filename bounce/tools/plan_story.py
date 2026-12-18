@@ -1,4 +1,4 @@
-﻿"""Automatic staging: plan.json (beats: line, place, marks, actions, optional shots) -> animated segments.
+"""Automatic staging: plan.json (beats: line, place, marks, actions, optional shots) -> animated segments.
 
 A clip folder with plan.json gets this story.py (make_video.py writes it):
 

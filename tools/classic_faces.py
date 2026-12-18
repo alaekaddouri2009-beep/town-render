@@ -1,4 +1,4 @@
-﻿"""Download classic Roblox face images for the opt-in "classic" look and make a preview sheet.
+"""Download classic Roblox face images for the opt-in "classic" look and make a preview sheet.
 
     python tools/classic_faces.py            -> assets/generated/faces_classic/<expression>.png + out/classic_faces.jpg
 

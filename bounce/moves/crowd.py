@@ -1,4 +1,4 @@
-﻿"""Background life: extras walking the set's lanes and idle groups chatting (core/setinfo.py lanes / spots).
+"""Background life: extras walking the set's lanes and idle groups chatting (core/setinfo.py lanes / spots).
 
     import crowd
     crowd.walkers(S, t0, t1, n=6, seed=1)                 # extras walk the set's lanes, both directions

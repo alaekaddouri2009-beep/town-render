@@ -1,4 +1,4 @@
-﻿"""dining_room: Thanksgiving dining room + kitchen counter (saved set; metadata in dining_room.json).
+"""dining_room: Thanksgiving dining room + kitchen counter (saved set; metadata in dining_room.json).
 
 Long dinner table behind the actors (y -5), kitchen counter on screen-right, autumn windows, pumpkins, garland.
 Indoor: every wall and the ceiling are cutaways.

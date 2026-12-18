@@ -1,4 +1,4 @@
-﻿"""Per-shot camera checks for one built segment (no rendering). Added 2026-11-19 after the old-video review
+"""Per-shot camera checks for one built segment (no rendering). Added 2026-11-19 after the old-video review
 (bounce/review/OLD_VIDEO_ISSUES.md items 12-18): these problems got through every earlier check.
 
     msgs = check(S)          # S = an anim.Scene built by story.build(i)

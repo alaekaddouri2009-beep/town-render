@@ -1,1 +1,1 @@
-﻿Write what worked on your published videos here (views, retention). Antigravity reads it before writing new scripts.
+Write what worked on your published videos here (views, retention). Antigravity reads it before writing new scripts.

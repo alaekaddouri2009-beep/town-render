@@ -1,4 +1,4 @@
-﻿"""Blender side: build a posable R6 avatar from assets/avatars/<name>/avatar.json.
+"""Blender side: build a posable R6 avatar from assets/avatars/<name>/avatar.json.
 
 Roblox space (x right, y up, -z forward, studs) -> Blender (x, -z, y). 1 stud = 1 unit.
 The avatar faces Blender +Y.

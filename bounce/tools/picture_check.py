@@ -1,4 +1,4 @@
-﻿"""Picture check: does each beat STAGE what its line names? (user rule 2026-11-19)
+"""Picture check: does each beat STAGE what its line names? (user rule 2026-11-19)
 
 The vocabulary is bounce/core/picture_words.json. For every word of a beat's text that is in it, the beat must carry
 one of the listed kinds of evidence (a set, a named prop, a held item, a verb, a face, a creature, a bus, a crowd).

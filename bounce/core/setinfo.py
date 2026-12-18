@@ -1,4 +1,4 @@
-﻿"""What every set offers to staging, crowds and sound (pure python, no Blender).
+"""What every set offers to staging, crowds and sound (pure python, no Blender).
 
     import setinfo
     info = setinfo.get("school_hall")

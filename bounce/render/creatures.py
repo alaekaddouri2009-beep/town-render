@@ -1,4 +1,4 @@
-﻿"""Bug creatures for the cooties story (2026-11-19): chunky Roblox-style bugs built from bevelled parts.
+"""Bug creatures for the cooties story (2026-11-19): chunky Roblox-style bugs built from bevelled parts.
 
 Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size the same way turkeys do):
   beetle      a kid turned into a beetle: green shell, big cartoon eyes      ("beetle:#ef4444" adds a cap in that colour)

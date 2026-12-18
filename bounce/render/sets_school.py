@@ -1,4 +1,4 @@
-﻿"""Story sets for everyday kid life (Blender side): school hallway, cafeteria, bedroom, park, school front.
+"""Story sets for everyday kid life (Blender side): school hallway, cafeteria, bedroom, park, school front.
 
 Built by sets.build(name, ...) for names in sets.SCHOOL_SETS. Metadata (lanes, spots, surfaces, ambience) lives
 in core/setinfo.py. Conventions as in sets.py: studs, actors around the origin, the default camera on +y.

@@ -1,4 +1,4 @@
-﻿"""WALKING move family: walk / turn / stop / face / release.
+"""WALKING move family: walk / turn / stop / face / release.
 
     walk(a, t, x, y, scene=None, gait="walk")  turn into the heading, step cycle to (x, y), stop with the weight
                                                carrying forward and springing back. Returns the time the stop

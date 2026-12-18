@@ -1,4 +1,4 @@
-﻿"""Make a new character for your videos. Plain-words guide: CHARACTERS.md
+"""Make a new character for your videos. Plain-words guide: CHARACTERS.md
 
 Mix and match from the characters you already have (works offline, no account needed):
 

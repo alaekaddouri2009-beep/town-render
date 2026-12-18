@@ -1,4 +1,4 @@
-﻿"""Prepare an external voiceover: tighten pauses, speed to a target length, force-align every word.
+"""Prepare an external voiceover: tighten pauses, speed to a target length, force-align every word.
 
     python bounce/tools/vo_prep.py <clip_dir> <script.txt> [target_seconds=89] [max_pause=0.22]
 

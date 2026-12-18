@@ -1,4 +1,4 @@
-﻿"""doctor_office: a kid's doctor's exam room (saved set; metadata in doctor_office.json).
+"""doctor_office: a kid's doctor's exam room (saved set; metadata in doctor_office.json).
 
 Exam bed behind the actors (y -6), medical cabinet with a red cross on screen-right, height chart, eye chart and a
 window on the back wall, a stool and a sink on screen-left. Pale mint walls, checker floor. Indoor: every wall and

@@ -1,4 +1,4 @@
-﻿"""Blender side of bounce/tools/thumb.py: posed characters -> transparent high-res PNGs (or a lineup sheet).
+"""Blender side of bounce/tools/thumb.py: posed characters -> transparent high-res PNGs (or a lineup sheet).
 
     blender -b --python bounce/tools/thumb_blender.py -- <job.json>
 """
@@ -47,7 +47,7 @@ if job["engine"] == "cycles":
     except Exception as e:
         print("cpu render", e)
 else:
-    R.engine = "BLENDER_EEVEE"
+    R.engine = "BLENDER_EEVEE_NEXT"
     scene.eevee.taa_render_samples = job["samples"]
     for attr, val in (("use_raytracing", True), ("use_shadows", True), ("shadow_ray_count", 3),
                       ("shadow_step_count", 12), ("use_fast_gi", True)):

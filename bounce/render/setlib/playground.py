@@ -1,4 +1,4 @@
-﻿"""playground: the park's playground up close (saved set; metadata in playground.json). Night by default.
+"""playground: the park's playground up close (saved set; metadata in playground.json). Night by default.
 
 The park (paths, lamps, trees, houses) with a playground built around the stage: the big sandbox right behind the
 actors (centre (0, -10): things can rise out of it), a slide on screen-left, a jungle gym and a swing set on

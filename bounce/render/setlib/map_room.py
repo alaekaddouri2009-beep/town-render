@@ -1,4 +1,4 @@
-﻿"""map_room: the Runners' map room, where the slowest kid draws every map (saved set; metadata in map_room.json).
+"""map_room: the Runners' map room, where the slowest kid draws every map (saved set; metadata in map_room.json).
 
 A warm wooden room. A big desk faces the camera (top x -4..4, y -4.4..-1.6, z 3.1) with a chair behind it
 (propinfo seat "chair": a kid sits facing the camera); maps pinned all over the walls; tall stacks of maps up to

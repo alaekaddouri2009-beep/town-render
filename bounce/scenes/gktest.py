@@ -1,4 +1,4 @@
-﻿"""Gatekeeper check (the maze, 2026-11-20): python bounce/run.py bounce/scenes/gktest.py --fps 24 --sheet-only
+"""Gatekeeper check (the maze, 2026-11-20): python bounce/run.py bounce/scenes/gktest.py --fps 24 --sheet-only
 -> one still each: the giant over a kid in the hall (wide, low), its face close, the "reach" pose with red eyes, the
 "wide" pose (arms wall to wall), and the giant leaning down to sniff (path pitch). SET=maze_hall by default.
 """

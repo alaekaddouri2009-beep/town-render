@@ -1,4 +1,4 @@
-﻿"""One command for a whole "In this world" Short (bounce engine). Run from the project folder.
+"""One command for a whole "In this world" Short (bounce engine). Run from the project folder.
 
     python make_video.py new <name> --script my_script.txt      start a video from YOUR script (or --text "...")
     python make_video.py new <name>                             empty folder; write script.txt yourself / with the skill

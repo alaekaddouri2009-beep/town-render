@@ -1,4 +1,4 @@
-﻿"""Bounce-style demo: walk, hop, jump, trip and fall, get up, walk to a crate, sit, wave.
+"""Bounce-style demo: walk, hop, jump, trip and fall, get up, walk to a crate, sit, wave.
 One continuous performance by "red" (every move from the tuned move library, chained on one actor), "ben"
 watching and reacting. Cut on the action, every shot opens moving and keeps drifting (camera/shots.py).
 

@@ -1,4 +1,4 @@
-﻿# The Bounce Animation Style — Complete Guide
+# The Bounce Animation Style — Complete Guide
 
 How to animate Roblox R6 characters with the snappy, bouncy, "alive" feel of the top Roblox skit Shorts, and how
 our engine produces it automatically. Everything here was measured frame by frame from reference videos and then

@@ -1,4 +1,4 @@
-﻿"""Blender side of the bounce engine: renders a baked scene (JSON from core/anim.py Scene.bake) to PNG frames.
+"""Blender side of the bounce engine: renders a baked scene (JSON from core/anim.py Scene.bake) to PNG frames.
 
     blender -b --python bounce/render/blender_render.py -- <bake.json> <outdir> [--res 540x960] [--samples 16]
             [--frames a-b] [--blur 0.5] [--dof 0] [--quality auto|preview|final] [--look day|night|interior]
@@ -57,7 +57,16 @@ LOOK = bsets.look_for(SET_NAME, opt("--look", None) or data.get("look"))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
-scene.render.engine = "BLENDER_EEVEE"
+scene.render.engine = "BLENDER_WORKBENCH" if os.environ.get("TSE_WORKBENCH") else ("CYCLES" if os.environ.get("TSE_CYCLES") else "BLENDER_EEVEE_NEXT")
+if os.environ.get("TSE_WORKBENCH"):
+    scene.display.shading.light="STUDIO"
+    scene.display.shading.color_type="TEXTURE"
+    scene.display.shading.show_cavity=True
+    scene.display.render_aa="FXAA"
+if os.environ.get("TSE_CYCLES"):
+    scene.cycles.samples = SAMPLES
+    scene.cycles.device = "CPU"
+    scene.cycles.use_denoising = True
 scene.render.resolution_x, scene.render.resolution_y = RES
 scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
@@ -68,6 +77,10 @@ if FR:
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
+if os.environ.get("TSE_FAST"):
+    ee.use_shadows=False
+    ee.use_raytracing=False
+    ee.use_fast_gi=False
 for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
                   ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
                   ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0 if final else 0.5),
@@ -420,11 +433,16 @@ def face_image(fname):
 def build_compositor(lk):
     """Exposure -> bloom (glare) -> to sRGB -> saturation, contrast, lift -> back to linear.
     Grading in display space matches Roblox ColorCorrection (contrast pivots on mid grey)."""
-    ng = bpy.data.node_groups.new("bounce_comp", "CompositorNodeTree")
-    try:
-        ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
-    except Exception:
-        pass
+    if bpy.app.version >= (5, 0, 0):
+        ng = bpy.data.node_groups.new("bounce_comp", "CompositorNodeTree")
+        try:
+            ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+        except Exception:
+            pass
+    else:
+        scene.use_nodes = True
+        ng = scene.node_tree
+        ng.nodes.clear()
     N, L = ng.nodes, ng.links.new
     rl = N.new("CompositorNodeRLayers")
     cur = rl.outputs["Image"]
@@ -435,7 +453,10 @@ def build_compositor(lk):
         cur = ex.outputs["Image"]
     if lk.get("bloom"):
         g = N.new("CompositorNodeGlare")
-        g.inputs["Type"].default_value = "Bloom"
+        try:
+            g.inputs["Type"].default_value = "Bloom"
+        except Exception:
+            g.glare_type = "BLOOM"
         try:
             g.inputs["Quality"].default_value = "High" if final else "Medium"
         except Exception:
@@ -472,9 +493,13 @@ def build_compositor(lk):
     back = N.new("CompositorNodeConvertColorSpace")
     back.from_color_space, back.to_color_space = "sRGB", "Linear Rec.709"
     L(cur, back.inputs["Image"])
-    out = N.new("NodeGroupOutput")
-    L(back.outputs["Image"], out.inputs[0])
-    scene.compositing_node_group = ng
+    if bpy.app.version >= (5, 0, 0):
+        out = N.new("NodeGroupOutput")
+        L(back.outputs["Image"], out.inputs[0])
+        scene.compositing_node_group = ng
+    else:
+        out = N.new("CompositorNodeComposite")
+        L(back.outputs["Image"], out.inputs["Image"])
     try:
         scene.render.use_compositing = True
     except Exception:

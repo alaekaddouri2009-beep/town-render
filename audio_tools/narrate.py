@@ -1,4 +1,4 @@
-﻿"""Even-paced local narration + exact word timings.
+"""Even-paced local narration + exact word timings.
 
     python audio_tools/narrate.py script.txt <clip_dir> [voice=am_eric] [words_per_second=3.2]
 

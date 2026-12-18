@@ -1,4 +1,4 @@
-﻿"""Checks that everything this project needs is on your computer, and fixes what it can.
+"""Checks that everything this project needs is on your computer, and fixes what it can.
 
     python setup_check.py           look only, change nothing
     python setup_check.py --fix     also install what is missing (Python packages, FFmpeg, Blender)

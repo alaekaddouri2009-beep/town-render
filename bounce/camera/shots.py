@@ -1,4 +1,4 @@
-﻿"""Camera helpers (round 2): say what the reference camera does; get keyed `anim.Camera` channels + one layer.
+"""Camera helpers (round 2): say what the reference camera does; get keyed `anim.Camera` channels + one layer.
 
 Measured source: bounce/analysis/camera_look.md, curves.md section 5, critique_camera_r1.md. Timings in the
 docstrings are 30 fps reference frames (fr); the API takes seconds like the rest of the engine.
