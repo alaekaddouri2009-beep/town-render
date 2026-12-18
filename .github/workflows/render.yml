@@ -51,11 +51,10 @@ jobs:
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
-          clip = os.environ["CLIP"]
+          clip = os.environ.get("CLIP") or "bounce/clips/episodio01"
           plan = json.load(open(os.path.join(clip, "plan.json")))
           n = len(plan["beats"])
           print("segments=" + json.dumps(list(range(n))))
-          print(f"# {n} segments", flush=True)
           PY
         env:
           CLIP: ${{ inputs.clip || 'bounce/clips/episodio01' }}
