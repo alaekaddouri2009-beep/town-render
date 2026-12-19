@@ -1,0 +1,7 @@
+carga_s=22.3
+animo1_estilo=(Energetic, excited young male narrator for viral Shorts, fast lively pace, strong emphasis and rising intonation, very expressive and animated delivery)
+animo1_generacion_s=80.8 animo1_audio_s=8.80
+animo2_generacion_s=170.7 animo2_audio_raw_s=10.08
+animo2_post=atempo=1.12,loudnorm=I=-14:TP=-1.5:LRA=11
+sr=48000
+RAM_pico_GB=11.41
