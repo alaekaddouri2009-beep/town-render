@@ -1,0 +1,6 @@
+frase=En este pueblo, si dices una mentira, sales volando hacia atrás. Verás. El panadero dijo: mi pan es el más fresco del mundo. ¡Pum! Directo a la fuente.
+paralisis1_estilo=(Deep low male narrator in Castilian Spanish, gravelly dark voice, tense urgent horror storytelling, fast energetic pace, dramatic short pauses between sentences, close microphone, cinematic intensity, very expressive)
+paralisis1_audio_s=10.24
+paralisis2_estilo=(Young adult male Spanish narrator, deep resonant voice, suspenseful and energetic, rapid delivery with strong emphasis on key words, ominous atmosphere, intimate close-mic narration for a viral horror story)
+paralisis2_audio_s=10.08
+RAM_pico_GB=11.41
