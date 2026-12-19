@@ -26,44 +26,44 @@
     ]
    },
    "look": {
-    "exposure": -0.34,
-    "sat": 1.42,
-    "contrast": 0.17,
+    "exposure": 0.18,
+    "sat": 1.16,
+    "contrast": 0.12,
     "bloom": 0.32,
     "bloom_threshold": 0.88,
     "haze": {
-     "color": "#6fa8dc",
+     "color": "#8fc0ea",
      "start": 42.0,
      "scale": 110.0,
-     "max": 0.5
+     "max": 0.45
     },
     "sun": {
-     "energy": 3.7,
-     "elev": 33.0,
-     "az": -64.0,
+     "energy": 3.4,
+     "elev": 36.0,
+     "az": -58.0,
      "color": "#ffd9a8",
      "angle": 1.6
     },
     "ambient": {
-     "color": "#5468e0",
-     "strength": 0.32
+     "color": "#6a7df0",
+     "strength": 0.46
     },
     "sky": [
      [
       0.0,
-      "#8fd0f2"
+      "#a8dcf5"
      ],
      [
       0.08,
-      "#4aa3ec"
+      "#63b3f0"
      ],
      [
       0.3,
-      "#1f6fe0"
+      "#2f83e6"
      ],
      [
       0.75,
-      "#1449b8"
+      "#1c5cc4"
      ]
     ],
     "clouds": [
@@ -99,20 +99,20 @@
     {
      "text": "¡MENTIRA = VUELO!",
      "pos": [
-      0,
+      0.8,
       -3.55,
       6.9
      ],
      "show": -0.3,
      "color": "#facc15",
-     "size": 0.82,
+     "size": 0.78,
      "sfx": "ui_pop"
     }
    ],
    "props": [
     {
      "pos": [
-      -5.4,
+      -4.6,
       -3.85,
       0
      ],
@@ -126,7 +126,7 @@
     },
     {
      "pos": [
-      5.4,
+      6.2,
       -3.85,
       0
      ],
@@ -140,7 +140,7 @@
     },
     {
      "pos": [
-      0,
+      0.8,
       -3.95,
       5.35
      ],
@@ -154,7 +154,7 @@
     },
     {
      "pos": [
-      0,
+      0.8,
       -3.95,
       4.95
      ],
@@ -168,7 +168,7 @@
     },
     {
      "pos": [
-      -8.6,
+      -6.8,
       5.6,
       0
      ],
@@ -182,7 +182,7 @@
     },
     {
      "pos": [
-      8.6,
+      6.8,
       5.6,
       0
      ],
@@ -196,7 +196,7 @@
     },
     {
      "pos": [
-      -8.6,
+      -6.8,
       5.6,
       1.15
      ],
@@ -210,7 +210,7 @@
     },
     {
      "pos": [
-      8.6,
+      6.8,
       5.6,
       1.15
      ],
@@ -225,8 +225,8 @@
     {
      "prop": "soccer_ball",
      "pos": [
-      -6.2,
-      4.6,
+      -5.4,
+      4.4,
       0
      ],
      "scale": 1.7
@@ -234,8 +234,8 @@
     {
      "prop": "skateboard",
      "pos": [
-      6.6,
-      4.4,
+      5.8,
+      4.2,
       0
      ],
      "yaw": 28,
@@ -376,10 +376,10 @@
      "on": "nico",
      "size": "xclose",
      "height": "chest",
-     "az": -20,
+     "az": 8,
      "move": "orbit",
      "amount": 0.05,
-     "orbit": 27,
+     "orbit": 24,
      "orbit_drift": 0.45,
      "dolly": 0.7,
      "handheld": true
@@ -395,7 +395,7 @@
      "height": "chest",
      "az": 26,
      "move": "pull",
-     "amount": 0.4,
+     "amount": 0.32,
      "dolly": 1.0,
      "drift": 0.08
     },
@@ -404,10 +404,10 @@
      "on": "mia",
      "size": "close",
      "height": "chest",
-     "az": -34,
+     "az": 38,
      "move": "orbit",
      "amount": 0.05,
-     "orbit": 30,
+     "orbit": -28,
      "orbit_drift": 0.4,
      "dolly": 0.7,
      "follow": true,

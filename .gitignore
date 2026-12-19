@@ -81,3 +81,5 @@ bounce/clips/ab-viejo/bake.json
 bounce/clips/ab-nuevo/frames/
 bounce/clips/ab-nuevo/bake.json
 !bounce/clips/ab-mode.json
+
+**/__pycache__/
