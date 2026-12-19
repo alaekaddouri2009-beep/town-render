@@ -70,3 +70,14 @@ bounce/clips/episodio01r/overlay.ass
 bounce/clips/episodio01r/audio/vo_raw.wav
 bounce/clips/episodio01r/audio/mix.wav
 bounce/clips/episodio01r/audio/final_audio.wav
+
+# A/B 5s inputs (plan, timings, story); frames/outputs stay out
+!bounce/clips/ab-viejo/
+!bounce/clips/ab-viejo/**
+bounce/clips/ab-viejo/frames/
+bounce/clips/ab-viejo/bake.json
+!bounce/clips/ab-nuevo/
+!bounce/clips/ab-nuevo/**
+bounce/clips/ab-nuevo/frames/
+bounce/clips/ab-nuevo/bake.json
+!bounce/clips/ab-mode.json

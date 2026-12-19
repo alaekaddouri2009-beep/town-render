@@ -1,0 +1,79 @@
+{
+ "cast": {
+  "nico": "ben",
+  "mia": "mia",
+  "leo": "red"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, si dices una mentira, sales volando hacia atrás.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -4,
+     0.5,
+     0
+    ],
+    "mia": [
+     0,
+     0.5,
+     0
+    ],
+    "nico": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "fall_back",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "fall_back",
+     "at": "w8"
+    },
+    {
+     "who": "nico",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w6",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "leo",
+      "mia",
+      "nico"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  }
+ ]
+}

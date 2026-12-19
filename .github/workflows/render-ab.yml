@@ -1,0 +1,179 @@
+name: render-ab
+
+# A/B 5s: ab-viejo (540x960 samples1 push grupo) vs ab-nuevo (720x1280 samples16,
+# xclose/orbit/pull, cartel-regla, props, luz lateral). Mode in bounce/clips/ab-mode.json:
+# "stills" = key frames of ab-nuevo (+1 de ab-viejo) for QC; "full" = 120 frames each,
+# chunked 10 frames/job, assembled to 1080x1920 30fps with word captions + SFX (no voice).
+# Outputs are force-pushed to renders-ab-stills / renders-ab branches for download.
+
+on:
+  push:
+    branches: [ab-5s]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  BLENDER_VERSION: "4.5.3"
+  LIBGL_ALWAYS_SOFTWARE: "1"
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      mode: ${{ steps.m.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          mode = json.load(open("bounce/clips/ab-mode.json"))["mode"]
+          jobs = []
+          if mode == "stills":
+              for f in (1, 18, 36, 60, 84, 108):
+                  jobs.append(dict(name=f"nuevo-f{f:03d}", clip="bounce/clips/ab-nuevo",
+                                   res="720x1280", samples=16, quality="final", blur="0.35",
+                                   start=f, end=f))
+              jobs.append(dict(name="viejo-f001", clip="bounce/clips/ab-viejo",
+                               res="540x960", samples=1, quality="preview", blur="0",
+                               start=1, end=1))
+          else:
+              for i in range(12):
+                  jobs.append(dict(name=f"viejo-{i:02d}", clip="bounce/clips/ab-viejo",
+                                   res="540x960", samples=1, quality="preview", blur="0",
+                                   start=i*10+1, end=i*10+10))
+                  jobs.append(dict(name=f"nuevo-{i:02d}", clip="bounce/clips/ab-nuevo",
+                                   res="720x1280", samples=16, quality="final", blur="0.35",
+                                   start=i*10+1, end=i*10+10))
+          print("mode=" + mode)
+          print("matrix=" + json.dumps(jobs))
+          PY
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: System deps (Xvfb + Mesa)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libegl1 libgl1 libglx-mesa0 \
+            libx11-6 libxi6 libxkbcommon0 libsm6 libxext6 libxrender1
+      - name: Cache Blender
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: /opt/blender
+          key: blender-${{ env.BLENDER_VERSION }}-linux-x64
+      - name: Install Blender
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          series="${BLENDER_VERSION%.*}"
+          url="https://download.blender.org/release/Blender${series}/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl -fL --retry 6 --retry-delay 10 --retry-all-errors "$url" -o /tmp/blender.tar.xz || curl -fL --retry 6 --retry-delay 10 --retry-all-errors "https://mirrors.ocf.berkeley.edu/blender/release/Blender${series}/blender-${BLENDER_VERSION}-linux-x64.tar.xz" -o /tmp/blender.tar.xz
+          sudo mkdir -p /opt/blender
+          sudo tar -xJf /tmp/blender.tar.xz -C /opt/blender --strip-components=1
+      - run: pip install -q -r requirements-ci.txt
+      - name: Bake + render ${{ matrix.job.name }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        env:
+          CLIP: ${{ matrix.job.clip }}
+        run: |
+          python3 - <<'PY'
+          import importlib.util, json, os, sys
+          clip = os.environ["CLIP"]
+          sys.path.insert(0, os.path.join("bounce", "tools"))
+          spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story.py"))
+          m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+          data = m.build(0).bake(24)
+          json.dump(data, open(os.path.join(clip, "bake.json"), "w"))
+          print("baked", len(data["frames"]), "frames")
+          PY
+          mkdir -p out/frames
+          t0=$(date +%s)
+          xvfb-run -a /opt/blender/blender -b --python bounce/render/blender_render.py -- \
+            "$CLIP/bake.json" out/frames --res "${{ matrix.job.res }}" \
+            --samples "${{ matrix.job.samples }}" --blur "${{ matrix.job.blur }}" \
+            --quality "${{ matrix.job.quality }}" \
+            --frames "${{ matrix.job.start }}-${{ matrix.job.end }}" 2>&1 | tail -n 5
+          t1=$(date +%s)
+          n=$(ls out/frames/*.png | wc -l)
+          echo "${{ matrix.job.name }} res=${{ matrix.job.res }} samples=${{ matrix.job.samples }} quality=${{ matrix.job.quality }} frames=$n seconds=$((t1-t0))" | tee out/timing.txt
+          ls -la out/frames
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.name }}
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements-ci.txt
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Assemble / collect
+        env:
+          MODE: ${{ needs.prepare.outputs.mode }}
+        run: |
+          mkdir -p publish
+          cat artifacts/*/timing.txt | tee publish/timings.txt
+          if [ "$MODE" = "stills" ]; then
+            for d in artifacts/*/; do
+              n=$(basename "$d")
+              for f in "$d"frames/*.png; do cp "$f" "publish/${n}-$(basename "$f")"; done
+            done
+            ls -lh publish
+          else
+            for side in viejo nuevo; do
+              mkdir -p "frames-$side"
+              for d in artifacts/${side}-*/; do cp "$d"frames/*.png "frames-$side/"; done
+              echo "$side frames: $(ls frames-$side | wc -l)"
+            done
+            python3 bounce/tools/ab_finish.py frames-viejo publish/ab-viejo.mp4 --viejo
+            python3 bounce/tools/ab_finish.py frames-nuevo publish/ab-nuevo.mp4
+            for side in viejo nuevo; do
+              ffmpeg -y -v error -i "publish/ab-$side.mp4" -vf "select='eq(n\,0)+eq(n\,30)+eq(n\,60)+eq(n\,90)+eq(n\,120)',scale=270:480,tile=5x1" -frames:v 1 "publish/sheet-$side.jpg"
+            done
+            ls -lh publish
+          fi
+      - name: Push outputs to renders branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ needs.prepare.outputs.mode }}
+        run: |
+          branch="renders-ab"; [ "$MODE" = "stills" ] && branch="renders-ab-stills"
+          cd publish
+          git init -q -b "$branch"
+          git config user.name VAULT; git config user.email vault@local
+          git add -A && git commit -qm "ab $MODE run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "HEAD:$branch"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ab-output
+          path: publish
+          retention-days: 30
