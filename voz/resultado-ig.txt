@@ -1,0 +1,5 @@
+frase=En este pueblo, si dices una mentira, sales volando hacia atrás. Verás. El panadero dijo: mi pan es el más fresco del mundo. ¡Pum! Directo a la fuente.
+ig1_audio_s=9.76
+ig2_audio_s=10.72
+ig3_audio_s=9.44
+RAM_pico_GB=11.41
