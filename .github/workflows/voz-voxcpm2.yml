@@ -33,25 +33,22 @@ jobs:
       - name: Generar muestra clonando Liam
         env:
           HF_HOME: ~/.cache/huggingface
-        run: python voz/gen_ig.py
+        run: python voz/gen_poc.py
       - name: Convertir a mp3
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          for n in ig1 ig2 ig3; do ffmpeg -y -v error -i voz/voz-$n.wav -af "highpass=f=70,equalizer=f=120:width_type=o:width=1:g=3,equalizer=f=3500:width_type=o:width=1:g=2,acompressor=threshold=-18dB:ratio=4:attack=5:release=120,aecho=0.8:0.7:35:0.12,loudnorm=I=-14.6:TP=-1:LRA=5" -codec:a libmp3lame -b:a 160k voz/voz-$n.mp3; done
-          cat voz/resultado-ig.txt
+          for f in voz/poc-*.wav; do ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 160k "${f%.wav}.mp3"; done
+          ls -la voz/poc-*.mp3
       - name: Subir artifact
         uses: actions/upload-artifact@v4
         with:
           name: voz-voxcpm2
           path: |
-            voz/voz-ig1.mp3
-            voz/voz-ig2.mp3
-            voz/voz-ig3.mp3
-            voz/resultado-ig.txt
+            voz/poc-*.mp3
       - name: Commitear resultado a la rama
         run: |
           git config user.name "vault-render"
           git config user.email "vault@users.noreply.github.com"
-          git add -f voz/voz-ig1.mp3 voz/voz-ig2.mp3 voz/voz-ig3.mp3 voz/resultado-ig.txt
-          git commit -m "VoxCPM2 ig: voz disenada grave rapida + resultado" || echo "sin cambios"
+          git add -f voz/poc-*.mp3
+          git commit -m "VoxCPM2 poc: frases clon Liam" || echo "sin cambios"
           git push origin HEAD:voz-voxcpm2
