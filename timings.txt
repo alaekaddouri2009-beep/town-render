@@ -1,0 +1,7 @@
+nuevo-f001 res=720x1280 samples=16 quality=final frames=1 seconds=70
+nuevo-f018 res=720x1280 samples=16 quality=final frames=1 seconds=51
+nuevo-f036 res=720x1280 samples=16 quality=final frames=1 seconds=49
+nuevo-f060 res=720x1280 samples=16 quality=final frames=1 seconds=44
+nuevo-f084 res=720x1280 samples=16 quality=final frames=1 seconds=50
+nuevo-f108 res=720x1280 samples=16 quality=final frames=1 seconds=45
+viejo-f001 res=540x960 samples=1 quality=preview frames=1 seconds=23
