@@ -33,23 +33,25 @@ jobs:
       - name: Generar muestra clonando Liam
         env:
           HF_HOME: ~/.cache/huggingface
-        run: python voz/gen_voxcpm.py
+        run: python voz/gen_animo.py
       - name: Convertir a mp3
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          ffmpeg -y -v error -i voz/voz-voxcpm2-liam.wav -codec:a libmp3lame -b:a 160k voz/voz-voxcpm2-liam.mp3
-          cat voz/resultado.txt
+          ffmpeg -y -v error -i voz/voz-voxcpm2-animo1.wav -af loudnorm=I=-14:TP=-1.5:LRA=11 -codec:a libmp3lame -b:a 160k voz/voz-voxcpm2-animo1.mp3
+          ffmpeg -y -v error -i voz/voz-voxcpm2-animo2-raw.wav -af atempo=1.12,loudnorm=I=-14:TP=-1.5:LRA=11 -codec:a libmp3lame -b:a 160k voz/voz-voxcpm2-animo2.mp3
+          cat voz/resultado-animo.txt
       - name: Subir artifact
         uses: actions/upload-artifact@v4
         with:
           name: voz-voxcpm2
           path: |
-            voz/voz-voxcpm2-liam.mp3
-            voz/resultado.txt
+            voz/voz-voxcpm2-animo1.mp3
+            voz/voz-voxcpm2-animo2.mp3
+            voz/resultado-animo.txt
       - name: Commitear resultado a la rama
         run: |
           git config user.name "vault-render"
           git config user.email "vault@users.noreply.github.com"
-          git add -f voz/voz-voxcpm2-liam.mp3 voz/resultado.txt
-          git commit -m "VoxCPM2 muestra Liam: audio + RTF" || echo "sin cambios"
+          git add -f voz/voz-voxcpm2-animo1.mp3 voz/voz-voxcpm2-animo2.mp3 voz/resultado-animo.txt
+          git commit -m "VoxCPM2 animo1+animo2: audios + resultado" || echo "sin cambios"
           git push origin HEAD:voz-voxcpm2
