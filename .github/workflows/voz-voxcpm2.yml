@@ -33,22 +33,22 @@ jobs:
       - name: Generar muestra clonando Liam
         env:
           HF_HOME: ~/.cache/huggingface
-        run: python voz/gen_exp.py
+        run: python voz/gen_ep2.py
       - name: Convertir a mp3
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          for f in voz/exp-*.wav; do ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 160k "${f%.wav}.mp3"; done
-          ls -la voz/exp-*.mp3
+          for f in voz/ep2-*.wav; do ffmpeg -y -v error -i "$f" -codec:a libmp3lame -b:a 160k "${f%.wav}.mp3"; done
+          ls -la voz/ep2-*.mp3
       - name: Subir artifact
         uses: actions/upload-artifact@v4
         with:
           name: voz-voxcpm2
           path: |
-            voz/exp-*.mp3
+            voz/ep2-*.mp3
       - name: Commitear resultado a la rama
         run: |
           git config user.name "vault-render"
           git config user.email "vault@users.noreply.github.com"
-          git add -f voz/exp-*.mp3
-          git commit -m "VoxCPM2 exp: frases clon Liam" || echo "sin cambios"
+          git add -f voz/ep2-*.mp3
+          git commit -m "VoxCPM2 ep2: frases clon Liam" || echo "sin cambios"
           git push origin HEAD:voz-voxcpm2
