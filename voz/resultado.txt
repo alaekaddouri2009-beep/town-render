@@ -1,0 +1,6 @@
+carga_descarga_s=40.6
+generacion_s=61.1
+audio_s=8.48
+RTF=7.21
+sr=48000
+RAM_pico_GB=11.95
