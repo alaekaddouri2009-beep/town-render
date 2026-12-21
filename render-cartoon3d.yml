@@ -1,0 +1,123 @@
+# Copiar a alaekaddouri2009-beep/town-render/.github/workflows/render-cartoon3d.yml
+# y el proyecto a town-render/cartoon3d/ (sin node_modules ni out/).
+# Repo publico = minutos Actions ilimitados. Render troceado en paralelo:
+# 20 jobs x ~102 frames. Aun a 8 s/frame con concurrency 2, cada job ~7 min
+# + setup ~2 min => video completo 67,5 s en ~10 min de reloj. 1/dia sobrado.
+name: render-cartoon3d
+on:
+  push:
+    branches: [main]
+    paths: ['cartoon3d/**', '.github/workflows/render-cartoon3d.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 90 frames draft | full = video completo"
+        type: choice
+        options: [test, full]
+        default: test
+      chunks:
+        description: "Jobs en paralelo (full)"
+        default: "20"
+  schedule:
+    # 05:30 Europe/Madrid aprox (04:30 UTC): 1 video/dia listo por la manana.
+    # Desactivar en Actions si aun no hay historia nueva que renderizar.
+    - cron: "30 4 * * *"
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+          CHUNKS: ${{ inputs.chunks || '20' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          total = 2025  # BRIDGE_FRAMES, 67.5 s a 30 fps
+          if os.environ["MODE"] == "test":
+              jobs = [dict(name="test", start=0, end=89, scale="0.25")]
+          else:
+              n = max(1, min(40, int(os.environ["CHUNKS"])))
+              size = -(-total // n)
+              jobs = [dict(name=f"chunk-{i:02d}", start=i*size,
+                           end=min(total, (i+1)*size)-1, scale="1")
+                      for i in range(n) if i*size < total]
+          print("matrix=" + json.dumps(jobs))
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: Cache Chrome Remotion
+        uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render ${{ matrix.job.name }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        working-directory: cartoon3d
+        env:
+          REMOTION_GL: swangle
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          npx remotion render src/index.ts BridgeShort "out/${{ matrix.job.name }}.mp4" \
+            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
+            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
+            --timeout=180000 --codec=h264
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee "out/${{ matrix.job.name }}.timing.txt"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon3d-${{ matrix.job.name }}
+          path: cartoon3d/out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cartoon3d-*
+          path: parts
+          merge-multiple: true
+      - name: Unir chunks con ffmpeg (concat sin recodificar)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls parts
+          for f in $(ls parts/*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy cartoon3d-final.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            -of default=noprint_wrappers=1 cartoon3d-final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon3d-final
+          path: cartoon3d-final.mp4
+          if-no-files-found: error
+          retention-days: 14
