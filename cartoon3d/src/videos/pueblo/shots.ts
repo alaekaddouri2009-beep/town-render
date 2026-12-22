@@ -2,7 +2,7 @@
 // regla visible, gag de intercambio/bostezo/sombra dentro del plano (u = progreso 0..1).
 import * as THREE from "three";
 import { Place, FxPlace } from "../bridge/cast";
-import { SET_X, Dyn, setLamp } from "./sets";
+import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
 
 export type Light = "day" | "golden" | "night";
@@ -44,6 +44,11 @@ export function resetDyn(d: Dyn, light: Light, set: string) {
   d.hucha.visible = false;
   d.ladder.visible = false; d.ladder.rotation.set(0, 0, 0);
   d.swingSeat.rotation.x = 0;
+  setSemaforo(d.semaforo, "green");
+  d.semaforo2.group.visible = false; setSemaforo(d.semaforo2, "off");
+  d.fridgeDoor.rotation.y = 0;
+  d.fridgeFood.visible = false;
+  d.pedButton.color.setRGB(0.5, 0.12, 0.1);
   (d.stars.material as THREE.PointsMaterial).opacity = 0;
   (d.moon.material as THREE.SpriteMaterial).opacity = light === "night" ? 0.95 : 0;
 }
@@ -705,6 +710,199 @@ const V3: Shot[] = [
   },
 ];
 
+// ================= ABSURDA · SEMÁFORO EN LA NEVERA (estilo 1%, historia original) =================
+const COCINA_CAM: [number, number, number] = [0, 2.8, 9.8];
+const COCINA_LOOK: [number, number, number] = [0.2, 1.8, -4.6];
+const V4: Shot[] = [
+  { // 1 frame 0: semáforo funcionando pegado a la nevera, Bruno orgulloso
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -2.4), Math.abs(Math.sin(t * 3.4)) * 0.06, -3.6, { expr: "grin", wave: Math.sin(t * 6) * 0.7, facing: 1, look: 1, scaleK: 1.08 }),
+      ],
+      fx: [B(X("cocina", -2.4), 0, -3.6, 1.1),
+        ...(u > 0.55 ? [FX.burst(X("cocina", 4.8), 3.4, -4.6, 1.0, 1)] : [])],
+    }),
+    dyn: (d, u) => setSemaforo(d.semaforo, u < 0.45 ? "red" : "green"),
+  },
+  { // 2 hermano se ríe: «¿la leche necesita permiso?»
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.hermano, X("cocina", -3.8), Math.abs(Math.sin(t * 7)) * 0.09, -3.4, { expr: "laugh", facing: 1, look: 1, tilt: Math.sin(t * 7) * 4 }),
+        P(C.bruno, X("cocina", -0.9), 0, -3.8, { expr: "stern", facing: -1, look: -1 }),
+      ],
+      fx: [B(X("cocina", -3.8), 0, -3.4, 1.15), B(X("cocina", -0.9), 0, -3.8, 1.1),
+        FX.bang(X("cocina", -3.8), 3.4, -3.2, 0.8, true)],
+    }),
+    dyn: (d) => setSemaforo(d.semaforo, "red"),
+  },
+  { // 3 Bruno espera el verde; al llegar, abre
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -1.6 + ease(step(u, 0.68, 0.25)) * 1.8), 0, -3.7,
+          { expr: u > 0.68 ? "grin" : "neutral", facing: 1, look: 1, blink: blinks(u, [0.2, 0.45]) }),
+        P(C.hermano, X("cocina", -4.3), 0, -4.4, { expr: "shock", scaleK: 0.95 }),
+      ],
+      fx: [B(X("cocina", -1.6), 0, -3.7, 1.1), B(X("cocina", -4.3), 0, -4.4, 1.1)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, u < 0.68 ? "red" : "green");
+      d.fridgeDoor.rotation.y = -1.55 * ease(step(u, 0.74, 0.22));
+      d.fridgeFood.visible = u > 0.74;
+    },
+  },
+  { // 4 contador 40 -> 4
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -2.6), 0, -3.6, { expr: "grin", wave: Math.sin(t * 5) * 0.6, facing: 1 }),
+        P(C.hermano, X("cocina", -4.5), 0, -4.2, { expr: "shock", scaleK: 0.95 }),
+      ],
+      fx: [B(X("cocina", -2.6), 0, -3.6, 1.1), FX.counter440(X("cocina", 0.2), 4.35, -4.4, 0.92)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, u < 0.5 ? "green" : "red");
+      d.fridgeDoor.rotation.y = -1.2 * Math.abs(Math.sin(u * Math.PI * 2));
+      d.fridgeFood.visible = true;
+    },
+  },
+  { // 5 rojo de un minuto: hermano impaciente, Bruno tranquilo
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.hermano, X("cocina", -3.4 + Math.sin(t * 2.2) * 0.55), 0, -3.5, { expr: "nervous", mode: "stroll", phase: (t * 0.9) % 1, facing: 1 }),
+        P(C.bruno, X("cocina", -0.7), 0, -3.9, { expr: "smile_closed", blink: blinks(u, [0.3, 0.65]) }),
+      ],
+      fx: [B(X("cocina", -3.4), 0, -3.5, 1.15), B(X("cocina", -0.7), 0, -3.9, 1.1),
+        FX.clock10(X("cocina", 0.6), 4.4, -4.4, 0.8)],
+    }),
+    dyn: (d) => setSemaforo(d.semaforo, "red"),
+  },
+  { // 6 nevera llena por primera vez en meses
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -1.9), Math.abs(Math.sin(t * 4)) * 0.07, -3.5, { expr: "grin", wave: Math.sin(t * 7) * 0.8, facing: 1 }),
+        P(C.hermano, X("cocina", -4.4), 0, -4.1, { expr: "shock", scaleK: 0.97 }),
+      ],
+      fx: [B(X("cocina", -1.9), 0, -3.5, 1.1), FX.heart(X("cocina", 1.8), 4.1, -4.5, 0.9),
+        FX.starsBurst(X("cocina", 2.2), 3.2, -4.4, 1.0, Math.floor(t * 3) % 3)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, "green");
+      d.fridgeDoor.rotation.y = -1.85 * ease(step(u, 0.08, 0.3));
+      d.fridgeFood.visible = true;
+    },
+  },
+  { // 7 el vecino copia: segundo semáforo + paso de cebra
+    set: "cocina", light: "day", cam: [0, 2.9, 9.4], look: [0, 1.7, -4.6],
+    build: (u, t) => ({
+      places: [
+        P(C.vecino, X("cocina", -4.6), Math.abs(Math.sin(t * 3.6)) * 0.06, -3.5, { expr: "grin", wave: Math.sin(t * 6) * 0.7, facing: 1 }),
+        P(C.bruno, X("cocina", -1.2), 0, -3.9, { expr: "shock", facing: -1, look: -1 }),
+        P(C.hermano, X("cocina", 0.9), 0, -4.5, { expr: "laugh", scaleK: 0.95 }),
+      ],
+      fx: [B(X("cocina", -4.6), 0, -3.5, 1.1), B(X("cocina", -1.2), 0, -3.9, 1.1)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, "green");
+      d.semaforo2.group.visible = u > 0.3;
+      setSemaforo(d.semaforo2, u > 0.3 ? (u < 0.65 ? "red" : "green") : "off");
+    },
+  },
+  { // 8 cola de la calle entera delante de la nevera
+    set: "cocina", light: "golden", cam: [0, 3.1, 10.6], look: [0, 1.6, -4.4],
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", 0.6), 0, -3.4, { expr: "grin", facing: 1, look: 1 }),
+        P(C.hermano, X("cocina", -1.5), 0, -3.1, { expr: "nervous", mode: "stroll", phase: (t * 0.5) % 1 }),
+        P(C.vecina, X("cocina", -3.2), 0, -2.8, { expr: "neutral", scaleK: 0.96 }),
+        P(C.vecino, X("cocina", -4.8), 0, -2.5, { expr: "neutral", scaleK: 0.94 }),
+        P(C.panadero, X("cocina", -6.3), 0, -2.2, { expr: "smile", overlay: "pan", scaleK: 0.92 }),
+        P(C.abuela, X("cocina", 2.6), 0, -4.6, { expr: "laugh", scaleK: 0.94 }),
+      ],
+      fx: [B(X("cocina", 0.6), 0, -3.4, 1.1), B(X("cocina", -1.5), 0, -3.1, 1.1), B(X("cocina", -3.2), 0, -2.8, 1.05)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, u < 0.7 ? "red" : "green");
+      d.semaforo2.group.visible = true; setSemaforo(d.semaforo2, "red");
+    },
+  },
+  { // 9 noche: ámbar, nadie se atreve
+    set: "cocina", light: "night", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -1.7), 0, -3.7, { expr: "neutral", facing: 1, look: 1, blink: blinks(u, [0.35, 0.7]) }),
+        P(C.hermano, X("cocina", -3.9), 0, -3.5, { expr: "nervous", tilt: Math.sin(t * 9) * 1.6 }),
+        P(C.vecino, X("cocina", -5.4), 0, -4.4, { expr: "shock", scaleK: 0.94 }),
+      ],
+      fx: [B(X("cocina", -1.7), 0, -3.7, 1.1), B(X("cocina", -3.9), 0, -3.5, 1.15),
+        FX.bang(X("cocina", -3.9), 3.4, -3.3, 0.8, true)],
+    }),
+    dyn: (d) => setSemaforo(d.semaforo, "amber"),
+  },
+  { // 10 botón de peatón -> verde -> solo un yogur
+    set: "cocina", light: "night", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -0.4 + ease(step(u, 0.55, 0.3)) * 1.2), 0, -3.5,
+          { expr: u > 0.55 ? "grin" : "neutral", facing: 1, look: 1, wave: u < 0.4 ? Math.sin(t * 8) * 0.5 : undefined }),
+        P(C.hermano, X("cocina", -3.8), 0, -3.9, { expr: u > 0.7 ? "shock" : "nervous" }),
+      ],
+      fx: [B(X("cocina", -0.4), 0, -3.5, 1.1),
+        ...(u > 0.72 ? [FX.yogur(X("cocina", 2.6), 2.5, -4.2, 0.95)] : [])],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, u < 0.45 ? "amber" : "green");
+      if (u > 0.38) d.pedButton.color.setRGB(0.4, 3.0, 0.9);
+      d.fridgeDoor.rotation.y = -1.6 * ease(step(u, 0.58, 0.25));
+      d.fridgeFood.visible = u > 0.58;
+    },
+  },
+  { // 11 hermano baja la cabeza: «Vale. Funciona.»
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.hermano, X("cocina", -3.5), 0, -3.5, { expr: "relief", headTilt: 24 * ease(step(u, 0.15, 0.4)), facing: 1 }),
+        P(C.bruno, X("cocina", -1.0), 0, -3.8, { expr: "grin", wave: Math.sin(t * 5) * 0.55, facing: -1 }),
+      ],
+      fx: [B(X("cocina", -3.5), 0, -3.5, 1.15), B(X("cocina", -1.0), 0, -3.8, 1.1),
+        FX.heart(X("cocina", -2.2), 3.5, -3.4, 0.85)],
+    }),
+    dyn: (d) => setSemaforo(d.semaforo, "green"),
+  },
+  { // 12 explicación: aire caliente en cada apertura
+    set: "cocina", light: "day", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -2.7), 0, -3.6, { expr: "grin", wave: Math.sin(t * 6) * 0.65, facing: 1, look: 1 }),
+        P(C.hermano, X("cocina", -4.7), 0, -4.2, { expr: "shock", scaleK: 0.95 }),
+      ],
+      fx: [B(X("cocina", -2.7), 0, -3.6, 1.1),
+        FX.heatWaves(X("cocina", 1.6), 3.1, -4.4, 0.95, Math.floor(t * 2) % 2)],
+    }),
+    dyn: (d, u) => {
+      setSemaforo(d.semaforo, "red");
+      d.fridgeDoor.rotation.y = -1.75 * ease(step(u, 0.05, 0.3));
+      d.fridgeFood.visible = true;
+    },
+  },
+  { // 13 cena tranquilo, semáforo en verde
+    set: "cocina", light: "golden", cam: COCINA_CAM, look: COCINA_LOOK,
+    build: (u, t) => ({
+      places: [
+        P(C.bruno, X("cocina", -2.2), 0.5, -3.3, { expr: "smile_closed", mode: "sit", blink: blinks(u, [0.3, 0.65]), scaleK: 1.05 }),
+        P(C.hermano, X("cocina", -4.4), 0.5, -3.6, { expr: "grin", mode: "sit", wave: Math.sin(t * 5) * 0.5, scaleK: 0.98 }),
+      ],
+      fx: [FX.heart(X("cocina", -2.2), 3.4, -3.2, 0.9),
+        FX.starsBurst(X("cocina", 2.4), 4.2, -4.5, 1.0, Math.floor(t * 2) % 3)],
+    }),
+    dyn: (d) => setSemaforo(d.semaforo, "green"),
+  },
+];
+
 export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrames: number; frames?: number[] }> = {
   v1: {
     shots: V1, totalFrames: 2039, frames: [139,117,151,131,153,120,164,147,147,141,184,151,110,184],
@@ -761,6 +959,24 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "Iván miró su escalera. Miró el cielo. Y bostezó a propósito.",
       "La última farola se apagó. Y el pueblo aplaudió en la oscuridad.",
       "Ahora, los viernes, Iván apaga el pueblo. Y enciende el cielo.",
+    ],
+  },
+  absurda: {
+    shots: V4, totalFrames: 2100, frames: [152, 124, 124, 152, 152, 138, 180, 180, 236, 167, 105, 209, 181],
+    lines: [
+      "Bruno puso un semáforo en la puerta de su nevera. Funcionando.",
+      "Su hermano se rio: «¿Ahora la leche necesita permiso?»",
+      "Bruno no dijo nada. Solo esperó la luz verde.",
+      "El primer día, la nevera se abrió cuatro veces. Antes, cuarenta.",
+      "La luz roja duraba un minuto. Suficiente pa' pensarlo dos veces.",
+      "A la semana, quedaba comida. Por primera vez en meses.",
+      "El vecino copió la idea. Puso dos semáforos. Y un paso de cebra.",
+      "La calle entera empezó a hacer cola. Delante de la nevera de Bruno.",
+      "A las diez de la noche, el semáforo se quedó en ámbar. Nadie se atrevía a abrir.",
+      "Bruno pulsó el botón de peatón. Verde. Y sacó solo un yogur.",
+      "Su hermano bajó la cabeza: «Vale. Funciona.»",
+      "Es simple: cada apertura mete aire caliente. Y cada visita sin hambre vacía la nevera.",
+      "Ahora el semáforo manda en la cocina. Y Bruno, por fin, cena tranquilo.",
     ],
   },
 };

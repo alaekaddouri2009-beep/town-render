@@ -9,6 +9,7 @@ export const Root: React.FC = () => (
     <Composition id="PuebloV1" component={PuebloShort} defaultProps={{ variant: "v1" }} durationInFrames={PUEBLO_FRAMES.v1} fps={30} width={1080} height={1920} />
     <Composition id="PuebloV2" component={PuebloShort} defaultProps={{ variant: "v2" }} durationInFrames={PUEBLO_FRAMES.v2} fps={30} width={1080} height={1920} />
     <Composition id="PuebloV3" component={PuebloShort} defaultProps={{ variant: "v3" }} durationInFrames={PUEBLO_FRAMES.v3} fps={30} width={1080} height={1920} />
+    <Composition id="AbsurdaNevera" component={PuebloShort} defaultProps={{ variant: "absurda" }} durationInFrames={PUEBLO_FRAMES.absurda} fps={30} width={1080} height={1920} />
     {/* genérica parametrizada: --props='{"variant":"v2"}' (duración = v1; para render final usar PuebloV1/V2/V3) */}
     <Composition id="PuebloShort" component={PuebloShort} defaultProps={{ variant: "v1" }} durationInFrames={PUEBLO_FRAMES.v1} fps={30} width={1080} height={1920} />
   </>

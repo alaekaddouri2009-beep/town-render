@@ -19,7 +19,7 @@ import { Actor, Fx, Pool } from "../bridge/cast";
 import { buildPueblo, Dyn, SET_X } from "./sets";
 import { VIDEOS, Light, placeSky, resetDyn, shotAt } from "./shots";
 
-export const PUEBLO_FRAMES = { v1: VIDEOS.v1.totalFrames, v2: VIDEOS.v2.totalFrames, v3: VIDEOS.v3.totalFrames };
+export const PUEBLO_FRAMES = { v1: VIDEOS.v1.totalFrames, v2: VIDEOS.v2.totalFrames, v3: VIDEOS.v3.totalFrames, absurda: VIDEOS.absurda.totalFrames };
 
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; dpr?: number };
 const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });

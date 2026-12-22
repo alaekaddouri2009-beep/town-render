@@ -24,6 +24,9 @@ export const CAST = {
   vecino: adult({ jacket: "#5d7a3a", pants: "#4a4238", boots: "#3a2a1c", hat: "tophat", skin: "#ffe2c2" }, 43),
   ninoPijama: kid({ jacket: "#7ab6e8", pants: "#5a8fc2", boots: "#ffffff", hat: "hair", hair: "#5a3b2a", skin: "#f5c9a0" }, 46),
   ninaPijama: kid({ jacket: "#f2a7bb", pants: "#e88aa5", boots: "#ffffff", hat: "hair", hair: "#241726", skin: "#c99067" }, 49),
+  // absurda semáforo-nevera (22 dic): Bruno serio + hermano burlón
+  bruno: adult({ jacket: "#2f9a8a", pants: "#2e3440", boots: "#16171b", hat: "hair", hair: "#241726", skin: "#c99067" }, 52),
+  hermano: adult({ jacket: "#e2453c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#ffd23f", skin: "#f5c9a0", build: "stout" }, 55),
 };
 export type CastName = keyof typeof CAST;
 
@@ -381,6 +384,33 @@ export const FX = {
         p.ell(cx, cy, r, r * 0.92, "#ffd23f", 11);
         text(p, "€", cx, cy, r * 1.05, "#b97e1e", "#ffd23f");
       }
+    },
+  }),
+  counter440: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "counter440", cw: 720, ch: 340, x, y, z, w: 3.0 * s, h: 1.42 * s,
+    draw: (p) => {
+      p.poly([[20, 30], [700, 30], [700, 280], [20, 280]], "#fff3d6", 14);
+      text(p, "ANTES 40", 360, 102, 84, "#d23b2e", "#fff3d6");
+      text(p, "HOY 4", 360, 208, 104, "#2f9a5a", "#fff3d6");
+    },
+  }),
+  yogur: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "yogur", cw: 320, ch: 380, x, y, z, w: 1.15 * s, h: 1.37 * s,
+    draw: (p) => {
+      p.poly([[70, 90], [250, 90], [228, 330], [92, 330]], "#ffffff", 12);
+      p.poly([[58, 58], [262, 58], [262, 98], [58, 98]], "#7ab6e8", 10);
+      p.ell(160, 205, 58, 58, "#e86e9a", 9);
+      text(p, "YOGUR", 160, 205, 44, "#ffffff", "#e86e9a");
+    },
+  }),
+  heatWaves: (x: number, y: number, z: number, s = 1, k = 0): FxPlace => ({
+    key: "heat" + k, cw: 560, ch: 340, x, y, z, w: 2.4 * s, h: 1.46 * s,
+    draw: (p) => {
+      for (let i = 0; i < 4; i++) {
+        const cx = 90 + i * 128, ph = (k + i) % 2 ? 26 : -26;
+        p.stroke([[cx, 300], [cx + ph, 220], [cx - ph, 140], [cx + ph, 60]], 26, "#f08a2c");
+      }
+      text(p, "AIRE CALIENTE", 280, 322, 52, "#d23b2e", "#ffffff");
     },
   }),
   sign10: (x: number, y: number, z: number, s = 1): FxPlace => ({
