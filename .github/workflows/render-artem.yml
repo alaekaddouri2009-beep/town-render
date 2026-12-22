@@ -19,40 +19,18 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg unzip libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
       - name: clone artem upstream
-        run: git clone --depth 1 https://github.com/artemnovitckii/claude-animation-skills.git artem-src
+        run: git clone --depth 1 https://github.com/artemnovitckii/claude-animation-skills.git /tmp/artem-src
       - name: setup kit
-        run: bash artem-src/kit/setup.sh
+        run: bash /tmp/artem-src/kit/setup.sh
       - name: render roblox
         run: |
+          rm -rf /tmp/artem-roblox episodes
+          mkdir -p /tmp/artem-roblox
+          cd /tmp/artem-roblox
           cat > spec.json <<'JSON'
           {"lines":["el suelo","es","LAVA"],"oof":"oof","board":["NO","CORRER"],"hoodie":"#2f6bff","beanie":"#ffc928","out":"roblox-muestra.mp4","hold":1.5}
           JSON
-          python3 artem-src/skills/roblox/build.py spec.json
+          python3 /tmp/artem-src/skills/roblox/build.py spec.json
           ls -la *.mp4; ffprobe -v error -show_entries format=duration -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 roblox-muestra.mp4
       - uses: actions/upload-artifact@v4
-        with: {name: artem-roblox, path: roblox-muestra.mp4, retention-days: 14}
-  zach:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: {node-version: 20}
-      - name: deps
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg unzip libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
-      - name: clone artem upstream
-        run: git clone --depth 1 https://github.com/artemnovitckii/claude-animation-skills.git artem-src
-      - name: setup kit
-        run: bash artem-src/kit/setup.sh
-      - name: render zach
-        env: {GL: swiftshader}
-        run: |
-          cp -R artem-src/skills/zach-d-films/engine zach-proj
-          ln -s "$PWD/artem-src/kit/node_modules" zach-proj/node_modules
-          cd zach-proj && node render.mjs video silent.mp4 30
-          ffmpeg -y -i silent.mp4 -vf scale=1080:1920:flags=lanczos -c:v libx264 -crf 19 -pix_fmt yuv420p -an ../zach-muestra.mp4
-          ffprobe -v error -show_entries format=duration -show_entries stream=width,height,codec_name -of default=noprint_wrappers=1 ../zach-muestra.mp4
-      - uses: actions/upload-artifact@v4
-        with: {name: artem-zach, path: zach-muestra.mp4, retention-days: 14}
+        with: {name: artem-roblox, path: /tmp/artem-roblox/roblox-muestra.mp4, retention-days: 14}
