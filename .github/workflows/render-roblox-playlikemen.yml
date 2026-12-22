@@ -33,9 +33,16 @@ jobs:
       - name: deps sistema
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg unzip libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
-      - name: deps python (voz y tiempos)
-        run: pip install --quiet kokoro faster-whisper soundfile numpy scipy pillow
+          sudo apt-get install -y -qq ffmpeg unzip espeak-ng libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: deps python (voz y tiempos, versiones fijadas)
+        # kokoro 0.9.4 (abr 2025, Python >=3.10,<3.13) no fija torch:
+        # sin pin pip mete el torch CUDA más nuevo y rompe. Combo probado
+        # en CPU: torch 2.8.0+cpu + kokoro 0.9.4 sobre Python 3.11.
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --quiet --index-url https://download.pytorch.org/whl/cpu "torch==2.8.0+cpu"
+          python -m pip install --quiet "kokoro==0.9.4" "faster-whisper==1.2.1" soundfile "numpy<2.3" scipy pillow
+          python -c "import torch, kokoro; print('torch', torch.__version__, '| kokoro ok, cuda', torch.cuda.is_available())"
       - name: clonar playlikemen upstream (commit fijado)
         run: |
           git clone --quiet "$UPSTREAM" "$RUNNER_TEMP/playlikemen"
