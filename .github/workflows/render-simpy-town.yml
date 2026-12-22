@@ -22,7 +22,7 @@ jobs:
           test "$(git -C engine rev-parse HEAD)" = "$PIN"
       - name: Install deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
           python -m pip install -q --upgrade pip
           python -m pip install -q -r engine/requirements.txt
       - name: Write original script and plan
@@ -363,15 +363,147 @@ jobs:
           git clone --depth 1 "$UPSTREAM" engine
           test "$(git -C engine rev-parse HEAD)" = "$PIN"
           tar -xzf prepared.tgz -C engine/bounce/clips
-      - name: Patch EEVEE engine id for Blender 4.5 (BLENDER_EEVEE -> BLENDER_EEVEE_NEXT)
+      - name: Patch engine for Blender 4.5.3 + Linux (compositor tree, EEVEE_NEXT, fonts)
         run: |
-          sed -i 's/"BLENDER_EEVEE"/"BLENDER_EEVEE_NEXT"/g' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
-          grep -rn 'BLENDER_EEVEE' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
-          ! grep -rn '"BLENDER_EEVEE"' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          root = pathlib.Path("engine")
+
+          # --- Compositor: Blender <=4.5 needs scene.use_nodes/scene.node_tree; the
+          # node-group API (scene.compositing_node_group) is Blender 5.0+. Creating a
+          # standalone "bounce_comp" CompositorNodeTree on 4.5 makes RLayers illegal
+          # ("must be compositing node tree of scene"). Replace build_compositor
+          # wholesale with a dual-version implementation.
+          p = root / "bounce/render/blender_render.py"
+          s = p.read_text()
+          start = s.index("def build_compositor(lk):")
+          end = s.index("\nbuild_compositor(LOOK)", start)
+          new_func = '''def build_compositor(lk):
+              """Exposure -> bloom (glare) -> to sRGB -> saturation, contrast, lift -> back to linear.
+              Blender <=4.5: scene.use_nodes + scene.node_tree + CompositorNodeComposite.
+              Blender 5.0+: compositing node group + NodeGroupOutput."""
+              if bpy.app.version >= (5, 0, 0):
+                  ng = bpy.data.node_groups.new("bounce_comp", "CompositorNodeTree")
+                  try:
+                      ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+                  except Exception:
+                      pass
+              else:
+                  scene.use_nodes = True
+                  ng = scene.node_tree
+                  ng.nodes.clear()
+              N, L = ng.nodes, ng.links.new
+              rl = N.new("CompositorNodeRLayers")
+              cur = rl.outputs["Image"]
+              if lk.get("exposure"):
+                  ex = N.new("CompositorNodeExposure")
+                  ex.inputs["Exposure"].default_value = lk["exposure"]
+                  L(cur, ex.inputs["Image"])
+                  cur = ex.outputs["Image"]
+              if lk.get("bloom"):
+                  g = N.new("CompositorNodeGlare")
+                  try:
+                      g.inputs["Type"].default_value = "Bloom"
+                  except Exception:
+                      g.glare_type = "BLOOM"
+                  try:
+                      g.inputs["Quality"].default_value = "High" if final else "Medium"
+                  except Exception:
+                      pass
+                  g.inputs["Threshold"].default_value = lk.get("bloom_threshold", 0.9)
+                  g.inputs["Smoothness"].default_value = 0.25
+                  g.inputs["Strength"].default_value = lk["bloom"]
+                  g.inputs["Size"].default_value = lk.get("bloom_size", 0.55)
+                  L(cur, g.inputs["Image"])
+                  cur = g.outputs["Image"]
+              to = N.new("CompositorNodeConvertColorSpace")
+              to.from_color_space, to.to_color_space = "Linear Rec.709", "sRGB"
+              L(cur, to.inputs["Image"])
+              cur = to.outputs["Image"]
+              if abs(lk.get("sat", 1.0) - 1.0) > 1e-3:
+                  hs = N.new("CompositorNodeHueSat")
+                  hs.inputs["Saturation"].default_value = lk["sat"]
+                  L(cur, hs.inputs["Image"])
+                  cur = hs.outputs["Image"]
+              if abs(lk.get("contrast", 0.0)) > 1e-3:
+                  bc = N.new("CompositorNodeBrightContrast")
+                  bc.inputs["Contrast"].default_value = 100.0 * lk["contrast"]
+                  L(cur, bc.inputs["Image"])
+                  cur = bc.outputs["Image"]
+              lift = lk.get("lift") or (0, 0, 0)
+              if any(abs(v) > 1e-4 for v in lift):
+                  mx = N.new("ShaderNodeMix")
+                  mx.data_type = "RGBA"
+                  mx.blend_type = "ADD"
+                  mx.inputs[0].default_value = 1.0
+                  L(cur, mx.inputs[6])
+                  mx.inputs[7].default_value = (lift[0], lift[1], lift[2], 1.0)
+                  cur = mx.outputs[2]
+              back = N.new("CompositorNodeConvertColorSpace")
+              back.from_color_space, back.to_color_space = "sRGB", "Linear Rec.709"
+              L(cur, back.inputs["Image"])
+              if bpy.app.version >= (5, 0, 0):
+                  out = N.new("NodeGroupOutput")
+                  L(back.outputs["Image"], out.inputs[0])
+                  scene.compositing_node_group = ng
+              else:
+                  out = N.new("CompositorNodeComposite")
+                  L(back.outputs["Image"], out.inputs["Image"])
+              try:
+                  scene.render.use_compositing = True
+              except Exception:
+                  pass
+          '''
+          s = s[:start] + new_func + s[end:]
+          s = s.replace('"BLENDER_EEVEE"', '"BLENDER_EEVEE_NEXT"')
+          p.write_text(s)
+          assert "scene.use_nodes = True" in s and "CompositorNodeComposite" in s
+          assert '"BLENDER_EEVEE"' not in s
+
+          thumb = root / "bounce/tools/thumb_blender.py"
+          if thumb.exists():
+              t = thumb.read_text().replace('"BLENDER_EEVEE"', '"BLENDER_EEVEE_NEXT"')
+              thumb.write_text(t)
+              assert '"BLENDER_EEVEE"' not in t
+
+          # --- Fonts: Windows font paths do not exist on the Linux runner.
+          # Arial Rounded Bold / Arial Bold / Segoe UI Semibold -> Liberation Sans Bold
+          # (metric-compatible Arial clone, fonts-liberation) with DejaVu as backup.
+          BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+          WIN_FONTS = ["ARLRDBD.TTF", "arialbd.ttf", "SegUIVar.ttf", "seguisb.ttf"]
+          for f in sorted((root / "bounce").rglob("*.py")):
+              t = f.read_text()
+              orig = t
+              for name in WIN_FONTS:
+                  # os.path.join(WINF, "arialbd.ttf") -> "/usr/share/.../LiberationSans-Bold.ttf"
+                  t = re.sub(r'os\.path\.join\(\s*WINF\s*,\s*"' + re.escape(name) + r'"\s*\)',
+                             '"' + BOLD + '"', t)
+                  # r"C:\Windows\Fonts\ARLRDBD.TTF" (raw or escaped) -> Linux path
+                  t = re.sub(r'r?"C:\\\\Windows\\\\Fonts\\\\' + re.escape(name) + r'"',
+                             '"' + BOLD + '"', t)
+                  t = re.sub(r'r?"C:\\Windows\\Fonts\\' + re.escape(name) + r'"',
+                             '"' + BOLD + '"', t)
+              # Liberation Sans is not a variable font: drop the variation name.
+              t = t.replace('"Semibold Display"', "None")
+              if t != orig:
+                  f.write_text(t)
+                  print("fonts patched:", f)
+
+          leftovers = []
+          for f in sorted((root / "bounce").rglob("*.py")):
+              t = f.read_text()
+              for name in WIN_FONTS:
+                  if name in t:
+                      leftovers.append((str(f), name))
+          assert not leftovers, leftovers
+          print("patch OK: compositor dual 4.5/5.0, EEVEE_NEXT, Linux fonts")
+          PY
       - name: Install deps and Blender 4.5.3
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6 libxext6 libxfixes3 libxxf86vm1 libxrender1 libxrandr2 libxinerama1 libxcursor1
+          sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6 libxext6 libxfixes3 libxxf86vm1 libxrender1 libxrandr2 libxinerama1 libxcursor1 fonts-liberation fonts-dejavu-core
           python -m pip install -q --upgrade pip
           python -m pip install -q -r engine/requirements.txt
           curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz | tar -xJ
@@ -405,11 +537,144 @@ jobs:
           mkdir -p "engine/bounce/clips/$CLIP/segs"
           for i in $(seq 0 17); do tar -xzf "seg-$i.tgz" -C "engine/bounce/clips/$CLIP/segs"; done
           ls "engine/bounce/clips/$CLIP/segs"
-          sed -i 's/"BLENDER_EEVEE"/"BLENDER_EEVEE_NEXT"/g' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
-          ! grep -rn '"BLENDER_EEVEE"' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          root = pathlib.Path("engine")
+
+          # --- Compositor: Blender <=4.5 needs scene.use_nodes/scene.node_tree; the
+          # node-group API (scene.compositing_node_group) is Blender 5.0+. Creating a
+          # standalone "bounce_comp" CompositorNodeTree on 4.5 makes RLayers illegal
+          # ("must be compositing node tree of scene"). Replace build_compositor
+          # wholesale with a dual-version implementation.
+          p = root / "bounce/render/blender_render.py"
+          s = p.read_text()
+          start = s.index("def build_compositor(lk):")
+          end = s.index("\nbuild_compositor(LOOK)", start)
+          new_func = '''def build_compositor(lk):
+              """Exposure -> bloom (glare) -> to sRGB -> saturation, contrast, lift -> back to linear.
+              Blender <=4.5: scene.use_nodes + scene.node_tree + CompositorNodeComposite.
+              Blender 5.0+: compositing node group + NodeGroupOutput."""
+              if bpy.app.version >= (5, 0, 0):
+                  ng = bpy.data.node_groups.new("bounce_comp", "CompositorNodeTree")
+                  try:
+                      ng.interface.new_socket("Image", in_out="OUTPUT", socket_type="NodeSocketColor")
+                  except Exception:
+                      pass
+              else:
+                  scene.use_nodes = True
+                  ng = scene.node_tree
+                  ng.nodes.clear()
+              N, L = ng.nodes, ng.links.new
+              rl = N.new("CompositorNodeRLayers")
+              cur = rl.outputs["Image"]
+              if lk.get("exposure"):
+                  ex = N.new("CompositorNodeExposure")
+                  ex.inputs["Exposure"].default_value = lk["exposure"]
+                  L(cur, ex.inputs["Image"])
+                  cur = ex.outputs["Image"]
+              if lk.get("bloom"):
+                  g = N.new("CompositorNodeGlare")
+                  try:
+                      g.inputs["Type"].default_value = "Bloom"
+                  except Exception:
+                      g.glare_type = "BLOOM"
+                  try:
+                      g.inputs["Quality"].default_value = "High" if final else "Medium"
+                  except Exception:
+                      pass
+                  g.inputs["Threshold"].default_value = lk.get("bloom_threshold", 0.9)
+                  g.inputs["Smoothness"].default_value = 0.25
+                  g.inputs["Strength"].default_value = lk["bloom"]
+                  g.inputs["Size"].default_value = lk.get("bloom_size", 0.55)
+                  L(cur, g.inputs["Image"])
+                  cur = g.outputs["Image"]
+              to = N.new("CompositorNodeConvertColorSpace")
+              to.from_color_space, to.to_color_space = "Linear Rec.709", "sRGB"
+              L(cur, to.inputs["Image"])
+              cur = to.outputs["Image"]
+              if abs(lk.get("sat", 1.0) - 1.0) > 1e-3:
+                  hs = N.new("CompositorNodeHueSat")
+                  hs.inputs["Saturation"].default_value = lk["sat"]
+                  L(cur, hs.inputs["Image"])
+                  cur = hs.outputs["Image"]
+              if abs(lk.get("contrast", 0.0)) > 1e-3:
+                  bc = N.new("CompositorNodeBrightContrast")
+                  bc.inputs["Contrast"].default_value = 100.0 * lk["contrast"]
+                  L(cur, bc.inputs["Image"])
+                  cur = bc.outputs["Image"]
+              lift = lk.get("lift") or (0, 0, 0)
+              if any(abs(v) > 1e-4 for v in lift):
+                  mx = N.new("ShaderNodeMix")
+                  mx.data_type = "RGBA"
+                  mx.blend_type = "ADD"
+                  mx.inputs[0].default_value = 1.0
+                  L(cur, mx.inputs[6])
+                  mx.inputs[7].default_value = (lift[0], lift[1], lift[2], 1.0)
+                  cur = mx.outputs[2]
+              back = N.new("CompositorNodeConvertColorSpace")
+              back.from_color_space, back.to_color_space = "sRGB", "Linear Rec.709"
+              L(cur, back.inputs["Image"])
+              if bpy.app.version >= (5, 0, 0):
+                  out = N.new("NodeGroupOutput")
+                  L(back.outputs["Image"], out.inputs[0])
+                  scene.compositing_node_group = ng
+              else:
+                  out = N.new("CompositorNodeComposite")
+                  L(back.outputs["Image"], out.inputs["Image"])
+              try:
+                  scene.render.use_compositing = True
+              except Exception:
+                  pass
+          '''
+          s = s[:start] + new_func + s[end:]
+          s = s.replace('"BLENDER_EEVEE"', '"BLENDER_EEVEE_NEXT"')
+          p.write_text(s)
+          assert "scene.use_nodes = True" in s and "CompositorNodeComposite" in s
+          assert '"BLENDER_EEVEE"' not in s
+
+          thumb = root / "bounce/tools/thumb_blender.py"
+          if thumb.exists():
+              t = thumb.read_text().replace('"BLENDER_EEVEE"', '"BLENDER_EEVEE_NEXT"')
+              thumb.write_text(t)
+              assert '"BLENDER_EEVEE"' not in t
+
+          # --- Fonts: Windows font paths do not exist on the Linux runner.
+          # Arial Rounded Bold / Arial Bold / Segoe UI Semibold -> Liberation Sans Bold
+          # (metric-compatible Arial clone, fonts-liberation) with DejaVu as backup.
+          BOLD = "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"
+          WIN_FONTS = ["ARLRDBD.TTF", "arialbd.ttf", "SegUIVar.ttf", "seguisb.ttf"]
+          for f in sorted((root / "bounce").rglob("*.py")):
+              t = f.read_text()
+              orig = t
+              for name in WIN_FONTS:
+                  # os.path.join(WINF, "arialbd.ttf") -> "/usr/share/.../LiberationSans-Bold.ttf"
+                  t = re.sub(r'os\.path\.join\(\s*WINF\s*,\s*"' + re.escape(name) + r'"\s*\)',
+                             '"' + BOLD + '"', t)
+                  # r"C:\Windows\Fonts\ARLRDBD.TTF" (raw or escaped) -> Linux path
+                  t = re.sub(r'r?"C:\\\\Windows\\\\Fonts\\\\' + re.escape(name) + r'"',
+                             '"' + BOLD + '"', t)
+                  t = re.sub(r'r?"C:\\Windows\\Fonts\\' + re.escape(name) + r'"',
+                             '"' + BOLD + '"', t)
+              # Liberation Sans is not a variable font: drop the variation name.
+              t = t.replace('"Semibold Display"', "None")
+              if t != orig:
+                  f.write_text(t)
+                  print("fonts patched:", f)
+
+          leftovers = []
+          for f in sorted((root / "bounce").rglob("*.py")):
+              t = f.read_text()
+              for name in WIN_FONTS:
+                  if name in t:
+                      leftovers.append((str(f), name))
+          assert not leftovers, leftovers
+          print("patch OK: compositor dual 4.5/5.0, EEVEE_NEXT, Linux fonts")
+          PY
       - name: Install deps
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-liberation fonts-dejavu-core
           python -m pip install -q --upgrade pip
           python -m pip install -q -r engine/requirements.txt
       - name: Post (grade, one-word captions, foley, music, mix, encode)
