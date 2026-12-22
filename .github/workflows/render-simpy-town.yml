@@ -363,13 +363,18 @@ jobs:
           git clone --depth 1 "$UPSTREAM" engine
           test "$(git -C engine rev-parse HEAD)" = "$PIN"
           tar -xzf prepared.tgz -C engine/bounce/clips
+      - name: Patch EEVEE engine id for Blender 4.5 (BLENDER_EEVEE -> BLENDER_EEVEE_NEXT)
+        run: |
+          sed -i 's/"BLENDER_EEVEE"/"BLENDER_EEVEE_NEXT"/g' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
+          grep -rn 'BLENDER_EEVEE' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
+          ! grep -rn '"BLENDER_EEVEE"' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
       - name: Install deps and Blender 4.5.3
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg libgl1 libegl1 libx11-6 libxi6 libxkbcommon0 libsm6 libxext6 libxfixes3 libxxf86vm1 libxrender1 libxrandr2 libxinerama1 libxcursor1
           python -m pip install -q --upgrade pip
           python -m pip install -q -r engine/requirements.txt
-          curl -fsSL https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz | tar -xJ
+          curl -fsSL --retry 5 --retry-delay 5 --retry-all-errors https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz | tar -xJ
           echo "BLENDER=$PWD/blender-4.5.3-linux-x64/blender" >> "$GITHUB_ENV"
           ./blender-4.5.3-linux-x64/blender --background --version | head -1
       - name: Render segment ${{ matrix.seg }} at 1080x1920
@@ -400,6 +405,8 @@ jobs:
           mkdir -p "engine/bounce/clips/$CLIP/segs"
           for i in $(seq 0 17); do tar -xzf "seg-$i.tgz" -C "engine/bounce/clips/$CLIP/segs"; done
           ls "engine/bounce/clips/$CLIP/segs"
+          sed -i 's/"BLENDER_EEVEE"/"BLENDER_EEVEE_NEXT"/g' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
+          ! grep -rn '"BLENDER_EEVEE"' engine/bounce/render/blender_render.py engine/bounce/tools/thumb_blender.py
       - name: Install deps
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
