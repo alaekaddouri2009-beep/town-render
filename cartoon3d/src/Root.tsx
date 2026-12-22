@@ -1,7 +1,15 @@
 import React from "react";
 import { Composition } from "remotion";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
+import { PuebloShort, PUEBLO_FRAMES } from "./videos/pueblo/Pueblo";
 
 export const Root: React.FC = () => (
-  <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
+  <>
+    <Composition id="BridgeShort" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="PuebloV1" component={PuebloShort} defaultProps={{ variant: "v1" }} durationInFrames={PUEBLO_FRAMES.v1} fps={30} width={1080} height={1920} />
+    <Composition id="PuebloV2" component={PuebloShort} defaultProps={{ variant: "v2" }} durationInFrames={PUEBLO_FRAMES.v2} fps={30} width={1080} height={1920} />
+    <Composition id="PuebloV3" component={PuebloShort} defaultProps={{ variant: "v3" }} durationInFrames={PUEBLO_FRAMES.v3} fps={30} width={1080} height={1920} />
+    {/* genérica parametrizada: --props='{"variant":"v2"}' (duración = v1; para render final usar PuebloV1/V2/V3) */}
+    <Composition id="PuebloShort" component={PuebloShort} defaultProps={{ variant: "v1" }} durationInFrames={PUEBLO_FRAMES.v1} fps={30} width={1080} height={1920} />
+  </>
 );
