@@ -1,0 +1,146 @@
+# Copiar a alaekaddouri2009-beep/town-render/.github/workflows/render-pueblo-2026-12-22.yml
+# y el proyecto a town-render/cartoon3d/ (sin node_modules ni out/).
+# Renderiza las 3 composiciones del 22 dic 2026 (PuebloV1/V2/V3), cada una en
+# 20 chunks paralelos (mismo esquema que render-cartoon3d.yml del BridgeShort).
+# workflow_dispatch: elige vídeo (v1/v2/v3/todos) y modo test (90 frames draft).
+# Artefactos: pueblo-v1-final / pueblo-v2-final / pueblo-v3-final (mp4 1080x1920).
+name: render-pueblo-2026-12-22
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Qué vídeo renderizar"
+        type: choice
+        options: [todos, v1, v2, v3]
+        default: todos
+      mode:
+        description: "test = 90 frames draft por vídeo | full = completo"
+        type: choice
+        options: [full, test]
+        default: full
+      chunks:
+        description: "Jobs en paralelo por vídeo (full)"
+        default: "20"
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          VIDEO: ${{ inputs.video || 'todos' }}
+          MODE: ${{ inputs.mode || 'full' }}
+          CHUNKS: ${{ inputs.chunks || '20' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          # frames totales por composición (src/videos/pueblo/shots.ts VIDEOS)
+          VIDEOS = {"v1": ("PuebloV1", 2039), "v2": ("PuebloV2", 1845), "v3": ("PuebloV3", 1823)}
+          sel = list(VIDEOS) if os.environ["VIDEO"] == "todos" else [os.environ["VIDEO"]]
+          jobs = []
+          for v in sel:
+              comp, total = VIDEOS[v]
+              if os.environ["MODE"] == "test":
+                  jobs.append(dict(video=v, comp=comp, name=f"{v}-test", start=0, end=89, scale="0.25"))
+              else:
+                  n = max(1, min(40, int(os.environ["CHUNKS"])))
+                  size = -(-total // n)
+                  for i in range(n):
+                      if i * size < total:
+                          jobs.append(dict(video=v, comp=comp, name=f"{v}-chunk-{i:02d}",
+                                           start=i * size, end=min(total, (i + 1) * size) - 1, scale="1"))
+          print("matrix=" + json.dumps(jobs))
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: Cache Chrome Remotion
+        uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render ${{ matrix.job.comp }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        working-directory: cartoon3d
+        env:
+          REMOTION_GL: swangle
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          npx remotion render src/index.ts ${{ matrix.job.comp }} "out/${{ matrix.job.name }}.mp4" \
+            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
+            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
+            --timeout=180000 --codec=h264
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee "out/${{ matrix.job.name }}.timing.txt"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pueblo-${{ matrix.job.name }}
+          path: cartoon3d/out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [v1, v2, v3]
+    steps:
+      - name: ¿Este vídeo se pidió?
+        id: want
+        env:
+          VIDEO: ${{ inputs.video || 'todos' }}
+        run: |
+          if [ "$VIDEO" = "todos" ] || [ "$VIDEO" = "${{ matrix.video }}" ]; then
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "yes=0" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.want.outputs.yes == '1'
+        with:
+          pattern: pueblo-${{ matrix.video }}-*
+          path: parts
+          merge-multiple: true
+      - name: Unir chunks con ffmpeg (concat sin recodificar)
+        if: steps.want.outputs.yes == '1'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls parts
+          for f in $(ls parts/${{ matrix.video }}-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy pueblo-${{ matrix.video }}-final.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,codec_name \
+            -of default=noprint_wrappers=1 pueblo-${{ matrix.video }}-final.mp4
+      - uses: actions/upload-artifact@v4
+        if: steps.want.outputs.yes == '1'
+        with:
+          name: pueblo-${{ matrix.video }}-final
+          path: pueblo-${{ matrix.video }}-final.mp4
+          if-no-files-found: error
+          retention-days: 14
