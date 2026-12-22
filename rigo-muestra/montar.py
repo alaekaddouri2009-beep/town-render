@@ -36,7 +36,8 @@ open("subs.ass","w").write(ass)
 # audio: lineas con delay + cama musical limpia baja (acorde pad generado)
 inputs=["-i","video-mudo.mp4"]; filt=[]
 for i,l in enumerate(timed,1):
-    inputs+=["-i",f"voz/linea-{i:02d}.mp3"]
+    ext="mp3" if os.path.exists(f"voz/linea-{i:02d}.mp3") else "wav"
+    inputs+=["-i",f"voz/linea-{i:02d}.{ext}"]
     filt.append(f"[{i}:a]adelay={int(l['start']*1000)}|{int(l['start']*1000)},volume=1.0[a{i}]")
 n=len(timed)
 filt.append("".join(f"[a{i}]" for i in range(1,n+1))+f"amix=inputs={n}:normalize=0[voz]")
