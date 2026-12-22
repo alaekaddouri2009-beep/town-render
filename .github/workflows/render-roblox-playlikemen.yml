@@ -1,0 +1,69 @@
+name: render-roblox-playlikemen
+# Muestra real Roblox estilo playlikemen/roblox-reels-skill (MIT),
+# ejemplo "Hat Town" completo: voz Kokoro + subs palabra a palabra + QA.
+# ALAE autorizó ejecutar este repo de terceros el 22 dic 2026.
+# Se clona upstream en el runner (no se copia código al repo) y se fija
+# el commit para que el render sea reproducible.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-roblox-playlikemen.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  roblox:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      UPSTREAM: https://github.com/playlikemen/roblox-reels-skill.git
+      UPSTREAM_COMMIT: fd5397d9f4dd28640caabd70c4ccf7bcf8c03047
+      # SCALE 1 = 1080x1920 (nuestro estándar); el default del skill
+      # (1.3333 = 1440x2560) tarda bastante más en GL por software.
+      SCALE: '1'
+      CONCURRENCY: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: deps sistema
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg unzip libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: deps python (voz y tiempos)
+        run: pip install --quiet kokoro faster-whisper soundfile numpy scipy pillow
+      - name: clonar playlikemen upstream (commit fijado)
+        run: |
+          git clone --quiet "$UPSTREAM" "$RUNNER_TEMP/playlikemen"
+          cd "$RUNNER_TEMP/playlikemen"
+          git checkout --quiet "$UPSTREAM_COMMIT"
+          git rev-parse HEAD
+      - name: preparar proyecto Hat Town
+        run: |
+          cp -R "$RUNNER_TEMP/playlikemen/skills/roblox-reels/templates/hat-town" "$RUNNER_TEMP/hat-town"
+          cd "$RUNNER_TEMP/hat-town"
+          npm install --no-audit --no-fund
+      - name: render muestra completa
+        run: |
+          cd "$RUNNER_TEMP/hat-town"
+          bash "$RUNNER_TEMP/playlikemen/skills/roblox-reels/scripts/build.sh"
+      - name: verificar y recoger salida
+        run: |
+          cd "$RUNNER_TEMP/hat-town"
+          ls -la out/final/ out/qa/ || true
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=codec_name,width,height,r_frame_rate,sample_aspect_ratio,display_aspect_ratio \
+            -of default=noprint_wrappers=1 out/final/captioned.mp4
+          cp out/final/captioned.mp4 "$GITHUB_WORKSPACE/roblox-playlikemen-muestra.mp4"
+          cp out/final/clean.mp4 "$GITHUB_WORKSPACE/roblox-playlikemen-clean.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roblox-playlikemen
+          path: |
+            roblox-playlikemen-muestra.mp4
+            roblox-playlikemen-clean.mp4
+          retention-days: 14
