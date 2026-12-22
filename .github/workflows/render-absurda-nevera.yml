@@ -1,0 +1,127 @@
+# Copiar a alaekaddouri2009-beep/town-render/.github/workflows/render-absurda-nevera.yml
+# y el proyecto actualizado a town-render/cartoon3d/ (sin node_modules ni out/).
+# Muestra absurda estilo 1% «Puso un semáforo en la puerta de su nevera»:
+# composición AbsurdaNevera (2100 frames @30fps = 70 s), 20 chunks paralelos,
+# assemble con subs prime quemados + pista de silencio (sin voz Fish hasta OK
+# fresco de ALAE; la voz se monta después sobre el clean).
+# Artefactos: absurda-nevera-final (con subs) + absurda-nevera-clean.
+name: render-absurda-nevera
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-absurda-nevera.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 90 frames draft | full = completo"
+        type: choice
+        options: [full, test]
+        default: full
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          TOTAL = 2100  # AbsurdaNevera, shots.ts VIDEOS.absurda
+          if os.environ["MODE"] == "test":
+              jobs = [dict(name="absurda-test", start=0, end=89, scale="0.25")]
+          else:
+              n = 20
+              size = -(-TOTAL // n)
+              jobs = [dict(name=f"absurda-chunk-{i:02d}", start=i * size,
+                           end=min(TOTAL, (i + 1) * size) - 1, scale="1")
+                      for i in range(n) if i * size < TOTAL]
+          print("matrix=" + json.dumps(jobs))
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: Cache Chrome Remotion
+        uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render AbsurdaNevera frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        working-directory: cartoon3d
+        env:
+          REMOTION_GL: swangle
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts AbsurdaNevera "out/${{ matrix.job.name }}.mp4" \
+            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
+            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
+            --timeout=180000 --codec=h264
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.job.name }}
+          path: cartoon3d/out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: absurda-*
+          path: parts
+          merge-multiple: true
+      - name: Unir chunks + subs prime + silencio (QA)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-montserrat || sudo apt-get install -y -qq ffmpeg
+          ls parts
+          for f in $(ls parts/absurda-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list.txt
+          cat list.txt
+          ffmpeg -y -f concat -safe 0 -i list.txt -c copy absurda-nevera-clean.mp4
+          python3 cartoon3d/montaje/subs_absurda.py subs-absurda.ass
+          ffmpeg -y -i absurda-nevera-clean.mp4 -f lavfi -i anullsrc=channel_layout=stereo:sample_rate=48000 \
+            -vf "ass=subs-absurda.ass" -map 0:v -map 1:a -shortest \
+            -c:v libx264 -crf 20 -preset medium -c:a aac -b:a 128k \
+            absurda-nevera-final.mp4
+          for f in absurda-nevera-clean.mp4 absurda-nevera-final.mp4; do
+            echo "== $f"
+            ffprobe -v error -show_entries format=duration,size \
+              -show_entries stream=codec_name,width,height,r_frame_rate,sample_aspect_ratio,display_aspect_ratio \
+              -of default=noprint_wrappers=1 "$f"
+            ffmpeg -v error -i "$f" -f null - && echo "decode OK $f"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: absurda-nevera-final
+          path: |
+            absurda-nevera-final.mp4
+            absurda-nevera-clean.mp4
+          if-no-files-found: error
+          retention-days: 14
