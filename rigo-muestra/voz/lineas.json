@@ -1,0 +1,74 @@
+[
+ {
+  "i": 1,
+  "who": "A",
+  "text": "Imagina que el cajero te devuelve el dinero... y te pide perdón.",
+  "dur": 3.56
+ },
+ {
+  "i": 2,
+  "who": "B",
+  "text": "¿Perdón por qué, bro?",
+  "dur": 1.74
+ },
+ {
+  "i": 3,
+  "who": "A",
+  "text": "Dice que anoche se gastó tu sueldo en apuestas.",
+  "dur": 2.44
+ },
+ {
+  "i": 4,
+  "who": "B",
+  "text": "¿Un cajero apostando? ¿A qué?",
+  "dur": 2.53
+ },
+ {
+  "i": 5,
+  "who": "A",
+  "text": "A que tú ibas a venir hoy. Y ha perdido.",
+  "dur": 2.93
+ },
+ {
+  "i": 6,
+  "who": "B",
+  "text": "Vale, ¿y mi dinero?",
+  "dur": 1.74
+ },
+ {
+  "i": 7,
+  "who": "A",
+  "text": "Te lo devuelve en billetes de cincuenta... falsos de mentira.",
+  "dur": 2.73
+ },
+ {
+  "i": 8,
+  "who": "B",
+  "text": "Eso no vale nada, tío.",
+  "dur": 1.93
+ },
+ {
+  "i": 9,
+  "who": "A",
+  "text": "Ya, pero mira la nota: lo siento, campeón, la próxima acierto.",
+  "dur": 3.47
+ },
+ {
+  "i": 10,
+  "who": "B",
+  "text": "Pues dile que apueste a que mañana vengo con mi abuelo.",
+  "dur": 3.27
+ },
+ {
+  "i": 11,
+  "who": "A",
+  "text": "¿Tu abuelo qué va a hacer, pegarle al cajero?",
+  "dur": 2.18
+ },
+ {
+  "i": 12,
+  "who": "B",
+  "text": "No. Mi abuelo le cobra el alquiler de la esquina desde mil novecientos ochenta.",
+  "dur": 4.71
+ }
+]

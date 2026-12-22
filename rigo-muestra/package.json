@@ -1,0 +1,1 @@
+{"dependencies":{"@usemosio/rigo":"file:../rigo","three":"0.172.0"},"devDependencies":{"esbuild":"^0.24.2","playwright":"1.63.0"},"name":"rigo-muestra","private":true,"type":"module"}
