@@ -1,0 +1,52 @@
+name: render-alejandro-luispa
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-alejandro-luispa.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0 ffmpeg
+      - uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render AlejandroLuispa 295 frames
+        working-directory: cartoon3d
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          npx remotion render src/index.ts AlejandroLuispa out/alejandro-luispa-clean.mp4 --scale=1 --gl=swangle --concurrency=2 --timeout=300000 --codec=h264 --props='{"mute":true}'
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee out/timing.txt
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=width,height,r_frame_rate,codec_name,sample_aspect_ratio -of default=noprint_wrappers=1 out/alejandro-luispa-clean.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alejandro-luispa-clean
+          path: cartoon3d/out
+          retention-days: 7
+      - name: Commit mp4 a rama renders-alejandro-luispa
+        run: |
+          mkdir -p renders && cp cartoon3d/out/alejandro-luispa-clean.mp4 cartoon3d/out/timing.txt renders/
+          git config user.name "town-render-bot"
+          git config user.email "bot@town-render.local"
+          git checkout --orphan renders-alejandro-luispa
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add renders/alejandro-luispa-clean.mp4 renders/timing.txt
+          git commit -m "Alejandro Luispa muestra clean"
+          git push -f origin renders-alejandro-luispa
