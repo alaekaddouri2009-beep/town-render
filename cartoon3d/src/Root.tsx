@@ -3,6 +3,8 @@ import { Composition } from "remotion";
 import { BridgeShort, BRIDGE_FRAMES } from "./videos/bridge/Bridge";
 import { PuebloShort, PUEBLO_FRAMES } from "./videos/pueblo/Pueblo";
 import { CuriosAcaros, CURIOS_FRAMES } from "./videos/curios/Curios";
+import { AlexShort } from "./videos/alejandro-luispa/Alex";
+import { TOTAL as ALEX_FRAMES } from "./videos/alejandro-luispa/story";
 
 export const Root: React.FC = () => (
   <>
@@ -17,5 +19,6 @@ export const Root: React.FC = () => (
     <Composition id="CartoonC23V2" component={PuebloShort} defaultProps={{ variant: "c23v2" }} durationInFrames={PUEBLO_FRAMES.c23v2} fps={30} width={1080} height={1920} />
     <Composition id="CartoonC23V3" component={PuebloShort} defaultProps={{ variant: "c23v3" }} durationInFrames={PUEBLO_FRAMES.c23v3} fps={30} width={1080} height={1920} />
     <Composition id="CuriosAcaros" component={CuriosAcaros} durationInFrames={CURIOS_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="AlejandroLuispa" component={AlexShort} durationInFrames={ALEX_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
