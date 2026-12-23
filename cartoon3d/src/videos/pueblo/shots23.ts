@@ -458,7 +458,7 @@ export const C23V3: Shot[] = [
     set: "taller", light: "golden", cam: [0, 2.7, 7.6], look: [0, 1.7, -4.8],
     build: (u, t) => ({
       places: [
-        P(C.marco, X("taller", 3.4), 0, -4.0, { expr: "grin", facing: -1, scaleK: 1.05 }),
+        P(C.marco, X("taller", 2.95), 0, -3.8, { expr: "grin", facing: -1, scaleK: 1.05 }),
       ],
       fx: [FX.tool(X("taller", -1.6), 2.0 + Math.sin(t * 2.2) * 0.05, -5.5, 1.15, "martillo", true),
         FX.tool(X("taller", 1.3), 1.95, -5.5, 1.05, "destornillador", true),
