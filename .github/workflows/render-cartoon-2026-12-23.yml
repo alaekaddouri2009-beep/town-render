@@ -1,0 +1,133 @@
+# Copiar a alaekaddouri2009-beep/town-render/.github/workflows/render-cartoon-2026-12-23.yml
+# y el proyecto actualizado a town-render/cartoon3d/ (sin node_modules ni out/).
+# Renderiza los 3 cartoon del 23 dic 2026 (CartoonC23V1/V2/V3, 1860 frames c/u,
+# 1080x1920 30fps, SIN voz/subs: clean), cada uno en 20 chunks paralelos.
+# Assemble une con ffmpeg y commitea los mp4 a la rama renders-c23-20261223
+# (descarga raw) + artefactos cartoon-c23v{1,2,3}-clean.
+name: render-cartoon-2026-12-23
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-cartoon-2026-12-23.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "test = 90 frames draft por vídeo | full = completo"
+        type: choice
+        options: [full, test]
+        default: full
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          VIDEOS = {"c23v1": ("CartoonC23V1", 1860), "c23v2": ("CartoonC23V2", 1860), "c23v3": ("CartoonC23V3", 1860)}
+          jobs = []
+          for v, (comp, total) in VIDEOS.items():
+              if os.environ["MODE"] == "test":
+                  jobs.append(dict(video=v, comp=comp, name=f"{v}-test", start=0, end=89, scale="0.25"))
+              else:
+                  n = 20
+                  size = -(-total // n)
+                  for i in range(n):
+                      if i * size < total:
+                          jobs.append(dict(video=v, comp=comp, name=f"{v}-chunk-{i:02d}",
+                                           start=i * size, end=min(total, (i + 1) * size) - 1, scale="1"))
+          print("matrix=" + json.dumps(jobs))
+          PY
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: Cache Chrome Remotion
+        uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render ${{ matrix.job.comp }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        working-directory: cartoon3d
+        env:
+          REMOTION_GL: swangle
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          npx remotion render src/index.ts ${{ matrix.job.comp }} "out/${{ matrix.job.name }}.mp4" \
+            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
+            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
+            --timeout=180000 --codec=h264
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee "out/${{ matrix.job.name }}.timing.txt"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-${{ matrix.job.name }}
+          path: cartoon3d/out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cartoon-c23v*-chunk-*
+          path: parts
+          merge-multiple: true
+      - name: Unir chunks con ffmpeg (concat sin recodificar)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls parts
+          mkdir -p renders
+          for v in c23v1 c23v2 c23v3; do
+            for f in $(ls parts/${v}-chunk-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list-${v}.txt
+            cat list-${v}.txt
+            ffmpeg -y -f concat -safe 0 -i list-${v}.txt -c copy renders/cartoon-${v}-clean.mp4
+            ffprobe -v error -show_entries format=duration,size \
+              -show_entries stream=width,height,r_frame_rate,codec_name,sample_aspect_ratio \
+              -of default=noprint_wrappers=1 renders/cartoon-${v}-clean.mp4
+          done
+          ls -la renders
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-c23-clean
+          path: renders
+          if-no-files-found: error
+          retention-days: 14
+      - name: Commit mp4 a rama renders-c23-20261223
+        run: |
+          git config user.name "town-render-bot"
+          git config user.email "bot@town-render.local"
+          git checkout --orphan renders-c23-20261223
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add renders/cartoon-c23v1-clean.mp4 renders/cartoon-c23v2-clean.mp4 renders/cartoon-c23v3-clean.mp4
+          git commit -m "Cartoon 23 dic 2026 clean renders (sin voz/subs)"
+          git push -f origin renders-c23-20261223
