@@ -605,7 +605,7 @@ export const C23V3: Shot[] = [
         ],
         fx: [FX.bota(X("taller", 0.6), 1.25, -4.25, 1.15),
           FX.tool(X("taller", 0.65), 2.8 + jump, -4.05, 0.92, "llave", !awake, awake),
-          FX.bubble(X("taller", -1.4), 3.6, -3.9, 0.88, "buenas noches"),
+          FX.bubble(X("taller", -0.95), 3.6, -3.9, 0.88, "buenas noches"),
           ...(awake ? [FX.starsBurst(X("taller", 0.65), 4.15, -4.0, 1.0, Math.floor(t * 3) % 3)] : [Z("taller", 1.7, 3.85, -4.0, t, 0.8)])],
       };
     },
