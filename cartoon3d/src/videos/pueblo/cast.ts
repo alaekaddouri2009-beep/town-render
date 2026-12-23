@@ -27,6 +27,15 @@ export const CAST = {
   // absurda semáforo-nevera (22 dic): Bruno serio + hermano burlón
   bruno: adult({ jacket: "#2f9a8a", pants: "#2e3440", boots: "#16171b", hat: "hair", hair: "#241726", skin: "#c99067" }, 52),
   hermano: adult({ jacket: "#e2453c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#ffd23f", skin: "#f5c9a0", build: "stout" }, 55),
+  // 23 dic 2026: cole / hermano-nariz / taller del abuelo
+  dani: kid({ jacket: "#3f9a5a", pants: "#2e4460", boots: "#e2453c", hat: "hair", hair: "#241726", skin: "#c99067" }, 61),
+  profe: adult({ jacket: "#2f7a8a", pants: "#3b3f52", boots: "#241726", hat: "hair", hair: "#5a3b2a", dress: "#2f9a8a", skin: "#ffe2c2" }, 64),
+  hermanaPeq: { o: { jacket: "#ffd23f", pants: "#e86e9a", boots: "#ffffff", hat: "hair", hair: "#3a2418", dress: "#ffd23f", skin: "#c99067", build: "kid" } as Outfit, seed: 67, scale: 0.78, kid: true },
+  lucia: kid({ jacket: "#7b5ac9", pants: "#2e3440", boots: "#ffffff", hat: "hair", hair: "#241726", skin: "#f5c9a0" }, 71),
+  hermanoN: kid({ jacket: "#e2453c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#2f9a5a", skin: "#f5c9a0" }, 74),
+  mama: adult({ jacket: "#c25a7a", pants: "#5a3b4a", boots: "#3a3d47", hat: "hair", hair: "#3a2418", dress: "#e86e9a", skin: "#c99067" }, 77),
+  marco: kid({ jacket: "#3f6fb5", pants: "#5a4632", boots: "#f08a2c", hat: "hair", hair: "#5a3b2a", skin: "#ffe2c2" }, 81),
+  abuelo: adult({ jacket: "#6e5a44", pants: "#4a4238", boots: "#3a2a1c", hat: "hair", hair: "#c9ccd2", moustache: "#c9ccd2", skin: "#ecd0b6", build: "stout" }, 84),
 };
 export type CastName = keyof typeof CAST;
 
@@ -411,6 +420,254 @@ export const FX = {
         p.stroke([[cx, 300], [cx + ph, 220], [cx - ph, 140], [cx + ph, 60]], 26, "#f08a2c");
       }
       text(p, "AIRE CALIENTE", 280, 322, 52, "#d23b2e", "#ffffff");
+    },
+  }),
+  // ---- 23 dic 2026: cole / nariz / taller ----
+  bubble: (x: number, y: number, z: number, s = 1, msg = "se me olvidó", cross = false): FxPlace => ({
+    key: "bubble|" + msg + (cross ? "|X" : ""), cw: 760, ch: 340, x, y, z, w: 2.9 * s, h: 1.3 * s,
+    draw: (p) => {
+      p.poly([[60, 40], [700, 40], [700, 230], [330, 230], [240, 322], [252, 230], [60, 230]], "#ffffff", 13);
+      const fs = msg.length > 14 ? 62 : msg.length > 10 ? 76 : 92;
+      text(p, "«" + msg + "»", 380, 138, fs, "#2e3440", "#ffffff");
+      if (cross) { p.stroke([[70, 300], [690, 30]], 34, "#d23b2e"); p.stroke([[70, 30], [690, 300]], 34, "#d23b2e"); }
+    },
+  }),
+  bocadillo: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "bocadillo", cw: 620, ch: 300, x, y, z, w: 1.9 * s, h: 0.92 * s,
+    draw: (p) => {
+      p.ell(310, 196, 282, 58, "#e0a458", 13);
+      p.ell(310, 168, 274, 54, "#f0bc72", 0);
+      p.ell(310, 220, 258, 20, "#7ab648", 0);
+      for (const dx of [-170, -58, 58, 170]) p.stroke([[310 + dx - 36, 158], [310 + dx + 36, 138]], 16, "#b97e3e");
+      p.ell(180, 222, 40, 20, "#e2453c", 8); p.ell(440, 222, 40, 20, "#e2453c", 8);
+      p.ell(310, 230, 46, 20, "#f2c94c", 8);
+    },
+  }),
+  llavesCorona: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "llavesCorona", cw: 520, ch: 380, x, y, z, w: 1.7 * s, h: 1.24 * s,
+    draw: (p) => {
+      p.arc(260, 150, 120, 62, 0, 360, 20, "#c9a24e");
+      for (const [kx, ang] of [[150, -0.5], [260, 0], [370, 0.5]] as const) {
+        const ex = kx + Math.sin(ang) * 90, ey = 60;
+        p.stroke([[kx, 130], [ex, ey]], 20, "#e8c45a");
+        p.arc(ex, ey - 18, 34, 34, 0, 360, 15, "#e8c45a");
+        p.stroke([[kx + 14, 108], [kx + 52, 92]], 14, "#e8c45a");
+      }
+      for (const [sx, sy] of [[70, 90], [450, 70], [260, 300]] as const)
+        p.stroke([[sx - 26, sy], [sx + 26, sy]], 12, "#ffd23f"), p.stroke([[sx, sy - 26], [sx, sy + 26]], 12, "#ffd23f");
+    },
+  }),
+  cuaderno: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "cuaderno", cw: 460, ch: 360, x, y, z, w: 1.55 * s, h: 1.21 * s,
+    draw: (p) => {
+      p.poly([[90, 60], [380, 30], [400, 300], [110, 330]], "#3f6fb5", 13);
+      p.poly([[130, 84], [352, 60], [366, 276], [146, 300]], "#fffdf4", 8);
+      for (let i = 0; i < 4; i++) p.stroke([[168, 116 + i * 44], [330, 98 + i * 44]], 9, "#b9c4d4");
+      for (let i = 0; i < 5; i++) p.arc(104, 92 + i * 52, 20, 20, 90, 270, 10, "#8d949c");
+      text(p, "MATES", 248, 190, 52, "#d23b2e", "#fffdf4");
+    },
+  }),
+  chaqueta: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "chaqueta", cw: 620, ch: 420, x, y, z, w: 2.0 * s, h: 1.35 * s,
+    draw: (p) => {
+      p.poly([[210, 70], [410, 70], [470, 360], [150, 360]], "#e2453c", 13);
+      p.poly([[210, 90], [90, 210], [150, 300], [196, 250]], "#c0353a", 12);
+      p.poly([[410, 90], [530, 210], [470, 300], [424, 250]], "#c0353a", 12);
+      p.stroke([[310, 84], [310, 352]], 14, "#7a1e28");
+      p.arc(310, 84, 62, 40, 0, 180, 16, "#8c2a32");
+      p.poly([[196, 300], [262, 300], [262, 348], [196, 348]], "#c0353a", 9);
+      p.poly([[358, 300], [424, 300], [424, 348], [358, 348]], "#c0353a", 9);
+    },
+  }),
+  calculadora: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "calculadora", cw: 440, ch: 520, x, y, z, w: 1.35 * s, h: 1.6 * s,
+    draw: (p) => {
+      p.poly([[80, 40], [360, 40], [380, 480], [60, 480]], "#2e3440", 13);
+      p.poly([[104, 76], [336, 76], [342, 168], [98, 168]], "#bfe0d8", 9);
+      text(p, "7×8=?", 220, 124, 64, "#2e3440", "#bfe0d8");
+      for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++)
+        p.ell(122 + c * 66, 226 + r * 64, 26, 22, c === 3 ? "#f08a2c" : "#f4f1ea", 7);
+    },
+  }),
+  mochila: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "mochila", cw: 520, ch: 600, x, y, z, w: 1.7 * s, h: 1.96 * s,
+    draw: (p) => {
+      p.arc(260, 92, 66, 52, 180, 360, 22, "#2f7a5a");
+      p.poly([[110, 130], [410, 130], [440, 540], [80, 540]], "#3f9a5a", 14);
+      p.poly([[160, 330], [360, 330], [376, 520], [144, 520]], "#2f7a5a", 11);
+      p.stroke([[160, 330], [360, 330]], 14, "#ffd23f");
+      p.ell(260, 228, 58, 58, "#ffd23f", 10);
+      text(p, "★", 260, 232, 72, "#e2453c", "#ffd23f");
+      p.stroke([[110, 200], [410, 200]], 12, "#2f7a5a");
+    },
+  }),
+  peluche: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "peluche", cw: 520, ch: 560, x, y, z, w: 1.6 * s, h: 1.72 * s,
+    draw: (p) => {
+      p.ell(150, 110, 62, 62, "#b98d5a", 12); p.ell(370, 110, 62, 62, "#b98d5a", 12);
+      p.ell(150, 110, 32, 32, "#f2a7bb", 0); p.ell(370, 110, 32, 32, "#f2a7bb", 0);
+      p.ell(260, 380, 140, 130, "#c99a68", 13);
+      p.ell(260, 410, 84, 84, "#ffe2c2", 0);
+      p.ell(128, 350, 48, 88, "#b98d5a", 11, 0, 360, 24); p.ell(392, 350, 48, 88, "#b98d5a", 11, 0, 360, -24);
+      p.ell(168, 510, 62, 40, "#b98d5a", 11); p.ell(352, 510, 62, 40, "#b98d5a", 11);
+      p.ell(260, 200, 132, 116, "#d9ae7a", 13);
+      p.dot(212, 182, 15); p.dot(308, 182, 15);
+      p.ell(260, 238, 58, 42, "#ffe2c2", 8);
+      p.ell(260, 222, 24, 16, "#5a3b2a", 0);
+      p.arc(260, 240, 30, 22, 20, 160, 9);
+      p.poly([[236, 316], [260, 344], [284, 316], [284, 292], [236, 292]], "#e2453c", 8);
+    },
+  }),
+  lagrimas: (x: number, y: number, z: number, s = 1, k = 0): FxPlace => ({
+    key: "lagrimas" + k, cw: 420, ch: 340, x, y, z, w: 1.5 * s, h: 1.21 * s,
+    draw: (p) => {
+      for (const [dx, dy] of [[90, 60 + k * 30], [330, 60 + (1 - k) * 30], [110, 200 - k * 24], [310, 200 - (1 - k) * 24]] as const) {
+        p.poly([[dx, dy - 52], [dx + 34, dy + 26], [dx - 34, dy + 26]], "#7ab6e8", 9);
+        p.ell(dx, dy + 34, 34, 30, "#7ab6e8", 9);
+      }
+    },
+  }),
+  nariz: (x: number, y: number, z: number, len = 1, dir = 1): FxPlace => ({
+    key: "nariz" + Math.round(len * 10) + (dir < 0 ? "L" : "R"), cw: 900, ch: 220, x, y, z, w: 2.6 * len, h: 0.64,
+    draw: (p) => {
+      const d = dir;
+      p.poly([[450 - d * 430, 78], [450 + d * 330, 62], [450 + d * 430, 110], [450 + d * 330, 158], [450 - d * 430, 142]], "#f5c9a0", 12);
+      p.ell(450 + d * 392, 110, 52, 48, "#f0b98a", 11);
+      p.dot(450 + d * 408, 128, 13, "#b97e5a");
+      p.stroke([[450 - d * 300, 92], [450 + d * 240, 80]], 10, "#e8a878");
+    },
+  }),
+  flan: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "flan", cw: 480, ch: 340, x, y, z, w: 1.6 * s, h: 1.13 * s,
+    draw: (p) => {
+      p.ell(240, 272, 210, 40, "#dfe9ee", 11);
+      p.poly([[130, 262], [170, 130], [310, 130], [350, 262]], "#f2c94c", 12);
+      p.ell(240, 132, 72, 26, "#b96a2a", 9);
+      p.stroke([[240, 118], [240, 262]], 10, "#d9a83a");
+      p.dot(240, 96, 30, "#e2453c"); p.stroke([[240, 72], [272, 34]], 10, "#2f7a5a");
+    },
+  }),
+  reglaMedir: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "reglaMedir", cw: 240, ch: 760, x, y, z, w: 0.75 * s, h: 2.38 * s,
+    draw: (p) => {
+      p.poly([[60, 30], [180, 30], [180, 730], [60, 730]], "#f0d9a0", 12);
+      for (let i = 0; i <= 10; i++) {
+        p.stroke([[60, 60 + i * 64], [60 + (i % 5 === 0 ? 84 : 48), 60 + i * 64]], 9);
+        if (i % 5 === 0) text(p, String(i * 10), 152, 62 + i * 64, 40, "#b97e3e", "#f0d9a0");
+      }
+    },
+  }),
+  planta: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "planta", cw: 420, ch: 620, x, y, z, w: 1.35 * s, h: 1.99 * s,
+    draw: (p) => {
+      p.poly([[120, 420], [300, 420], [272, 580], [148, 580]], "#c96f3a", 12);
+      p.poly([[104, 388], [316, 388], [316, 432], [104, 432]], "#b95f2e", 11);
+      p.stroke([[210, 392], [210, 180]], 20, "#2f7a5a");
+      for (const [lx, ly, r] of [[130, 250, -36], [292, 220, 36], [150, 140, -24], [276, 116, 24], [210, 66, 0]] as const)
+        p.ell(lx, ly, 76, 36, "#3f9a5a", 10, 0, 360, r);
+    },
+  }),
+  llavePuerta: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "llavePuerta", cw: 560, ch: 260, x, y, z, w: 1.8 * s, h: 0.84 * s,
+    draw: (p) => {
+      p.arc(130, 130, 82, 82, 0, 360, 26, "#e8c45a");
+      p.stroke([[196, 130], [470, 130]], 34, "#e8c45a");
+      p.stroke([[392, 130], [392, 206]], 28, "#e8c45a");
+      p.stroke([[462, 130], [462, 222]], 28, "#e8c45a");
+      p.dot(130, 130, 20, "#b97e1e");
+    },
+  }),
+  bombilla: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "bombilla", cw: 360, ch: 460, x, y, z, w: 1.2 * s, h: 1.53 * s,
+    draw: (p) => {
+      for (const a of [-70, -35, 0, 35, 70]) {
+        const r = (a * Math.PI) / 180;
+        p.stroke([[180 + 128 * Math.sin(r), 180 - 128 * Math.cos(r)], [180 + 168 * Math.sin(r), 180 - 168 * Math.cos(r)]], 16, "#ffd23f");
+      }
+      p.ell(180, 180, 104, 104, "#ffe98a", 13);
+      p.stroke([[150, 226], [168, 168], [192, 226], [210, 168]], 12, "#e8a13c");
+      p.poly([[138, 282], [222, 282], [222, 336], [138, 336]], "#8d949c", 10);
+      p.stroke([[138, 306], [222, 306]], 9, "#5a646e");
+    },
+  }),
+  tool: (x: number, y: number, z: number, s = 1, kind = "martillo", asleep = true, glow = false): FxPlace => ({
+    key: "tool|" + kind + (asleep ? "|Z" : "|W") + (glow ? "|G" : ""), cw: 520, ch: 520, x, y, z, w: 1.65 * s, h: 1.65 * s,
+    draw: (p) => {
+      if (glow) { p.ell(260, 260, 192, 192, "rgba(255,220,120,.42)", 0); }
+      const eyes = (ex: number, ey: number) => {
+        if (asleep) { p.arc(ex - 42, ey, 30, 20, 15, 165, 13); p.arc(ex + 42, ey, 30, 20, 15, 165, 13); p.arc(ex, ey + 44, 22, 16, 0, 360, 10); }
+        else { p.dot(ex - 42, ey, 17); p.dot(ex + 42, ey, 17); p.arc(ex, ey + 26, 38, 26, 15, 165, 13); }
+      };
+      if (kind === "martillo") {
+        p.poly([[228, 210], [292, 210], [306, 480], [214, 480]], "#a8724a", 12);
+        p.poly([[96, 84], [392, 84], [424, 196], [128, 196]], "#8d949c", 13);
+        p.poly([[392, 84], [478, 120], [424, 196]], "#6e767e", 12);
+        eyes(250, 140);
+      } else if (kind === "destornillador") {
+        p.stroke([[260, 60], [260, 250]], 34, "#c9ccd2");
+        p.poly([[228, 34], [292, 34], [278, 84], [242, 84]], "#9aa4b0", 10);
+        p.poly([[196, 250], [324, 250], [344, 470], [176, 470]], "#e2453c", 13);
+        p.stroke([[226, 286], [214, 440]], 12, "#b8302a"); p.stroke([[294, 286], [306, 440]], 12, "#b8302a");
+        eyes(260, 360);
+      } else if (kind === "sierra") {
+        p.poly([[60, 200], [380, 150], [400, 300], [90, 330]], "#c9ccd2", 12);
+        for (let i = 0; i < 8; i++) p.poly([[92 + i * 40, 326 - i * 4], [112 + i * 40, 366 - i * 4], [132 + i * 40, 322 - i * 4]], "#c9ccd2", 7);
+        p.poly([[384, 140], [478, 168], [462, 348], [398, 320]], "#a8724a", 12);
+        p.ell(434, 248, 30, 52, null, 12);
+        eyes(220, 240);
+      } else if (kind === "cinta") {
+        p.ell(240, 300, 158, 158, "#f2c230", 14);
+        p.ell(240, 300, 104, 104, "#fff3d6", 10);
+        p.poly([[330, 190], [492, 130], [500, 196], [352, 262]], "#f4f1ea", 10);
+        for (let i = 0; i < 4; i++) p.stroke([[372 + i * 34, 196 - i * 13], [380 + i * 34, 228 - i * 13]], 8);
+        eyes(240, 292);
+      } else { // llave inglesa
+        p.arc(260, 150, 104, 104, -50, 250, 64, "#c9ccd2");
+        p.poly([[226, 220], [294, 220], [316, 482], [204, 482]], "#aab0b8", 12);
+        p.ell(260, 430, 30, 30, null, 11);
+        eyes(260, 330);
+      }
+    },
+  }),
+  bota: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "bota", cw: 620, ch: 620, x, y, z, w: 2.0 * s, h: 2.0 * s,
+    draw: (p) => {
+      p.poly([[170, 60], [400, 60], [400, 380], [560, 470], [560, 540], [170, 540]], "#6e4b33", 14);
+      p.poly([[150, 36], [420, 36], [420, 104], [150, 104]], "#5a3b2a", 12);
+      p.ell(285, 70, 118, 34, "#2e2118", 9);
+      p.poly([[150, 500], [580, 500], [580, 566], [150, 566]], "#3a2a1c", 12);
+      for (let i = 0; i < 4; i++) p.stroke([[196, 150 + i * 62], [374, 182 + i * 62]], 15, "#d9b078");
+      p.ell(470, 452, 52, 34, "#8a6a4a", 9);
+    },
+  }),
+  galletas: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "galletas", cw: 520, ch: 380, x, y, z, w: 1.7 * s, h: 1.24 * s,
+    draw: (p) => {
+      p.ell(260, 300, 226, 52, "#dfe9ee", 11);
+      for (const [cx, cy] of [[150, 230], [260, 196], [370, 230], [205, 268], [320, 268]] as const) {
+        p.ell(cx, cy, 74, 62, "#d9a45a", 11);
+        for (const [dx, dy] of [[-28, -14], [22, -24], [4, 16], [-14, 30]] as const) p.dot(cx + dx, cy + dy, 11, "#5a3b2a");
+      }
+    },
+  }),
+  suenoTornillos: (x: number, y: number, z: number, s = 1): FxPlace => ({
+    key: "suenoTornillos", cw: 560, ch: 380, x, y, z, w: 1.9 * s, h: 1.29 * s,
+    draw: (p) => {
+      p.ell(280, 170, 220, 128, "rgba(240,246,255,.96)", 11);
+      p.ell(140, 300, 44, 36, "rgba(240,246,255,.96)", 9);
+      p.ell(84, 344, 26, 22, "rgba(240,246,255,.96)", 8);
+      for (const [sx, sy, a] of [[190, 150, 0.6], [300, 120, -0.4], [380, 190, 1.1]] as const) {
+        const dx = Math.cos(a), dy = Math.sin(a);
+        p.stroke([[sx - dx * 52, sy - dy * 52], [sx + dx * 52, sy + dy * 52]], 22, "#9aa4b0");
+        p.ell(sx - dx * 62, sy - dy * 62, 30, 30, "#c9ccd2", 9);
+        for (let i = -1; i <= 1; i++) p.stroke([[sx + dx * i * 30 - dy * 18, sy + dy * i * 30 + dx * 18], [sx + dx * i * 30 + dy * 18, sy + dy * i * 30 - dx * 18]], 9, "#6e767e");
+      }
+    },
+  }),
+  sonido: (x: number, y: number, z: number, s = 1, k = 0): FxPlace => ({
+    key: "sonido" + k, cw: 360, ch: 360, x, y, z, w: 1.3 * s, h: 1.3 * s,
+    draw: (p) => {
+      for (let i = 0; i < 3; i++) p.arc(90, 180, 62 + i * 58 + k * 14, 62 + i * 58 + k * 14, -55, 55, 17, "#ffd23f");
     },
   }),
   sign10: (x: number, y: number, z: number, s = 1): FxPlace => ({

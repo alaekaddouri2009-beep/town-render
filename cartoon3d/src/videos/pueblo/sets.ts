@@ -11,6 +11,7 @@ import { NOINK } from "../bridge/ink";
 export const SET_X: Record<string, number> = {
   plaza: 0, calle: 80, parque: 160, clase: 240, mercado: 320,
   tienda: 400, puente: 480, balcon: 560, tejado: 640, cocina: 720,
+  taller: 800, casa: 880, cocina23: 960,
 };
 
 export type Semaforo = {
@@ -40,7 +41,7 @@ export type Dyn = {
   ladder: THREE.Group; stars: THREE.Points; moon: THREE.Sprite;
   ribbon: THREE.Mesh; jarron: THREE.Group; swingSeat: THREE.Group;
   examPaper: THREE.Mesh; hucha: THREE.Group;
-  semaforo: Semaforo; semaforo2: Semaforo; fridgeDoor: THREE.Group;
+  semaforo: Semaforo; semaforo2: Semaforo; fridgeDoor: THREE.Group; fridgeDoor23: THREE.Group;
   fridgeFood: THREE.Group; pedButton: THREE.MeshBasicMaterial;
 };
 
@@ -774,6 +775,215 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     lamps.cocina = [];
   }
 
+  // ---------- TALLER del abuelo (23 dic 2026) ----------
+  // geometría x = actorX*0.48: banco centrado ox+0 (actor 0), pegboard fondo z-8.6
+  {
+    const ox = SET_X.taller, b = new Batch();
+    ground(b, ox, "wood", 34, 32, -4);
+    const wall = lam("tallerWall", () => ({ color: "#e8d5ae" }));
+    b.add(boxGeo(V(-10, 0, -0.25), V(10, 7, 0), 3), wall, M4(ox, 0, -9.2));
+    b.add(boxGeo(V(-0.25, 0, -9), V(0, 7, 8), 3), lam("tallerWall2", () => ({ color: "#dcc49a" })), M4(ox - 10, 0, 0));
+    b.add(boxGeo(V(0, 0, -9), V(0.25, 7, 8), 3), lam("tallerWall2", () => ({ color: "#dcc49a" })), M4(ox + 10, 0, 0));
+    // pegboard con siluetas de herramientas
+    b.add(boxGeo(V(-4.4, 2.0, -0.08), V(4.4, 5.6, 0), 1.5), lam("pegboard", () => ({
+      map: ctex("pegboard", 1024, 448, (g) => {
+        g.fillStyle = "#b98d5a"; g.fillRect(0, 0, 1024, 448);
+        g.fillStyle = "rgba(90,60,30,.55)";
+        for (let i = 0; i < 32; i++) for (let j = 0; j < 14; j++) { g.beginPath(); g.arc(20 + i * 32, 20 + j * 32, 5, 0, 7); g.fill(); }
+        g.fillStyle = "#5a4632"; g.strokeStyle = "#5a4632"; g.lineWidth = 16; g.lineCap = "round";
+        const sil = (x: number, kind: number) => {
+          if (kind === 0) { g.fillRect(x - 70, 70, 140, 44); g.fillRect(x - 14, 114, 28, 190); }
+          else if (kind === 1) { g.beginPath(); g.moveTo(x, 60); g.lineTo(x, 220); g.stroke(); g.fillRect(x - 26, 220, 52, 110); }
+          else if (kind === 2) { g.beginPath(); g.moveTo(x - 80, 110); g.lineTo(x + 80, 80); g.lineTo(x + 80, 170); g.lineTo(x - 80, 200); g.closePath(); g.fill(); g.fillRect(x + 80, 84, 34, 110); }
+          else if (kind === 3) { g.beginPath(); g.arc(x, 190, 74, 0, 7); g.fill(); g.fillStyle = "#b98d5a"; g.beginPath(); g.arc(x, 190, 40, 0, 7); g.fill(); g.fillStyle = "#5a4632"; }
+          else { g.beginPath(); g.arc(x, 120, 52, 0.8, 5.6); g.stroke(); g.fillRect(x - 14, 160, 28, 170); }
+        };
+        sil(120, 0); sil(320, 1); sil(520, 2); sil(720, 3); sil(900, 4);
+      }),
+    })), M4(ox, 0, -8.9));
+    // banco de trabajo largo + tornillo de banco + caja de herramientas
+    const benchWood = lam("benchWood", () => ({ map: rep(planks(), 3, 1), color: "#a8724a" }));
+    b.add(boxGeo(V(-3.4, 0.98, -0.85), V(3.4, 1.12, 0.85), 1.5), benchWood, M4(ox, 0, -6.2));
+    for (const dx of [-3.1, 3.1]) for (const dz of [-0.65, 0.65])
+      b.add(boxGeo(V(-0.14, 0, -0.14), V(0.14, 0.98, 0.14), 1), benchWood, M4(ox + dx, 0, -6.2 + dz));
+    b.add(boxGeo(V(-3.4, 0.25, -0.7), V(3.4, 0.36, 0.7), 1), benchWood, M4(ox, 0, -6.2));
+    b.add(boxGeo(V(-0.42, 1.12, -0.3), V(0.42, 1.5, 0.3), 1), lam("viceIron", () => ({ color: "#3f6fb5" })), M4(ox - 2.5, 0, -6.1));
+    b.add(boxGeo(V(-0.75, 1.12, -0.4), V(0.75, 1.52, 0.4), 1), lam("toolboxRed", () => ({ color: "#c2453a" })), M4(ox + 2.3, 0, -6.3));
+    b.add(boxGeo(V(-0.5, 1.52, -0.07), V(0.5, 1.66, 0.07), 1), lam("toolboxHandle", () => ({ color: "#8c2a32" })), M4(ox + 2.3, 0, -6.3));
+    // tabla apoyada + bici de la vecina al fondo derecha
+    b.add(boxGeo(V(-0.16, 0, -0.5), V(0.16, 3.4, 0.5), 1), benchWood, M4(ox - 4.6, 0, -7.6, 0.3));
+    // estantería izquierda con cajas y botes
+    const shelf = lam("shelfWood", () => ({ map: rep(planks(), 2, 0.6), color: "#8a6a4a" }));
+    for (const y of [0.7, 1.9, 3.1]) b.add(boxGeo(V(-1.7, y, -0.5), V(1.7, y + 0.1, 0.5), 1), shelf, M4(ox - 6.4, 0, -8.2));
+    const boxCols = ["#c98d5a", "#7ab648", "#3f6fb5", "#e86e9a", "#f2c230", "#8c5ac9"];
+    boxCols.forEach((c, i) => {
+      const y = [0.8, 2.0, 3.2][i % 3], dx = -7.3 + Math.floor(i / 3) * 1.8;
+      b.add(boxGeo(V(-0.55, 0, -0.42), V(0.55, 0.85, 0.42), 1), lam("cajaT" + c, () => ({ color: c })), M4(ox + dx, y, -8.2));
+    });
+    for (let i = 0; i < 4; i++)
+      b.add(new THREE.CylinderGeometry(0.26, 0.26, 0.62, 12), lam("boteT" + i, () => ({ color: boxCols[i] })), M4(ox + 5.2 + i * 0.75, 1.45, -8.3));
+    b.add(boxGeo(V(-1.9, 1.05, -0.45), V(1.9, 1.16, 0.45), 1), shelf, M4(ox + 6.2, 0, -8.3));
+    // ventana + cartel + lámpara colgante
+    b.add(quad(V(-1.0, 3.8, 0), V(1.0, 3.8, 0), V(1.0, 6.1, 0), V(-1.0, 6.1, 0)),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.45, 1.65) }), M4(ox + 7.6, 0, -9.05));
+    b.add(boxGeo(V(-0.06, 3.8, -0.05), V(0.06, 6.1, 0.05), 1), lam("winFrame", () => ({ color: "#fff6e0" })), M4(ox + 7.6, 0, -9.0));
+    b.add(boxGeo(V(-1.1, 4.9, -0.05), V(1.1, 5.02, 0.05), 1), lam("winFrame", () => ({ color: "#fff6e0" })), M4(ox + 7.6, 0, -9.0));
+    b.add(quad(V(-1.9, 0, 0), V(1.9, 0, 0), V(1.9, 1.1, 0), V(-1.9, 1.1, 0)),
+      lam("signTaller", () => ({ map: signTex("taller", "TALLER", "#5a4632", "#ffe9b8", "· del abuelo ·") })), M4(ox - 6.4, 4.6, -9.05));
+    b.add(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6), lam("lampIron", () => ({ color: "#2e3440" })), M4(ox, 6.5, -4.6));
+    b.add(new THREE.ConeGeometry(0.85, 0.65, 14), lam("pendantGreen", () => ({ color: "#2f7a5a" })), M4(ox, 5.65, -4.6));
+    // cajas en el suelo (buscar) + taburete
+    b.add(boxGeo(V(-0.7, 0, -0.7), V(0.7, 1.0, 0.7), 1), lam("cajaSuelo1", () => ({ color: "#c98d5a" })), M4(ox - 3.9, 0, -3.4, 0.2));
+    b.add(boxGeo(V(-0.55, 0, -0.55), V(0.55, 0.8, 0.55), 1), lam("cajaSuelo2", () => ({ color: "#a8724a" })), M4(ox - 3.8, 1.0, -3.45, -0.15));
+    b.add(boxGeo(V(-0.65, 0, -0.65), V(0.65, 0.9, 0.65), 1), lam("cajaSuelo3", () => ({ color: "#d9b078" })), M4(ox + 4.1, 0, -3.6, -0.25));
+    b.add(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 14), benchWood, M4(ox + 1.8, 0.78, -4.2));
+    b.add(new THREE.CylinderGeometry(0.09, 0.13, 0.78, 8), benchWood, M4(ox + 1.8, 0.39, -4.2));
+    b.build(root);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 9),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 2.2, 1.1) }));
+    bulb.position.set(ox, 5.42, -4.6); bulb.layers.set(NOINK); root.add(bulb);
+    const pl = new THREE.PointLight("#ffc98a", 20, 18, 1.7);
+    pl.position.set(ox, 5.3, -4.2); root.add(pl);
+    lamps.taller = [];
+  }
+
+  // ---------- CASA: pasillo + puerta del trastero (23 dic 2026) ----------
+  // puerta geometría ox+0.96 (actor x=2.0), rendija de luz bajo la puerta
+  {
+    const ox = SET_X.casa, b = new Batch();
+    ground(b, ox, "wood", 34, 32, -4);
+    const wall = lam("casaWall", () => ({ color: "#f2e3c2" }));
+    b.add(boxGeo(V(-10, 0, -0.25), V(10, 7, 0), 3), wall, M4(ox, 0, -9.2));
+    b.add(boxGeo(V(-0.25, 0, -9), V(0, 7, 8), 3), lam("casaWall2", () => ({ color: "#e8d5ae" })), M4(ox - 10, 0, 0));
+    b.add(boxGeo(V(0, 0, -9), V(0.25, 7, 8), 3), lam("casaWall2", () => ({ color: "#e8d5ae" })), M4(ox + 10, 0, 0));
+    // alfombra pasillo
+    b.add(boxGeo(V(-2.6, 0.012, -3.2), V(2.6, 0.035, 3.2)), lam("alfombra", () => ({ color: "#c2453a" })), M4(ox + 0.4, 0, -3.4));
+    b.add(boxGeo(V(-2.25, 0.04, -2.85), V(2.25, 0.055, 2.85)), lam("alfombra2", () => ({ color: "#e8c45a" })), M4(ox + 0.4, 0, -3.4));
+    // puerta del trastero (marco + hoja + rendija)
+    const doorWood = lam("doorWood", () => ({ map: rep(planks(), 1, 2), color: "#8a5a3c" }));
+    b.add(boxGeo(V(-1.15, 0, -0.18), V(1.15, 4.15, 0.18), 1.5), lam("doorFrame", () => ({ color: "#fff6e0" })), M4(ox + 0.96, 0, -8.85));
+    b.add(boxGeo(V(-0.95, 0.16, -0.1), V(0.95, 3.95, 0.1), 1.5), doorWood, M4(ox + 0.96, 0, -8.78));
+    b.add(boxGeo(V(-0.68, 2.3, 0.1), V(0.68, 3.6, 0.16), 1), lam("doorPanel", () => ({ color: "#7a4b2a" })), M4(ox + 0.96, 0, -8.78));
+    b.add(boxGeo(V(-0.68, 0.55, 0.1), V(0.68, 1.85, 0.16), 1), lam("doorPanel", () => ({ color: "#7a4b2a" })), M4(ox + 0.96, 0, -8.78));
+    b.add(new THREE.SphereGeometry(0.13, 12, 9), lam("doorKnob", () => ({ color: "#e8c45a" })), M4(ox + 1.72, 1.95, -8.55));
+    b.add(quad(V(-1.4, 0, 0), V(1.4, 0, 0), V(1.4, 0.95, 0), V(-1.4, 0.95, 0)),
+      lam("signTrastero", () => ({ map: signTex("trastero", "TRASTERO", "#5a4632", "#ffe9b8", "") })), M4(ox + 0.96, 4.45, -9.0));
+    // cuadros + reloj pared izquierda
+    b.add(boxGeo(V(-0.85, 0, -0.07), V(0.85, 1.25, 0.07), 1), lam("cuadroMarco", () => ({ color: "#7a4b2a" })), M4(ox - 4.6, 3.3, -9.0));
+    b.add(quad(V(-0.68, 0, 0), V(0.68, 0, 0), V(0.68, 1.08, 0), V(-0.68, 1.08, 0)),
+      lam("cuadroArte", () => ({ map: ctex("cuadroCasa", 256, 384, (g) => {
+        g.fillStyle = "#bfe0f2"; g.fillRect(0, 0, 256, 384);
+        g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(190, 80, 42, 0, 7); g.fill();
+        g.fillStyle = "#3f9a5a"; g.beginPath(); g.moveTo(0, 384); g.lineTo(110, 210); g.lineTo(256, 384); g.closePath(); g.fill();
+        g.fillStyle = "#c2453a"; g.fillRect(88, 258, 80, 70);
+        g.fillStyle = "#8c2a32"; g.beginPath(); g.moveTo(76, 262); g.lineTo(128, 214); g.lineTo(180, 262); g.closePath(); g.fill();
+      }) })), M4(ox - 4.6, 3.38, -8.9));
+    // sofá izquierda + planta derecha + cajas trastero
+    const sofa = lam("sofaTeal", () => ({ color: "#2f7a8a" }));
+    b.add(boxGeo(V(-1.9, 0.35, -0.8), V(1.9, 0.95, 0.8), 1.5), sofa, M4(ox - 5.6, 0, -6.4));
+    b.add(boxGeo(V(-1.9, 0.95, -0.95), V(1.9, 1.85, -0.55), 1.5), sofa, M4(ox - 5.6, 0, -6.4));
+    b.add(boxGeo(V(-2.15, 0.35, -0.85), V(-1.75, 1.45, 0.85), 1.5), sofa, M4(ox - 5.6, 0, -6.4));
+    b.add(boxGeo(V(1.75, 0.35, -0.85), V(2.15, 1.45, 0.85), 1.5), sofa, M4(ox - 5.6, 0, -6.4));
+    b.add(boxGeo(V(-0.55, 0.95, -0.45), V(0.1, 1.5, 0.35), 1), lam("cojin1", () => ({ color: "#ffd23f" })), M4(ox - 6.3, 0, -6.2, 0.2));
+    b.add(boxGeo(V(-0.1, 0.95, -0.45), V(0.55, 1.5, 0.35), 1), lam("cojin2", () => ({ color: "#e86e9a" })), M4(ox - 4.8, 0, -6.2, -0.15));
+    const cajaCols = ["#c98d5a", "#a8724a", "#d9b078"];
+    cajaCols.forEach((c, i) => {
+      b.add(boxGeo(V(-0.75, 0, -0.75), V(0.75, 1.05, 0.75), 1), lam("cajaCasa" + i, () => ({ color: c })), M4(ox + 5.4, i * 1.06, -7.6, i * 0.14));
+      b.add(boxGeo(V(-0.6, 0, -0.6), V(0.6, 0.85, 0.6), 1), lam("cajaCasaB" + i, () => ({ color: c })), M4(ox + 7.1, i * 0.86, -6.2, -i * 0.18));
+    });
+    b.add(new THREE.CylinderGeometry(0.55, 0.42, 0.85, 12), lam("macetaCasa", () => ({ color: "#c96f3a" })), M4(ox - 2.9, 0.43, -7.9));
+    // ventana derecha con cortinas
+    b.add(quad(V(-1.05, 3.2, 0), V(1.05, 3.2, 0), V(1.05, 5.9, 0), V(-1.05, 5.9, 0)),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.45, 1.65) }), M4(ox + 6.6, 0, -9.05));
+    b.add(boxGeo(V(-1.35, 3.1, -0.06), V(-0.95, 6.0, 0.06), 1), lam("cortina", () => ({ color: "#e86e9a" })), M4(ox + 6.6, 0, -8.98));
+    b.add(boxGeo(V(0.95, 3.1, -0.06), V(1.35, 6.0, 0.06), 1), lam("cortina", () => ({ color: "#e86e9a" })), M4(ox + 6.6, 0, -8.98));
+    b.build(root);
+    // rendija de luz bajo la puerta (brillante, NOINK)
+    const rendija = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 0.16),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.0, 0.9) }));
+    rendija.position.set(ox + 0.96, 0.09, -8.62); rendija.layers.set(NOINK); root.add(rendija);
+    const glowStrip = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.5),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 1.05, 0.45), transparent: true, opacity: 0.35, depthWrite: false }));
+    glowStrip.rotation.x = -Math.PI / 2; glowStrip.position.set(ox + 0.96, 0.045, -7.85);
+    glowStrip.layers.set(NOINK); root.add(glowStrip);
+    lamps.casa = [];
+  }
+
+
+  // ---------- COCINA 23 dic (hermano/nariz): limpia, sin semáforo de Bruno ----------
+  let fridgeDoor23: THREE.Group;
+  {
+    const ox = SET_X.cocina23, b = new Batch();
+    ground(b, ox, "floor", 34, 32, -4);
+    const wall = lam("kitchenWall", () => ({ color: "#f2e3c2" }));
+    const tile = lam("kitchenTile", () => ({
+      map: ctex("azulejo", 512, 512, (g) => {
+        g.fillStyle = "#bfe0d8"; g.fillRect(0, 0, 512, 512);
+        g.strokeStyle = "rgba(70,110,100,.55)"; g.lineWidth = 5;
+        for (let i = 0; i <= 4; i++) {
+          g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke();
+          g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke();
+        }
+      }),
+    }));
+    b.add(boxGeo(V(-10, 0, -0.25), V(10, 7, 0), 3), wall, M4(ox, 0, -9.2));
+    b.add(boxGeo(V(-10, 0.9, -0.06), V(10, 3.4, 0), 2), tile, M4(ox, 0, -9.05));
+    b.add(boxGeo(V(-0.25, 0, -9), V(0, 7, 8), 3), lam("kitchenWall2", () => ({ color: "#e8d5ae" })), M4(ox - 10, 0, 0));
+    b.add(boxGeo(V(0, 0, -9), V(0.25, 7, 8), 3), lam("kitchenWall2", () => ({ color: "#e8d5ae" })), M4(ox + 10, 0, 0));
+    b.add(quad(V(-1.1, 3.6, 0), V(1.1, 3.6, 0), V(1.1, 6.0, 0), V(-1.1, 6.0, 0)),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.45, 1.65) }), M4(ox - 3.4, 0, -9.0));
+    b.add(boxGeo(V(-0.06, 3.6, -0.05), V(0.06, 6.0, 0.05), 1), lam("winFrame", () => ({ color: "#fff6e0" })), M4(ox - 3.4, 0, -8.96));
+    const cab = lam("cabinet", () => ({ color: "#2f7a5a" }));
+    const counter = lam("counterTop", () => ({ map: rep(planks(), 3, 1), color: "#e8d5ae" }));
+    b.add(boxGeo(V(-4.6, 0, -0.75), V(-0.4, 1.05, 0.75), 1.5), cab, M4(ox - 1.2, 0, -8.1));
+    b.add(boxGeo(V(-4.75, 1.05, -0.85), V(-0.25, 1.18, 0.85), 1), counter, M4(ox - 1.2, 0, -8.1));
+    b.add(boxGeo(V(-0.7, 1.18, -0.55), V(0.7, 1.26, 0.55), 1), lam("stoveIron", () => ({ color: "#2e3440" })), M4(ox - 2.5, 0, -8.1));
+    b.add(new THREE.CylinderGeometry(0.42, 0.38, 0.45, 14), lam("potSteel", () => ({ color: "#c9ccd2" })), M4(ox - 2.5, 1.48, -8.1));
+    const tableWood = lam("tableWood", () => ({ map: rep(planks(), 2, 1), color: "#c98d5a" }));
+    b.add(boxGeo(V(-1.5, 0.92, -0.85), V(1.5, 1.04, 0.85), 1.5), tableWood, M4(ox + 3.6, 0, -7.6));
+    for (const dx of [-1.3, 1.3]) for (const dz of [-0.65, 0.65])
+      b.add(new THREE.CylinderGeometry(0.06, 0.06, 0.92, 7), tableWood, M4(ox + 3.6 + dx, 0.46, -7.6 + dz));
+    b.add(quad(V(-1.5, 0, 0), V(1.5, 0, 0), V(1.5, 0.95, 0), V(-1.5, 0.95, 0)),
+      lam("signCocina23", () => ({ map: signTex("cocina23", "COCINA", "#2f7a5a", "#ffe9b8", "") })), M4(ox + 1.1, 5.3, -9.0));
+    b.add(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), lam("lampIron", () => ({ color: "#2e3440" })), M4(ox, 6.4, -5));
+    b.add(new THREE.ConeGeometry(0.75, 0.6, 14), lam("pendantShade", () => ({ color: "#c2453a" })), M4(ox, 5.55, -5));
+    b.build(root);
+    const bulb23 = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 9),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 2.2, 1.1) }));
+    bulb23.position.set(ox, 5.32, -5); bulb23.layers.set(NOINK); root.add(bulb23);
+    const pl23 = new THREE.PointLight("#ffc98a", 20, 18, 1.7);
+    pl23.position.set(ox, 5.2, -4.6); root.add(pl23);
+    // nevera con puerta dinámica propia
+    const fridge = new THREE.Group(); fridge.position.set(ox + 0.45, 0, -5.6); root.add(fridge);
+    const fb = new Batch();
+    fb.add(boxGeo(V(-1.05, 0, -0.75), V(1.05, 3.6, 0.55), 2), lam("fridgeBody", () => ({ color: "#dfe9ee" })), M4(0, 0, 0));
+    fb.add(boxGeo(V(-1.05, 3.6, -0.75), V(1.05, 3.78, 0.55), 1), lam("fridgeTop", () => ({ color: "#b9c9d2" })), M4(0, 0, 0));
+    fb.add(quad(V(-0.92, 0.25, 0), V(0.92, 0.25, 0), V(0.92, 3.42, 0), V(-0.92, 3.42, 0)),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.75, 0.95, 1.15) }), M4(0, 0, 0.56));
+    for (const y of [1.05, 1.9, 2.75])
+      fb.add(boxGeo(V(-0.92, y, 0.5), V(0.92, y + 0.07, 0.72), 1), lam("fridgeShelf", () => ({ color: "#f4f8fa" })), M4(0, 0, 0));
+    const foods23: [number, number, string][] = [
+      [-0.6, 1.32, "#e2453c"], [0.0, 1.32, "#7ab648"], [0.6, 1.32, "#ffd23f"],
+      [-0.55, 2.17, "#f08a2c"], [0.65, 2.17, "#7ab6e8"], [-0.5, 3.02, "#fff3d6"], [0.68, 3.02, "#2f9a5a"],
+    ];
+    for (const [fx, fy, c] of foods23)
+      fb.add(boxGeo(V(-0.2, -0.26, -0.14), V(0.2, 0.26, 0.14), 1), lam("food" + c, () => ({ color: c })), M4(fx, fy, 0.44));
+    fb.build(fridge);
+    fridgeDoor23 = new THREE.Group(); fridgeDoor23.position.set(-1.05, 0, 0.58); fridge.add(fridgeDoor23);
+    const db23 = new Batch();
+    db23.add(boxGeo(V(0, 0.08, -0.06), V(2.1, 3.52, 0.1), 2), lam("fridgeDoorM", () => ({ color: "#eef4f7" })), M4(0, 0, 0));
+    db23.add(boxGeo(V(0, 2.42, 0.1), V(2.1, 2.5, 0.13), 1), lam("fridgeLine", () => ({ color: "#b9c9d2" })), M4(0, 0, 0));
+    db23.add(new THREE.CylinderGeometry(0.045, 0.045, 1.15, 8), lam("fridgeHandle", () => ({ color: "#8d9aa4" })), M4(1.92, 1.85, 0.24));
+    db23.build(fridgeDoor23);
+    ["#e2453c", "#ffd23f", "#3f9a5a", "#3f6fb5", "#e86e9a"].forEach((c, i) => {
+      const m = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.05, 12).rotateX(Math.PI / 2),
+        new THREE.MeshBasicMaterial({ color: c }));
+      m.position.set(0.45 + (i % 3) * 0.55, 3.05 - Math.floor(i / 3) * 0.5, 0.14);
+      m.layers.set(NOINK); fridgeDoor23.add(m);
+    });
+    lamps.cocina23 = [];
+  }
+
   // ---------- cielo: estrellas + luna (globales, siguen a la cámara) ----------
   const starGeo = new THREE.BufferGeometry();
   {
@@ -795,6 +1005,6 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
 
   return {
     root,
-    dyn: { lamps, cart, statue, pedestal, fountainWater, shopDoor, plank, ladder, stars, moon, ribbon, jarron, swingSeat, examPaper, hucha, semaforo, semaforo2, fridgeDoor, fridgeFood, pedButton },
+    dyn: { lamps, cart, statue, pedestal, fountainWater, shopDoor, plank, ladder, stars, moon, ribbon, jarron, swingSeat, examPaper, hucha, semaforo, semaforo2, fridgeDoor, fridgeDoor23, fridgeFood, pedButton },
   };
 }

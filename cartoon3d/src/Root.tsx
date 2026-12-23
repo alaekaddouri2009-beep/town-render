@@ -13,6 +13,9 @@ export const Root: React.FC = () => (
     <Composition id="AbsurdaNevera" component={PuebloShort} defaultProps={{ variant: "absurda" }} durationInFrames={PUEBLO_FRAMES.absurda} fps={30} width={1080} height={1920} />
     {/* genérica parametrizada: --props='{"variant":"v2"}' (duración = v1; para render final usar PuebloV1/V2/V3) */}
     <Composition id="PuebloShort" component={PuebloShort} defaultProps={{ variant: "v1" }} durationInFrames={PUEBLO_FRAMES.v1} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC23V1" component={PuebloShort} defaultProps={{ variant: "c23v1" }} durationInFrames={PUEBLO_FRAMES.c23v1} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC23V2" component={PuebloShort} defaultProps={{ variant: "c23v2" }} durationInFrames={PUEBLO_FRAMES.c23v2} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC23V3" component={PuebloShort} defaultProps={{ variant: "c23v3" }} durationInFrames={PUEBLO_FRAMES.c23v3} fps={30} width={1080} height={1920} />
     <Composition id="CuriosAcaros" component={CuriosAcaros} durationInFrames={CURIOS_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

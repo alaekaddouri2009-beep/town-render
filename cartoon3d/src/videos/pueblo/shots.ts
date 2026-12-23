@@ -4,6 +4,7 @@ import * as THREE from "three";
 import { Place, FxPlace } from "../bridge/cast";
 import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
+import { C23V1, C23V2, C23V3 } from "./shots23";
 
 export type Light = "day" | "golden" | "night";
 export type Shot = {
@@ -47,6 +48,7 @@ export function resetDyn(d: Dyn, light: Light, set: string) {
   setSemaforo(d.semaforo, "green");
   d.semaforo2.group.visible = false; setSemaforo(d.semaforo2, "off");
   d.fridgeDoor.rotation.y = 0;
+  d.fridgeDoor23.rotation.y = 0;
   d.fridgeFood.visible = false;
   d.pedButton.color.setRGB(0.5, 0.12, 0.1);
   (d.stars.material as THREE.PointsMaterial).opacity = 0;
@@ -977,6 +979,63 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "Su hermano bajó la cabeza: «Vale. Funciona.»",
       "Es simple: cada apertura mete aire caliente. Y cada visita sin hambre vacía la nevera.",
       "Ahora el semáforo manda en la cocina. Y Bruno, por fin, cena tranquilo.",
+    ],
+  },
+  c23v1: {
+    shots: C23V1, totalFrames: 1860, frames: [172, 149, 138, 116, 116, 105, 139, 150, 127, 127, 150, 116, 150, 105],
+    lines: [
+      "En mi cole, si dices «se me olvidó», te aparece en la cabeza. Literalmente.",
+      "Un niño olvidó el bocadillo. Y lo llevó de sombrero todo el día.",
+      "La profe olvidó las llaves. Sonaron como una corona en cada paso.",
+      "Por eso nadie dice esa frase. Ni aunque sea verdad.",
+      "Dani, de once años, la decía cada mañana. Sin pensar.",
+      "Olvidó el cuaderno. Cabeza. Olvidó la chaqueta. Cabeza también.",
+      "En el examen olvidó la calculadora. Y casi se cae de lado.",
+      "Todos se rieron. Dani se tapó con la mochila. Y no veía nada.",
+      "Pero su hermana pequeña lloraba fuera. Había perdido su peluche favorito.",
+      "Dani respiró. Miró a la profe. Y lo dijo a propósito.",
+      "«Se me olvidó dónde está el peluche». Y apareció en su cabeza.",
+      "Su hermana lo abrazó riendo. La profe dejó de reírse.",
+      "Al día siguiente, Dani llegó sin nada en la cabeza. Por primera vez.",
+      "Y la profe solo dijo: «gracias por acordarte».",
+    ],
+  },
+  c23v2: {
+    shots: C23V2, totalFrames: 1860, frames: [191, 157, 123, 123, 146, 112, 146, 124, 146, 146, 105, 112, 124, 105],
+    lines: [
+      "Cada vez que mi hermano dice «yo no he sido», le crece la nariz. Un centímetro.",
+      "Rompió un vaso en la cocina. Negó. Y ya no cabía por la puerta.",
+      "Se comió mi flan de la nevera. Negó otra vez. Peor.",
+      "Mamá medía su nariz cada noche. Como quien mide una planta.",
+      "Yo, Lucía, de doce años, era la única que no se reía. Casi.",
+      "Una tarde nos quedamos encerrados en el trastero. Sin llave.",
+      "La llave estaba fuera, en el pasillo. A tres metros de la rendija.",
+      "Mi hermano me miró. Y entendió el plan antes que yo.",
+      "«Yo no he sido», dijo. Su nariz creció hasta tocar la llave.",
+      "«Yo no he sido», repitió. Y empujó la llave hasta mis manos.",
+      "Salimos. Mamá nos esperaba con los brazos cruzados.",
+      "Mi hermano bajó la cabeza. Y dijo la verdad entera.",
+      "Su nariz volvió a su tamaño. De golpe. Como un globo.",
+      "Ahora, cuando niega algo, solo guiña un ojo.",
+    ],
+  },
+  c23v3: {
+    shots: C23V3, totalFrames: 1860, frames: [191, 131, 143, 131, 143, 143, 155, 107, 131, 132, 120, 108, 120, 105],
+    lines: [
+      "En el taller de mi abuelo, las herramientas se duermen. Si no les dices buenas noches.",
+      "El martillo roncaba en su caja. El destornillador soñaba con tornillos.",
+      "Una noche, el abuelo no les dijo nada. Y amanecieron todas dormidas.",
+      "La sierra no cortaba. La cinta métrica no se estiraba. Nada.",
+      "Yo, Marco, de diez años, pensé que era una broma del abuelo.",
+      "Le susurré buenas noches al martillo. Y se despertó de un salto.",
+      "El abuelo tenía que arreglar la bici de la vecina. Antes de cenar.",
+      "Pero faltaba una llave pequeña. La única que servía.",
+      "Buscamos por todo el taller. Debajo de cajas, detrás de botes.",
+      "Entonces escuché un ronquido bajito. Dentro de la bota del abuelo.",
+      "Ahí estaba la llave. Dormida. Con una mantita de polvo.",
+      "Le dije buenas noches bajito. Y se despertó brillando.",
+      "La bici quedó arreglada. La vecina trajo galletas para todos.",
+      "Ahora, cada noche, el taller duerme despierto.",
     ],
   },
 };
