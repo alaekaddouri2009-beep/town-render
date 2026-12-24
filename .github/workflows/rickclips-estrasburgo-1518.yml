@@ -44,7 +44,10 @@ jobs:
         working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
         run: |
           ./historia.sh nova estrasburgo-1518
-          cd historias/estrasburgo-1518
+          HIST="$(find "$RUNNER_TEMP" "$HOME" "$PWD" -maxdepth 7 -type d -name 'estrasburgo-1518' 2>/dev/null | head -1)"
+          echo "Carpeta de la historia: $HIST"
+          test -n "$HIST"
+          cd "$HIST"
           printf '%s\n' \
             'Estrasburgo, julio de 1518.' \
             'Una mujer empezo a bailar y no paro.' \
@@ -70,13 +73,13 @@ jobs:
 
       - name: Localizar y verificar el MP4
         run: |
-          SKILL="$RUNNER_TEMP/RickClips-Style/skills/rickclips-style-cpp"
           mkdir -p "$RUNNER_TEMP/salida"
-          find "$SKILL/historias/estrasburgo-1518" -maxdepth 3 -type f \( -name '*.mp4' -o -name 'prova.jpg' \) -print
-          MP4="$(find "$SKILL/historias/estrasburgo-1518" -maxdepth 3 -type f -name '*.mp4' | head -1)"
+          find "$RUNNER_TEMP" "$HOME" -type f \( -name '*.mp4' -o -name 'prova.jpg' \) 2>/dev/null | head -20
+          MP4="$(find "$RUNNER_TEMP" "$HOME" -type f -name '*.mp4' 2>/dev/null | head -1)"
           test -n "$MP4"
           cp "$MP4" "$RUNNER_TEMP/salida/estrasburgo-1518.mp4"
-          cp "$SKILL/historias/estrasburgo-1518/prova.jpg" "$RUNNER_TEMP/salida/prova.jpg" 2>/dev/null || true
+          PROVA="$(find "$RUNNER_TEMP" "$HOME" -type f -name 'prova.jpg' 2>/dev/null | head -1)"
+          if [ -n "$PROVA" ]; then cp "$PROVA" "$RUNNER_TEMP/salida/prova.jpg"; fi
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$RUNNER_TEMP/salida/estrasburgo-1518.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
           ls -lh "$RUNNER_TEMP/salida"
 
