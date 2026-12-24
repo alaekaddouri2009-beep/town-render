@@ -1,0 +1,89 @@
+name: RickClips Estrasburgo 1518 (aislado)
+
+# Workflow aislado: NO hace checkout de town-render ni usa secretos.
+# Clona el codigo de terceros en el runner efimero de Actions, lo compila
+# (C++ + FFmpeg), ejecuta la skill rickclips-style-cpp con la historia real
+# y absurda de la peste del baile de Estrasburgo (1518) y sube el MP4.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rickclips-estrasburgo-1518
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Compilar y renderizar Estrasburgo 1518
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NUCLEOS: "4"
+    steps:
+      - name: Instalar compilador C++ y FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ ffmpeg
+          g++ --version
+          ffmpeg -version | head -1
+
+      - name: Clonar RickClips-Style (terceros, aislado en el runner)
+        run: |
+          git clone --depth 1 https://github.com/99phx/RickClips-Style.git "$RUNNER_TEMP/RickClips-Style"
+          cd "$RUNNER_TEMP/RickClips-Style"
+          echo "Commit de terceros: $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Verificar entorno con la skill
+        working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
+        run: ./historia.sh verificar
+
+      - name: Crear historia Estrasburgo 1518 desde el modelo simples
+        working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
+        run: |
+          ./historia.sh nova estrasburgo-1518
+          cd historias/estrasburgo-1518
+          printf '%s\n' \
+            'Estrasburgo, julio de 1518.' \
+            'Una mujer empezo a bailar y no paro.' \
+            'Dias despues, decenas bailaban sin control.' \
+            'Las autoridades pusieron musicos. Error.' \
+            'Cientos cayeron exhaustos. Fue real.' > roteiro.tsv
+          printf '0\t45\tEstrasburgo, julio de 1518.\n46\t90\tUna mujer empezo a bailar... y no paro!\n91\t140\tDias despues, decenas bailaban sin control.\n141\t200\tLas autoridades pusieron musicos. Error!\n201\t270\tCientos cayeron exhaustos. La peste del baile fue real.\n' > som/legendas.tsv
+          sed -i 's/FAZENDA/ESTRASBURGO/g; s/HA HA!/1518!/g' lugares.hpp personagens.hpp || true
+          cat roteiro.tsv
+          cat som/legendas.tsv
+
+      - name: Prueba de fotogramas (compila el C++)
+        working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
+        run: ./historia.sh prova estrasburgo-1518 A:30,120 B:220
+
+      - name: Generar sonido
+        working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
+        run: ./historia.sh som estrasburgo-1518
+
+      - name: Render final MP4
+        working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
+        run: ./historia.sh final estrasburgo-1518
+
+      - name: Localizar y verificar el MP4
+        run: |
+          SKILL="$RUNNER_TEMP/RickClips-Style/skills/rickclips-style-cpp"
+          mkdir -p "$RUNNER_TEMP/salida"
+          find "$SKILL/historias/estrasburgo-1518" -maxdepth 3 -type f \( -name '*.mp4' -o -name 'prova.jpg' \) -print
+          MP4="$(find "$SKILL/historias/estrasburgo-1518" -maxdepth 3 -type f -name '*.mp4' | head -1)"
+          test -n "$MP4"
+          cp "$MP4" "$RUNNER_TEMP/salida/estrasburgo-1518.mp4"
+          cp "$SKILL/historias/estrasburgo-1518/prova.jpg" "$RUNNER_TEMP/salida/prova.jpg" 2>/dev/null || true
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 "$RUNNER_TEMP/salida/estrasburgo-1518.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          ls -lh "$RUNNER_TEMP/salida"
+
+      - name: Subir artefacto MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: estrasburgo-1518-mp4
+          path: ${{ runner.temp }}/salida/
+          if-no-files-found: error
+          retention-days: 14
