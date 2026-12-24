@@ -6,6 +6,7 @@ import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
 import { C23V1, C23V2, C23V3 } from "./shots23";
 import { C24V1, C24V2, C24V3, C24V4, C24V5, C24V6 } from "./shots24";
+import { C25V1, C25V2, C25V3 } from "./shots25";
 
 export type Light = "day" | "golden" | "night";
 export type Shot = {
@@ -1145,6 +1146,46 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "No encontraron nada. Se contagiaba mirando y conviviendo.",
       "Al final, unas mil personas y catorce escuelas cerradas.",
       "Dieciocho meses después paró solo. ¿Te reirías o saldrías corriendo?",
+    ],
+  },
+
+  c25v1: {
+    shots: C25V1, totalFrames: 960, frames: [128, 116, 120, 124, 112, 124, 112, 124],
+    lines: [
+      "Australia mandó soldados con ametralladoras contra veinte mil emúes.",
+      "Era 1932 y los pájaros destrozaban los cultivos.",
+      "Tres soldados llegaron con dos Lewis y diez mil balas.",
+      "Los emúes se separaron en grupos pequeños y corrieron en zigzag.",
+      "Una emboscada junto al agua también falló.",
+      "Gastaron miles de balas y solo confirmaron novecientos ochenta y seis.",
+      "Un mes después, el ejército se retiró.",
+      "Los emúes ganaron la guerra.",
+    ],
+  },
+  c25v2: {
+    shots: C25V2, totalFrames: 1080, frames: [128, 116, 120, 112, 120, 124, 124, 112, 124],
+    lines: [
+      "En Oregón explotaron una ballena muerta con media tonelada de dinamita.",
+      "Era 1970 y el cadáver de catorce metros apestaba en la playa.",
+      "Pensaron que las gaviotas limpiarían los trozos pequeños.",
+      "Un veterano avisó: bastaban veinte cartuchos.",
+      "Nadie le hizo caso.",
+      "La explosión lanzó restos a doscientos cuarenta metros.",
+      "Cayeron sobre coches y espectadores.",
+      "Al final tuvieron que recogerlos a mano.",
+      "La ballena ganó muerta.",
+    ],
+  },
+  c25v3: {
+    shots: C25V3, totalFrames: 900, frames: [132, 124, 132, 140, 128, 120, 124],
+    lines: [
+      "Un oso fue soldado oficial y cargó cajas de munición en la guerra.",
+      "Se llamaba Wojtek y los polacos lo adoptaron en Irán en 1942.",
+      "Para viajar a Italia lo alistaron como soldado raso, con número y libreta.",
+      "En Montecassino imitó a sus compañeros: cargaba cajas de cuarenta y cinco kilos.",
+      "Sin soltar ninguna.",
+      "Después lo ascendieron a cabo.",
+      "Su imagen llevando un proyectil se volvió el emblema.",
     ],
   },
 };

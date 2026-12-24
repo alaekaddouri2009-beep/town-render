@@ -28,6 +28,10 @@ export const Root: React.FC = () => (
     <Composition id="CartoonC24V6" component={PuebloShort} defaultProps={{ variant: "c24v6" }} durationInFrames={PUEBLO_FRAMES.c24v6} fps={30} width={1080} height={1920} />
     <Composition id="CartoonC24V5" component={PuebloShort} defaultProps={{ variant: "c24v5" }} durationInFrames={PUEBLO_FRAMES.c24v5} fps={30} width={1080} height={1920} />
     <Composition id="CartoonC24V4" component={PuebloShort} defaultProps={{ variant: "c24v4" }} durationInFrames={PUEBLO_FRAMES.c24v4} fps={30} width={1080} height={1920} />
+    <Composition id="BridgeOriginal" component={BridgeShort} durationInFrames={BRIDGE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC25V1" component={PuebloShort} defaultProps={{ variant: "c25v1" }} durationInFrames={PUEBLO_FRAMES.c25v1} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC25V2" component={PuebloShort} defaultProps={{ variant: "c25v2" }} durationInFrames={PUEBLO_FRAMES.c25v2} fps={30} width={1080} height={1920} />
+    <Composition id="CartoonC25V3" component={PuebloShort} defaultProps={{ variant: "c25v3" }} durationInFrames={PUEBLO_FRAMES.c25v3} fps={30} width={1080} height={1920} />
     <Composition id="CuriosAcaros" component={CuriosAcaros} durationInFrames={CURIOS_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="AlejandroLuispa" component={AlexShort} durationInFrames={ALEX_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MelazaVideo" component={MelazaVideo} durationInFrames={MELAZA_VIDEO_FRAMES} fps={24} width={1080} height={1920} />

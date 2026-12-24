@@ -36,6 +36,10 @@ export const CAST = {
   mama: adult({ jacket: "#c25a7a", pants: "#5a3b4a", boots: "#3a3d47", hat: "hair", hair: "#3a2418", dress: "#e86e9a", skin: "#c99067" }, 77),
   marco: kid({ jacket: "#3f6fb5", pants: "#5a4632", boots: "#f08a2c", hat: "hair", hair: "#5a3b2a", skin: "#ffe2c2" }, 81),
   abuelo: adult({ jacket: "#6e5a44", pants: "#4a4238", boots: "#3a2a1c", hat: "hair", hair: "#c9ccd2", moustache: "#c9ccd2", skin: "#ecd0b6", build: "stout" }, 84),
+  // 25 dic 2026: historias reales
+  soldado: adult({ jacket: "#5d6b3a", pants: "#4a5132", boots: "#2e2118", hat: "cap", cap: "#4a5132", skin: "#f5c9a0" }, 91),
+  polaco: adult({ jacket: "#6b5a3a", pants: "#4a4232", boots: "#2e2118", hat: "cap", cap: "#5d5132", skin: "#ffe2c2" }, 94),
+  ingeniero: adult({ jacket: "#8c6a3a", pants: "#3b3f52", boots: "#241726", hat: "cap", cap: "#ffd23f", skin: "#ecd0b6", build: "stout" }, 97),
 };
 export type CastName = keyof typeof CAST;
 

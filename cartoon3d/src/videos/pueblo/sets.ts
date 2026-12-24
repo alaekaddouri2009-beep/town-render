@@ -11,7 +11,8 @@ import { NOINK } from "../bridge/ink";
 export const SET_X: Record<string, number> = {
   plaza: 0, calle: 80, parque: 160, clase: 240, mercado: 320,
   tienda: 400, puente: 480, balcon: 560, tejado: 640, cocina: 720,
-  taller: 800, casa: 880, cocina23: 960,
+  taller: 800, casa: 880, cocina23: 960, biblioteca: 1040,
+  emu: 1120, playa: 1200, cuartel: 1280,
 };
 
 export type Semaforo = {
@@ -982,6 +983,199 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
       m.layers.set(NOINK); fridgeDoor23.add(m);
     });
     lamps.cocina23 = [];
+  }
+
+  // ---------- BIBLIOTECA 24 dic noche21: estanterias/mesas, cero carteles ----------
+  {
+    const ox = SET_X.biblioteca, b = new Batch();
+    ground(b, ox, "wood", 34, 32, -4);
+    const wall = lam("bibWall", () => ({ color: "#2f5f5a" }));
+    const wall2 = lam("bibWall2", () => ({ color: "#27524d" }));
+    b.add(boxGeo(V(-11, 0, -0.25), V(11, 7.4, 0), 3), wall, M4(ox, 0, -9.4));
+    b.add(boxGeo(V(-0.25, 0, -9), V(0, 7.4, 8), 3), wall2, M4(ox - 10, 0, 0));
+    b.add(boxGeo(V(0, 0, -9), V(0.25, 7.4, 8), 3), wall2, M4(ox + 10, 0, 0));
+    // alfombra central
+    b.add(boxGeo(V(-4.6, 0.01, -2.6), V(4.6, 0.05, 2.6), 1), lam("bibRug", () => ({ color: "#8c3b4a" })), M4(ox, 0, -4.6));
+    b.add(boxGeo(V(-4.1, 0.05, -2.15), V(4.1, 0.07, 2.15), 1), lam("bibRug2", () => ({ color: "#a84a5a" })), M4(ox, 0, -4.6));
+    // ventanas altas entre estanterias (luz, sin texto)
+    for (const wx of [-2.15, 2.15]) {
+      b.add(quad(V(-0.62, 4.6, 0), V(0.62, 4.6, 0), V(0.62, 6.9, 0), V(-0.62, 6.9, 0)),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.4, 1.55) }), M4(ox + wx, 0, -9.1));
+      b.add(boxGeo(V(-0.05, 4.6, -0.04), V(0.05, 6.9, 0.04), 1), lam("winFrame", () => ({ color: "#fff6e0" })), M4(ox + wx, 0, -9.05));
+    }
+    // 3 estanterias traseras con lomos de colores
+    const shelfWood = lam("shelfWood", () => ({ map: rep(planks(), 2, 1), color: "#8a5f3d" }));
+    const spineCols = ["#e2453c", "#f08a2c", "#ffd23f", "#3f9a5a", "#3f6fb5", "#7b5ac9", "#e86e9a", "#2f9a8a"];
+    let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (const sx of [-4.3, 0, 4.3]) {
+      b.add(boxGeo(V(-2.25, 0, -0.32), V(2.25, 5.9, 0.32), 2), shelfWood, M4(ox + sx, 0, -8.75));
+      for (let row = 0; row < 5; row++) {
+        const y0 = 0.35 + row * 1.12;
+        b.add(boxGeo(V(-2.1, y0, 0.3), V(2.1, y0 + 0.09, 0.52), 1), shelfWood, M4(ox + sx, 0, -8.75));
+        let bx = -2.0;
+        while (bx < 1.85) {
+          const bw = 0.16 + rnd() * 0.14, bh = 0.72 + rnd() * 0.26;
+          const c = spineCols[Math.floor(rnd() * spineCols.length)];
+          if (rnd() > 0.08)
+            b.add(boxGeo(V(-bw / 2, 0, -0.16), V(bw / 2, bh, 0.16), 1), lam("spine" + c, () => ({ color: c })), M4(ox + sx + bx + bw / 2, y0 + 0.09, -8.38));
+          bx += bw + 0.035;
+        }
+      }
+    }
+    // mesas de lectura con lamparas verdes
+    const tableWood = lam("tableWood", () => ({ map: rep(planks(), 2, 1), color: "#c98d5a" }));
+    for (const tx of [-2.3, 2.3]) {
+      b.add(boxGeo(V(-1.7, 0.92, -0.8), V(1.7, 1.04, 0.8), 1.5), tableWood, M4(ox + tx, 0, -6.1));
+      for (const dx of [-1.45, 1.45]) for (const dz of [-0.6, 0.6])
+        b.add(new THREE.CylinderGeometry(0.06, 0.06, 0.92, 7), tableWood, M4(ox + tx + dx, 0.46, -6.1 + dz));
+      for (const dx of [-1.0, 0, 1.0]) {
+        b.add(new THREE.CylinderGeometry(0.035, 0.09, 0.42, 8), lam("bibLampIron", () => ({ color: "#2e5a3a" })), M4(ox + tx + dx, 1.25, -6.1));
+        b.add(new THREE.ConeGeometry(0.3, 0.26, 12), lam("bibLampShade", () => ({ color: "#2f9a5a" })), M4(ox + tx + dx, 1.52, -6.1));
+      }
+      // libros abiertos sobre la mesa (bloques blancos)
+      for (const dx of [-0.55, 0.55])
+        b.add(boxGeo(V(-0.34, 1.04, -0.24), V(0.34, 1.1, 0.24), 1), lam("paperWhite", () => ({ color: "#fffdf4" })), M4(ox + tx + dx, 0, -5.75, dx));
+    }
+    // lamparas colgantes
+    for (const lx of [-3.2, 0, 3.2]) {
+      b.add(new THREE.CylinderGeometry(0.03, 0.03, 1.5, 6), lam("lampIron", () => ({ color: "#2e3440" })), M4(ox + lx, 6.7, -4.8));
+      b.add(new THREE.ConeGeometry(0.68, 0.55, 14), lam("bibPendant", () => ({ color: "#d9a441" })), M4(ox + lx, 5.85, -4.8));
+    }
+    b.build(root);
+    for (const lx of [-3.2, 0, 3.2]) {
+      const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 9),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(3.0, 2.2, 1.1) }));
+      bulb.position.set(ox + lx, 5.62, -4.8); bulb.layers.set(NOINK); root.add(bulb);
+    }
+    const pl = new THREE.PointLight("#ffd9a0", 26, 22, 1.6);
+    pl.position.set(ox, 5.2, -4.2); root.add(pl);
+    lamps.biblioteca = [];
+  }
+
+
+  // ---------- EMU 25 dic: campo australiano diagonal, trigo, valla, charca ----------
+  {
+    const ox = SET_X.emu, b = new Batch();
+    ground(b, ox, "grass", 52, 48, -7);
+    // tierra seca diagonal (franjas que fugan)
+    const dry = lam("emuDry", () => ({ color: "#d9b078" }));
+    const dry2 = lam("emuDry2", () => ({ color: "#c9a05e" }));
+    for (let i = 0; i < 5; i++) {
+      const strip = new THREE.PlaneGeometry(34 - i * 2, 3.4); strip.rotateX(-Math.PI / 2);
+      b.add(strip, i % 2 ? dry : dry2, new THREE.Matrix4().compose(V(ox - 2 + i * 1.6, 0.02 + i * 0.004, -3.5 - i * 3.4),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.32, 0)), V(1, 1, 1)));
+    }
+    // trigo en hileras diagonales
+    const wheat = lam("wheat", () => ({ color: "#e8c45a" }));
+    const wheat2 = lam("wheat2", () => ({ color: "#d9a441" }));
+    for (let r = 0; r < 6; r++) for (let i = 0; i < 16; i++) {
+      const wx = ox - 13 + i * 1.75 + r * 0.9, wz = -6.5 - r * 2.1 - i * 0.22;
+      if (Math.abs(wx - ox) < 3.4 && wz > -9) continue;
+      b.add(new THREE.ConeGeometry(0.34, 1.5 + ((i + r) % 3) * 0.28, 7), (i + r) % 2 ? wheat : wheat2, M4(wx, 0.8, wz));
+      b.add(new THREE.CylinderGeometry(0.035, 0.05, 1.1, 5), wheat2, M4(wx, 0.45, wz));
+    }
+    // valla diagonal en fuga (postes + 2 travesanos)
+    const fenceWood = lam("fenceWood", () => ({ map: rep(planks(), 1, 1), color: "#8a6a4a" }));
+    for (let i = 0; i < 9; i++) {
+      const fx = ox - 11 + i * 2.6, fz = -2.2 - i * 1.55;
+      b.add(boxGeo(V(-0.11, 0, -0.11), V(0.11, 1.55, 0.11), 1), fenceWood, M4(fx, 0, fz, 0.53));
+    }
+    for (const ry of [0.65, 1.25]) {
+      const rail = new THREE.CylinderGeometry(0.055, 0.055, 24.5, 7);
+      b.add(rail, fenceWood, new THREE.Matrix4().compose(V(ox - 0.6, ry, -8.4),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 1.02)), V(1, 1, 1)));
+    }
+    // charca (emboscada junto al agua)
+    const pond = new THREE.CircleGeometry(3.4, 26); pond.rotateX(-Math.PI / 2);
+    b.add(pond, lam("emuPond", () => ({ color: "#3f9ad9" })), M4(ox + 6.8, 0.045, -7.6));
+    const pond2 = new THREE.CircleGeometry(2.2, 22); pond2.rotateX(-Math.PI / 2);
+    b.add(pond2, lam("emuPond2", () => ({ color: "#7ac2e8" })), M4(ox + 6.4, 0.06, -7.3));
+    // colinas + granja + arboles en capas
+    for (const [hx, hz, hr, hh] of [[-16, -26, 11, 6.5], [2, -30, 14, 8], [17, -25, 10, 5.5]] as const)
+      b.add(new THREE.ConeGeometry(hr, hh, 9), lam("emuHill", () => ({ color: "#8fae5a" })), M4(ox + hx, hh / 2 - 0.4, hz));
+    house(b, ox - 12.5, -16, 0.35, 8, 7, 6.4, 3, 0);
+    tree(b, ox - 8.5, -11, 7.6); tree(b, ox + 11.5, -12, 8.2, "tree_fat"); tree(b, ox + 14, -6, 6.8);
+    bush(b, ox - 10, -4, 1.5); bush(b, ox + 10.5, -3.4, 1.4); bush(b, ox - 6, -13, 1.3);
+    // sacos y cajas de municion en el suelo
+    for (const [cx, cz] of [[-5.5, -5.2], [5.8, -4.6], [-4.6, -5.4]] as const)
+      b.add(boxGeo(V(-0.62, 0, -0.45), V(0.62, 0.72, 0.45), 1), lam("crateWood", () => ({ map: rep(planks(), 1.5, 1) })), M4(ox + cx, 0, cz, cx));
+    b.build(root);
+    addLamps("emu", [[-4.5, -6], [4.8, -6.4]]);
+  }
+
+  // ---------- PLAYA 25 dic: arena, oceano diagonal, acantilado, coches ----------
+  {
+    const ox = SET_X.playa, b = new Batch();
+    ground(b, ox, "grass", 52, 48, -7);
+    // arena
+    const sand = new THREE.PlaneGeometry(52, 30); sand.rotateX(-Math.PI / 2);
+    b.add(sand, lam("playaSand", () => ({ color: "#eed9a8" })), M4(ox, 0.025, -5));
+    // oceano en diagonal al fondo con espuma
+    const ocean = new THREE.PlaneGeometry(58, 20); ocean.rotateX(-Math.PI / 2);
+    b.add(ocean, lam("playaOcean", () => ({ color: "#1f8ac9" })), new THREE.Matrix4().compose(V(ox - 2, 0.05, -21),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.16, 0)), V(1, 1, 1)));
+    const foam = lam("playaFoam", () => ({ color: "#ffffff" }));
+    for (let i = 0; i < 4; i++) {
+      const strip = new THREE.PlaneGeometry(46 - i * 3, 0.55); strip.rotateX(-Math.PI / 2);
+      b.add(strip, foam, new THREE.Matrix4().compose(V(ox - 1 + i * 0.8, 0.07 + i * 0.005, -13.2 - i * 2.4),
+        new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.16, 0)), V(1, 1, 1)));
+    }
+    // acantilado derecha + rocas
+    const cliff = lam("playaCliff", () => ({ map: stoneHD("cliff"), color: "#9a8a7a" }));
+    b.add(new THREE.ConeGeometry(7.5, 13, 8), cliff, M4(ox + 15.5, 5.4, -15));
+    b.add(new THREE.ConeGeometry(5.5, 9, 8), cliff, M4(ox + 19, 3.8, -9));
+    for (const [rx, rz, rs] of [[-11, -9, 1.6], [-9.4, -10.4, 1.1], [11, -7.5, 1.3], [12.6, -8.8, 0.9], [-13, -5, 1.2]] as const) {
+      const rock = new THREE.SphereGeometry(rs, 10, 7); rock.scale(1, 0.62, 0.85);
+      b.add(rock, cliff, M4(ox + rx, rs * 0.35, rz, rx));
+    }
+    houseRow(b, ox - 6, -19.5, 5, 26);
+    tree(b, ox - 13.5, -11, 7.4); tree(b, ox - 15, -6, 6.6, "tree_fat");
+    bush(b, ox - 11.5, -4, 1.3); bush(b, ox + 10, -3.6, 1.2);
+    // postes de muelle en fuga hacia el oceano
+    const pierWood = lam("pierWood", () => ({ map: rep(planks(), 1, 2), color: "#7a5a3e" }));
+    for (let i = 0; i < 6; i++) for (const dx of [-1.5, 1.5])
+      b.add(new THREE.CylinderGeometry(0.13, 0.16, 2.6, 8), pierWood, M4(ox - 8.5 + dx + i * 0.55, 1.1, -9.5 - i * 2.0));
+    b.build(root);
+    addLamps("playa", [[-5, -6.4], [5.2, -6.8]]);
+  }
+
+  // ---------- CUARTEL 25 dic: barracones, tiendas, montanas, cajas ----------
+  {
+    const ox = SET_X.cuartel, b = new Batch();
+    ground(b, ox, "grass", 52, 48, -7);
+    // explanada de tierra diagonal
+    const yard = new THREE.PlaneGeometry(38, 15); yard.rotateX(-Math.PI / 2);
+    b.add(yard, lam("cuartelYard", () => ({ color: "#c9b088" })), new THREE.Matrix4().compose(V(ox, 0.025, -6.5),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.14, 0)), V(1, 1, 1)));
+    // montanas al fondo (Montecassino)
+    for (const [mx, mz, mr, mh] of [[-17, -28, 12, 11], [-2, -33, 16, 14], [15, -27, 11, 9.5]] as const) {
+      b.add(new THREE.ConeGeometry(mr, mh, 8), lam("cuartelMtn", () => ({ color: "#7a8aa8" })), M4(ox + mx, mh / 2 - 0.5, mz));
+      b.add(new THREE.ConeGeometry(mr * 0.34, mh * 0.32, 8), lam("cuartelSnow", () => ({ color: "#ffffff" })), M4(ox + mx, mh * 0.84, mz));
+    }
+    houseRow(b, ox, -18.5, 2, 36);
+    house(b, ox - 14.5, -7, Math.PI / 2, 8, 8, 7.6, 4, 0);
+    // tiendas de campana en diagonal
+    const tentMat = lam("tentCanvas", () => ({ color: "#8a9a5a" }));
+    const tentMat2 = lam("tentCanvas2", () => ({ color: "#7a8a4e" }));
+    for (let i = 0; i < 4; i++) {
+      const tx = ox + 8.6 + i * 1.4, tz = -5.2 - i * 2.7;
+      b.add(new THREE.ConeGeometry(1.85, 2.5, 4), i % 2 ? tentMat : tentMat2,
+        new THREE.Matrix4().compose(V(tx, 1.25, tz), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Math.PI / 4, 0)), V(1, 1, 1)));
+      b.add(new THREE.CylinderGeometry(0.045, 0.045, 3.1, 6), lam("tentPole", () => ({ color: "#6e4b33" })), M4(tx, 1.55, tz));
+    }
+    // pilas de cajas de municion
+    const crateMat = lam("ammoCrate", () => ({ map: rep(planks(), 1.5, 1), color: "#9a8a5e" }));
+    for (const [cx, cz, lvl] of [[-6.2, -6.4, 0], [-6.1, -6.5, 1], [-4.7, -6.8, 0], [5.6, -7.6, 0], [5.7, -7.7, 1], [-8.6, -4.8, 0]] as const)
+      b.add(boxGeo(V(-0.68, 0, -0.48), V(0.68, 0.74, 0.48), 1), crateMat, M4(ox + cx, lvl * 0.76, cz, cx * 0.4));
+    // valla + arboles en capas
+    const fenceWood = lam("fenceWood", () => ({ map: rep(planks(), 1, 1), color: "#8a6a4a" }));
+    for (let i = 0; i < 8; i++) b.add(boxGeo(V(-0.1, 0, -0.1), V(0.1, 1.4, 0.1), 1), fenceWood, M4(ox - 12 + i * 3.1, 0, -11.8));
+    tree(b, ox - 11, -10.5, 8); tree(b, ox + 12.5, -11, 7.6, "tree_fat"); tree(b, ox - 13.5, -4.5, 6.8);
+    bush(b, ox - 9.5, -3.6, 1.4); bush(b, ox + 9.8, -3.2, 1.3);
+    // mastil de bandera
+    b.add(new THREE.CylinderGeometry(0.07, 0.1, 7.2, 8), lam("flagPole", () => ({ color: "#6e4b33" })), M4(ox + 6.4, 3.6, -9.6));
+    b.build(root);
+    addLamps("cuartel", [[-4.6, -6.2], [4.9, -6.6]]);
   }
 
   // ---------- cielo: estrellas + luna (globales, siguen a la cámara) ----------
