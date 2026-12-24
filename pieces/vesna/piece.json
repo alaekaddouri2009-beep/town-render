@@ -1,0 +1,18 @@
+{
+ "title": "She Fell 33,333 Feet And Lived",
+ "formats": [
+  "9:16"
+ ],
+ "fps": 24,
+ "music": {
+  "mood": "story"
+ },
+ "musicDb": -16,
+ "captions": {
+  "maxWords": 2,
+  "maxChars": 16,
+  "size": 0.045,
+  "y": 0.7,
+  "uppercase": false
+ }
+}

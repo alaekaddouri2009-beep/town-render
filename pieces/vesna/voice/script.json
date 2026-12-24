@@ -1,0 +1,96 @@
+{
+ "lead": 0.12,
+ "tail": 0.65,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "She fell 33,333 feet with no parachute. Then she opened her eyes.",
+   "after": 0.16,
+   "say": "She fell thirty-three thousand three hundred thirty-three feet with no parachute. Then she opened her eyes.",
+   "file": "l01.wav"
+  },
+  {
+   "id": "l02",
+   "text": "January 26, 1972. Vesna Vulovic is working a flight to Belgrade.",
+   "after": 0.16,
+   "say": "January twenty-sixth, nineteen seventy-two. Vesna Vulovic is working a flight to Belgrade.",
+   "file": "l02.wav"
+  },
+  {
+   "id": "l03",
+   "text": "High over Czechoslovakia, an explosion tears the plane apart.",
+   "after": 0.16,
+   "file": "l03.wav"
+  },
+  {
+   "id": "l04",
+   "text": "27 people die. She is the only survivor.",
+   "after": 0.16,
+   "say": "Twenty-seven people die. She is the only survivor.",
+   "file": "l04.wav"
+  },
+  {
+   "id": "l05",
+   "text": "A food cart pins her inside the tail section.",
+   "after": 0.16,
+   "file": "l05.wav"
+  },
+  {
+   "id": "l06",
+   "text": "The wreckage slams into a steep, snowy forest slope.",
+   "after": 0.16,
+   "file": "l06.wav"
+  },
+  {
+   "id": "l07",
+   "text": "A villager who was once a medic hears her crying.",
+   "after": 0.16,
+   "file": "l07.wav"
+  },
+  {
+   "id": "l08",
+   "text": "She wakes up broken, with no memory of the fall.",
+   "after": 0.16,
+   "file": "l08.wav"
+  },
+  {
+   "id": "l09",
+   "text": "One hour before, one month after: blank.",
+   "after": 0.16,
+   "file": "l09.wav"
+  },
+  {
+   "id": "l10",
+   "text": "Ten months later, she walks again.",
+   "after": 0.16,
+   "file": "l10.wav"
+  },
+  {
+   "id": "l11",
+   "text": "Guinness lists it as the highest fall ever survived without a parachute.",
+   "after": 0.16,
+   "say": "Guinness lists it as the highest fall ever survived without a parachute.",
+   "file": "l11.wav"
+  },
+  {
+   "id": "l12",
+   "text": "But in 2009, journalists claimed the plane broke up much lower.",
+   "after": 0.16,
+   "say": "But in two thousand nine, journalists claimed the plane broke up much lower.",
+   "file": "l12.wav"
+  },
+  {
+   "id": "l13",
+   "text": "Their evidence was circumstantial. Guinness still lists her record.",
+   "after": 0.16,
+   "file": "l13.wav"
+  },
+  {
+   "id": "l14",
+   "text": "She lived to 66. The sky let her go, and she never remembered falling.",
+   "after": 0.16,
+   "say": "She lived to sixty-six. The sky let her go, and she never remembered falling.",
+   "file": "l14.wav"
+  }
+ ]
+}

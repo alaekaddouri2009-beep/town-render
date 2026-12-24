@@ -1,0 +1,206 @@
+{
+ "key": "primo2",
+ "scenes": [
+  {
+   "bg": "room",
+   "counter": [
+    "RISAS",
+    "0"
+   ],
+   "pose": "tickle",
+   "expr": "neutral",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "INTENTOS",
+    "0"
+   ],
+   "pose": "stand",
+   "expr": "happy",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "coin",
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "INTENTOS",
+    "0"
+   ],
+   "pose": "stand",
+   "expr": "nervous",
+   "rival": {
+    "expr": "laugh",
+    "pose": "point"
+   },
+   "prop": "stopwatch",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "INTENTOS",
+    "10"
+   ],
+   "pose": "tickle",
+   "expr": "neutral",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "stopwatch",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "INTENTOS",
+    "20"
+   ],
+   "pose": "tickle",
+   "expr": "nervous",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "feather",
+   "dur": 4.211,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "RISAS",
+    "0"
+   ],
+   "pose": "stand",
+   "expr": "sad",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "stopwatch",
+   "dur": 2.456,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "INTENTOS",
+    "31"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "rival": {
+    "expr": "laugh",
+    "pose": "point"
+   },
+   "prop": "feather",
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "RISAS",
+    "100"
+   ],
+   "pose": "roll",
+   "expr": "laugh",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "RISAS",
+    "100"
+   ],
+   "pose": "fall",
+   "expr": "laugh",
+   "rival": {
+    "expr": "laugh",
+    "pose": "point"
+   },
+   "dur": 2.456,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "CEREBRO",
+    "PREDICE"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "rival": {
+    "expr": "nervous",
+    "pose": "stand"
+   },
+   "prop": "brain",
+   "dur": 6.667,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "SORPRESA",
+    "100%"
+   ],
+   "pose": "jump",
+   "expr": "laugh",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "feather",
+   "dur": 5.965,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "RISAS",
+    "200"
+   ],
+   "pose": "laugh",
+   "expr": "laugh",
+   "rival": {
+    "expr": "laugh",
+    "pose": "roll"
+   },
+   "prop": "coin",
+   "dur": 5.965,
+   "zoom": 0.055,
+   "pan": 28
+  }
+ ]
+}

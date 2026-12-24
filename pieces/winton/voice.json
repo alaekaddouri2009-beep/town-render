@@ -1,0 +1,1111 @@
+{
+ "duration": 62.568,
+ "lead": 0.12,
+ "tail": 0.65,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "He saved 669 children, then told almost no one for 50 years.",
+   "t0": 0.12,
+   "t1": 4.813,
+   "take": "voice/l01.wav",
+   "words": [
+    {
+     "w": "He",
+     "t0": 0.12,
+     "t1": 0.359,
+     "est": true
+    },
+    {
+     "w": "saved",
+     "t0": 0.359,
+     "t1": 0.836,
+     "est": true
+    },
+    {
+     "w": "669",
+     "t0": 0.836,
+     "t1": 1.154,
+     "est": true
+    },
+    {
+     "w": "children,",
+     "t0": 1.154,
+     "t1": 1.87,
+     "est": true
+    },
+    {
+     "w": "then",
+     "t0": 1.87,
+     "t1": 2.268,
+     "est": true
+    },
+    {
+     "w": "told",
+     "t0": 2.268,
+     "t1": 2.665,
+     "est": true
+    },
+    {
+     "w": "almost",
+     "t0": 2.665,
+     "t1": 3.222,
+     "est": true
+    },
+    {
+     "w": "no",
+     "t0": 3.222,
+     "t1": 3.461,
+     "est": true
+    },
+    {
+     "w": "one",
+     "t0": 3.461,
+     "t1": 3.779,
+     "est": true
+    },
+    {
+     "w": "for",
+     "t0": 3.779,
+     "t1": 4.097,
+     "est": true
+    },
+    {
+     "w": "50",
+     "t0": 4.097,
+     "t1": 4.336,
+     "est": true
+    },
+    {
+     "w": "years.",
+     "t0": 4.336,
+     "t1": 4.813,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "text": "In 1938, Nicholas Winton is a London stockbroker planning a ski holiday.",
+   "t0": 4.973,
+   "t1": 9.88,
+   "take": "voice/l02.wav",
+   "words": [
+    {
+     "w": "In",
+     "t0": 4.973,
+     "t1": 5.18,
+     "est": true
+    },
+    {
+     "w": "1938,",
+     "t0": 5.18,
+     "t1": 5.526,
+     "est": true
+    },
+    {
+     "w": "Nicholas",
+     "t0": 5.526,
+     "t1": 6.148,
+     "est": true
+    },
+    {
+     "w": "Winton",
+     "t0": 6.148,
+     "t1": 6.632,
+     "est": true
+    },
+    {
+     "w": "is",
+     "t0": 6.632,
+     "t1": 6.839,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 6.839,
+     "t1": 6.977,
+     "est": true
+    },
+    {
+     "w": "London",
+     "t0": 6.977,
+     "t1": 7.461,
+     "est": true
+    },
+    {
+     "w": "stockbroker",
+     "t0": 7.461,
+     "t1": 8.29,
+     "est": true
+    },
+    {
+     "w": "planning",
+     "t0": 8.29,
+     "t1": 8.912,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 8.912,
+     "t1": 9.051,
+     "est": true
+    },
+    {
+     "w": "ski",
+     "t0": 9.051,
+     "t1": 9.327,
+     "est": true
+    },
+    {
+     "w": "holiday.",
+     "t0": 9.327,
+     "t1": 9.88,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "text": "A friend begs him: come to Prague. See the refugee crisis yourself.",
+   "t0": 10.04,
+   "t1": 13.966,
+   "take": "voice/l03.wav",
+   "words": [
+    {
+     "w": "A",
+     "t0": 10.04,
+     "t1": 10.161,
+     "est": true
+    },
+    {
+     "w": "friend",
+     "t0": 10.161,
+     "t1": 10.584,
+     "est": true
+    },
+    {
+     "w": "begs",
+     "t0": 10.584,
+     "t1": 10.886,
+     "est": true
+    },
+    {
+     "w": "him:",
+     "t0": 10.886,
+     "t1": 11.127,
+     "est": true
+    },
+    {
+     "w": "come",
+     "t0": 11.127,
+     "t1": 11.429,
+     "est": true
+    },
+    {
+     "w": "to",
+     "t0": 11.429,
+     "t1": 11.61,
+     "est": true
+    },
+    {
+     "w": "Prague.",
+     "t0": 11.61,
+     "t1": 12.033,
+     "est": true
+    },
+    {
+     "w": "See",
+     "t0": 12.033,
+     "t1": 12.275,
+     "est": true
+    },
+    {
+     "w": "the",
+     "t0": 12.275,
+     "t1": 12.516,
+     "est": true
+    },
+    {
+     "w": "refugee",
+     "t0": 12.516,
+     "t1": 13,
+     "est": true
+    },
+    {
+     "w": "crisis",
+     "t0": 13,
+     "t1": 13.422,
+     "est": true
+    },
+    {
+     "w": "yourself.",
+     "t0": 13.422,
+     "t1": 13.966,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "text": "Jewish children are in danger. Their parents are desperate.",
+   "t0": 14.126,
+   "t1": 17.031,
+   "take": "voice/l04.wav",
+   "words": [
+    {
+     "w": "Jewish",
+     "t0": 14.126,
+     "t1": 14.477,
+     "est": true
+    },
+    {
+     "w": "children",
+     "t0": 14.477,
+     "t1": 14.927,
+     "est": true
+    },
+    {
+     "w": "are",
+     "t0": 14.927,
+     "t1": 15.128,
+     "est": true
+    },
+    {
+     "w": "in",
+     "t0": 15.128,
+     "t1": 15.278,
+     "est": true
+    },
+    {
+     "w": "danger.",
+     "t0": 15.278,
+     "t1": 15.629,
+     "est": true
+    },
+    {
+     "w": "Their",
+     "t0": 15.629,
+     "t1": 15.929,
+     "est": true
+    },
+    {
+     "w": "parents",
+     "t0": 15.929,
+     "t1": 16.33,
+     "est": true
+    },
+    {
+     "w": "are",
+     "t0": 16.33,
+     "t1": 16.53,
+     "est": true
+    },
+    {
+     "w": "desperate.",
+     "t0": 16.53,
+     "t1": 17.031,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "text": "Winton has no army and no title. He starts with lists and photographs.",
+   "t0": 17.191,
+   "t1": 21.394,
+   "take": "voice/l05.wav",
+   "words": [
+    {
+     "w": "Winton",
+     "t0": 17.191,
+     "t1": 17.617,
+     "est": true
+    },
+    {
+     "w": "has",
+     "t0": 17.617,
+     "t1": 17.861,
+     "est": true
+    },
+    {
+     "w": "no",
+     "t0": 17.861,
+     "t1": 18.044,
+     "est": true
+    },
+    {
+     "w": "army",
+     "t0": 18.044,
+     "t1": 18.348,
+     "est": true
+    },
+    {
+     "w": "and",
+     "t0": 18.348,
+     "t1": 18.592,
+     "est": true
+    },
+    {
+     "w": "no",
+     "t0": 18.592,
+     "t1": 18.775,
+     "est": true
+    },
+    {
+     "w": "title.",
+     "t0": 18.775,
+     "t1": 19.14,
+     "est": true
+    },
+    {
+     "w": "He",
+     "t0": 19.14,
+     "t1": 19.323,
+     "est": true
+    },
+    {
+     "w": "starts",
+     "t0": 19.323,
+     "t1": 19.749,
+     "est": true
+    },
+    {
+     "w": "with",
+     "t0": 19.749,
+     "t1": 20.054,
+     "est": true
+    },
+    {
+     "w": "lists",
+     "t0": 20.054,
+     "t1": 20.419,
+     "est": true
+    },
+    {
+     "w": "and",
+     "t0": 20.419,
+     "t1": 20.663,
+     "est": true
+    },
+    {
+     "w": "photographs.",
+     "t0": 20.663,
+     "t1": 21.394,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "text": "Every child needs a host family in Britain, and a 50-pound guarantee.",
+   "t0": 21.554,
+   "t1": 25.586,
+   "take": "voice/l06.wav",
+   "words": [
+    {
+     "w": "Every",
+     "t0": 21.554,
+     "t1": 21.915,
+     "est": true
+    },
+    {
+     "w": "child",
+     "t0": 21.915,
+     "t1": 22.276,
+     "est": true
+    },
+    {
+     "w": "needs",
+     "t0": 22.276,
+     "t1": 22.637,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 22.637,
+     "t1": 22.758,
+     "est": true
+    },
+    {
+     "w": "host",
+     "t0": 22.758,
+     "t1": 23.058,
+     "est": true
+    },
+    {
+     "w": "family",
+     "t0": 23.058,
+     "t1": 23.48,
+     "est": true
+    },
+    {
+     "w": "in",
+     "t0": 23.48,
+     "t1": 23.66,
+     "est": true
+    },
+    {
+     "w": "Britain,",
+     "t0": 23.66,
+     "t1": 24.142,
+     "est": true
+    },
+    {
+     "w": "and",
+     "t0": 24.142,
+     "t1": 24.382,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 24.382,
+     "t1": 24.503,
+     "est": true
+    },
+    {
+     "w": "50-pound",
+     "t0": 24.503,
+     "t1": 24.984,
+     "est": true
+    },
+    {
+     "w": "guarantee.",
+     "t0": 24.984,
+     "t1": 25.586,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "text": "Volunteers, including his own mother, work around the clock.",
+   "t0": 25.746,
+   "t1": 28.776,
+   "take": "voice/l07.wav",
+   "words": [
+    {
+     "w": "Volunteers,",
+     "t0": 25.746,
+     "t1": 26.321,
+     "est": true
+    },
+    {
+     "w": "including",
+     "t0": 26.321,
+     "t1": 26.843,
+     "est": true
+    },
+    {
+     "w": "his",
+     "t0": 26.843,
+     "t1": 27.052,
+     "est": true
+    },
+    {
+     "w": "own",
+     "t0": 27.052,
+     "t1": 27.261,
+     "est": true
+    },
+    {
+     "w": "mother,",
+     "t0": 27.261,
+     "t1": 27.627,
+     "est": true
+    },
+    {
+     "w": "work",
+     "t0": 27.627,
+     "t1": 27.888,
+     "est": true
+    },
+    {
+     "w": "around",
+     "t0": 27.888,
+     "t1": 28.254,
+     "est": true
+    },
+    {
+     "w": "the",
+     "t0": 28.254,
+     "t1": 28.463,
+     "est": true
+    },
+    {
+     "w": "clock.",
+     "t0": 28.463,
+     "t1": 28.776,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "text": "From March to August 1939, eight transports carry children to Britain.",
+   "t0": 28.936,
+   "t1": 33.373,
+   "take": "voice/l08.wav",
+   "words": [
+    {
+     "w": "From",
+     "t0": 28.936,
+     "t1": 29.258,
+     "est": true
+    },
+    {
+     "w": "March",
+     "t0": 29.258,
+     "t1": 29.643,
+     "est": true
+    },
+    {
+     "w": "to",
+     "t0": 29.643,
+     "t1": 29.836,
+     "est": true
+    },
+    {
+     "w": "August",
+     "t0": 29.836,
+     "t1": 30.286,
+     "est": true
+    },
+    {
+     "w": "1939,",
+     "t0": 30.286,
+     "t1": 30.608,
+     "est": true
+    },
+    {
+     "w": "eight",
+     "t0": 30.608,
+     "t1": 30.994,
+     "est": true
+    },
+    {
+     "w": "transports",
+     "t0": 30.994,
+     "t1": 31.701,
+     "est": true
+    },
+    {
+     "w": "carry",
+     "t0": 31.701,
+     "t1": 32.087,
+     "est": true
+    },
+    {
+     "w": "children",
+     "t0": 32.087,
+     "t1": 32.666,
+     "est": true
+    },
+    {
+     "w": "to",
+     "t0": 32.666,
+     "t1": 32.859,
+     "est": true
+    },
+    {
+     "w": "Britain.",
+     "t0": 32.859,
+     "t1": 33.373,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "text": "Then, September 1: one more train, 250 children. War begins. It never leaves.",
+   "t0": 33.533,
+   "t1": 39.144,
+   "take": "voice/l09.wav",
+   "words": [
+    {
+     "w": "Then,",
+     "t0": 33.533,
+     "t1": 33.923,
+     "est": true
+    },
+    {
+     "w": "September",
+     "t0": 33.923,
+     "t1": 34.702,
+     "est": true
+    },
+    {
+     "w": "1:",
+     "t0": 34.702,
+     "t1": 34.858,
+     "est": true
+    },
+    {
+     "w": "one",
+     "t0": 34.858,
+     "t1": 35.17,
+     "est": true
+    },
+    {
+     "w": "more",
+     "t0": 35.17,
+     "t1": 35.559,
+     "est": true
+    },
+    {
+     "w": "train,",
+     "t0": 35.559,
+     "t1": 36.027,
+     "est": true
+    },
+    {
+     "w": "250",
+     "t0": 36.027,
+     "t1": 36.338,
+     "est": true
+    },
+    {
+     "w": "children.",
+     "t0": 36.338,
+     "t1": 37.04,
+     "est": true
+    },
+    {
+     "w": "War",
+     "t0": 37.04,
+     "t1": 37.352,
+     "est": true
+    },
+    {
+     "w": "begins.",
+     "t0": 37.352,
+     "t1": 37.897,
+     "est": true
+    },
+    {
+     "w": "It",
+     "t0": 37.897,
+     "t1": 38.131,
+     "est": true
+    },
+    {
+     "w": "never",
+     "t0": 38.131,
+     "t1": 38.598,
+     "est": true
+    },
+    {
+     "w": "leaves.",
+     "t0": 38.598,
+     "t1": 39.144,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "text": "Winton believed none of those 250 children was ever heard from again.",
+   "t0": 39.304,
+   "t1": 43.72,
+   "take": "voice/l10.wav",
+   "words": [
+    {
+     "w": "Winton",
+     "t0": 39.304,
+     "t1": 39.752,
+     "est": true
+    },
+    {
+     "w": "believed",
+     "t0": 39.752,
+     "t1": 40.328,
+     "est": true
+    },
+    {
+     "w": "none",
+     "t0": 40.328,
+     "t1": 40.648,
+     "est": true
+    },
+    {
+     "w": "of",
+     "t0": 40.648,
+     "t1": 40.84,
+     "est": true
+    },
+    {
+     "w": "those",
+     "t0": 40.84,
+     "t1": 41.224,
+     "est": true
+    },
+    {
+     "w": "250",
+     "t0": 41.224,
+     "t1": 41.48,
+     "est": true
+    },
+    {
+     "w": "children",
+     "t0": 41.48,
+     "t1": 42.056,
+     "est": true
+    },
+    {
+     "w": "was",
+     "t0": 42.056,
+     "t1": 42.312,
+     "est": true
+    },
+    {
+     "w": "ever",
+     "t0": 42.312,
+     "t1": 42.632,
+     "est": true
+    },
+    {
+     "w": "heard",
+     "t0": 42.632,
+     "t1": 43.016,
+     "est": true
+    },
+    {
+     "w": "from",
+     "t0": 43.016,
+     "t1": 43.336,
+     "est": true
+    },
+    {
+     "w": "again.",
+     "t0": 43.336,
+     "t1": 43.72,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "text": "He keeps a scrapbook: names, photographs, families. Then silence.",
+   "t0": 43.88,
+   "t1": 47.72,
+   "take": "voice/l11.wav",
+   "words": [
+    {
+     "w": "He",
+     "t0": 43.88,
+     "t1": 44.069,
+     "est": true
+    },
+    {
+     "w": "keeps",
+     "t0": 44.069,
+     "t1": 44.447,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 44.447,
+     "t1": 44.572,
+     "est": true
+    },
+    {
+     "w": "scrapbook:",
+     "t0": 44.572,
+     "t1": 45.202,
+     "est": true
+    },
+    {
+     "w": "names,",
+     "t0": 45.202,
+     "t1": 45.58,
+     "est": true
+    },
+    {
+     "w": "photographs,",
+     "t0": 45.58,
+     "t1": 46.335,
+     "est": true
+    },
+    {
+     "w": "families.",
+     "t0": 46.335,
+     "t1": 46.902,
+     "est": true
+    },
+    {
+     "w": "Then",
+     "t0": 46.902,
+     "t1": 47.216,
+     "est": true
+    },
+    {
+     "w": "silence.",
+     "t0": 47.216,
+     "t1": 47.72,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "text": "In 1988, a BBC show invites him into the audience. He knows nothing.",
+   "t0": 47.88,
+   "t1": 52.829,
+   "take": "voice/l12.wav",
+   "words": [
+    {
+     "w": "In",
+     "t0": 47.88,
+     "t1": 48.105,
+     "est": true
+    },
+    {
+     "w": "1988,",
+     "t0": 48.105,
+     "t1": 48.48,
+     "est": true
+    },
+    {
+     "w": "a",
+     "t0": 48.48,
+     "t1": 48.63,
+     "est": true
+    },
+    {
+     "w": "BBC",
+     "t0": 48.63,
+     "t1": 48.93,
+     "est": true
+    },
+    {
+     "w": "show",
+     "t0": 48.93,
+     "t1": 49.305,
+     "est": true
+    },
+    {
+     "w": "invites",
+     "t0": 49.305,
+     "t1": 49.905,
+     "est": true
+    },
+    {
+     "w": "him",
+     "t0": 49.905,
+     "t1": 50.205,
+     "est": true
+    },
+    {
+     "w": "into",
+     "t0": 50.205,
+     "t1": 50.579,
+     "est": true
+    },
+    {
+     "w": "the",
+     "t0": 50.579,
+     "t1": 50.879,
+     "est": true
+    },
+    {
+     "w": "audience.",
+     "t0": 50.879,
+     "t1": 51.554,
+     "est": true
+    },
+    {
+     "w": "He",
+     "t0": 51.554,
+     "t1": 51.779,
+     "est": true
+    },
+    {
+     "w": "knows",
+     "t0": 51.779,
+     "t1": 52.229,
+     "est": true
+    },
+    {
+     "w": "nothing.",
+     "t0": 52.229,
+     "t1": 52.829,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "text": "The presenter asks who owes him their life. The people around him stand.",
+   "t0": 52.989,
+   "t1": 56.787,
+   "take": "voice/l13.wav",
+   "words": [
+    {
+     "w": "The",
+     "t0": 52.989,
+     "t1": 53.203,
+     "est": true
+    },
+    {
+     "w": "presenter",
+     "t0": 53.203,
+     "t1": 53.738,
+     "est": true
+    },
+    {
+     "w": "asks",
+     "t0": 53.738,
+     "t1": 54.005,
+     "est": true
+    },
+    {
+     "w": "who",
+     "t0": 54.005,
+     "t1": 54.219,
+     "est": true
+    },
+    {
+     "w": "owes",
+     "t0": 54.219,
+     "t1": 54.487,
+     "est": true
+    },
+    {
+     "w": "him",
+     "t0": 54.487,
+     "t1": 54.701,
+     "est": true
+    },
+    {
+     "w": "their",
+     "t0": 54.701,
+     "t1": 55.022,
+     "est": true
+    },
+    {
+     "w": "life.",
+     "t0": 55.022,
+     "t1": 55.289,
+     "est": true
+    },
+    {
+     "w": "The",
+     "t0": 55.289,
+     "t1": 55.503,
+     "est": true
+    },
+    {
+     "w": "people",
+     "t0": 55.503,
+     "t1": 55.878,
+     "est": true
+    },
+    {
+     "w": "around",
+     "t0": 55.878,
+     "t1": 56.252,
+     "est": true
+    },
+    {
+     "w": "him",
+     "t0": 56.252,
+     "t1": 56.466,
+     "est": true
+    },
+    {
+     "w": "stand.",
+     "t0": 56.466,
+     "t1": 56.787,
+     "est": true
+    }
+   ]
+  },
+  {
+   "id": "l14",
+   "text": "Nicholas Winton died at 106. He never thought he had done anything extraordinary.",
+   "t0": 56.947,
+   "t1": 61.918,
+   "take": "voice/l14.wav",
+   "words": [
+    {
+     "w": "Nicholas",
+     "t0": 56.947,
+     "t1": 57.506,
+     "est": true
+    },
+    {
+     "w": "Winton",
+     "t0": 57.506,
+     "t1": 57.941,
+     "est": true
+    },
+    {
+     "w": "died",
+     "t0": 57.941,
+     "t1": 58.252,
+     "est": true
+    },
+    {
+     "w": "at",
+     "t0": 58.252,
+     "t1": 58.438,
+     "est": true
+    },
+    {
+     "w": "106.",
+     "t0": 58.438,
+     "t1": 58.687,
+     "est": true
+    },
+    {
+     "w": "He",
+     "t0": 58.687,
+     "t1": 58.873,
+     "est": true
+    },
+    {
+     "w": "never",
+     "t0": 58.873,
+     "t1": 59.246,
+     "est": true
+    },
+    {
+     "w": "thought",
+     "t0": 59.246,
+     "t1": 59.743,
+     "est": true
+    },
+    {
+     "w": "he",
+     "t0": 59.743,
+     "t1": 59.93,
+     "est": true
+    },
+    {
+     "w": "had",
+     "t0": 59.93,
+     "t1": 60.178,
+     "est": true
+    },
+    {
+     "w": "done",
+     "t0": 60.178,
+     "t1": 60.489,
+     "est": true
+    },
+    {
+     "w": "anything",
+     "t0": 60.489,
+     "t1": 61.048,
+     "est": true
+    },
+    {
+     "w": "extraordinary.",
+     "t0": 61.048,
+     "t1": 61.918,
+     "est": true
+    }
+   ]
+  }
+ ]
+}

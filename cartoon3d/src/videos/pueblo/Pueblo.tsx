@@ -19,7 +19,7 @@ import { Actor, Fx, Pool } from "../bridge/cast";
 import { buildPueblo, Dyn, SET_X } from "./sets";
 import { VIDEOS, Light, placeSky, resetDyn, shotAt } from "./shots";
 
-export const PUEBLO_FRAMES = { v1: VIDEOS.v1.totalFrames, v2: VIDEOS.v2.totalFrames, v3: VIDEOS.v3.totalFrames, absurda: VIDEOS.absurda.totalFrames, c23v1: VIDEOS.c23v1.totalFrames, c23v2: VIDEOS.c23v2.totalFrames, c23v3: VIDEOS.c23v3.totalFrames };
+export const PUEBLO_FRAMES = { v1: VIDEOS.v1.totalFrames, v2: VIDEOS.v2.totalFrames, v3: VIDEOS.v3.totalFrames, absurda: VIDEOS.absurda.totalFrames, c23v1: VIDEOS.c23v1.totalFrames, c23v2: VIDEOS.c23v2.totalFrames, c23v3: VIDEOS.c23v3.totalFrames, c24v1: VIDEOS.c24v1.totalFrames, c24v2: VIDEOS.c24v2.totalFrames, c24v3: VIDEOS.c24v3.totalFrames };
 
 type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean; dpr?: number };
 const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });

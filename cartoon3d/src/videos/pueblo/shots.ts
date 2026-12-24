@@ -5,6 +5,7 @@ import { Place, FxPlace } from "../bridge/cast";
 import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
 import { C23V1, C23V2, C23V3 } from "./shots23";
+import { C24V1, C24V2, C24V3 } from "./shots24";
 
 export type Light = "day" | "golden" | "night";
 export type Shot = {
@@ -1036,6 +1037,60 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "Le dije buenas noches bajito. Y se despertó brillando.",
       "La bici quedó arreglada. La vecina trajo galletas para todos.",
       "Ahora, cada noche, el taller duerme despierto.",
+    ],
+  },
+  c24v1: {
+    shots: C24V1, totalFrames: 1820,
+    lines: [
+      "Si en el mercado gritas «¡oferta!», todo el mundo corre hacia ti.",
+      "Lo aprendí cuando mi primo gritó por unas naranjas baratas.",
+      "Doce carritos giraron a la vez y taparon el pasillo entero.",
+      "Una señora perdió su sandía y la sandía rodó cuesta abajo.",
+      "Yo, Nora, de once años, ayudaba en el puesto de mi abuela.",
+      "Nadie compraba sus tomates porque el puesto quedaba escondido al fondo.",
+      "Mi primo quiso gritar otra vez y le tapé la boca corriendo.",
+      "Entonces la sandía volvió rodando y derribó una torre de cajas.",
+      "Las cajas cayeron justo delante del puesto y cerraron la salida.",
+      "Mi abuela me miró, respiró y señaló el pasillo lleno de gente.",
+      "Subí a un carrito vacío, agarré dos tomates y grité: «¡oferta!».",
+      "La multitud giró, empujó las cajas y llegó corriendo hasta nosotras.",
+      "Vendimos todo. Y mi primo ahora susurra hasta para pedir pan.",
+    ],
+  },
+  c24v2: {
+    shots: C24V2, totalFrames: 1820,
+    lines: [
+      "En mi casa, si pisas la baldosa floja, toda la casa rebota.",
+      "El sofá saltó, la mesa saltó y el gato salió volando.",
+      "Mi padre pisó una vez con la sopa y cenamos en el techo.",
+      "Por eso caminamos pegados a la pared, como ladrones de película.",
+      "Yo, Hugo, de diez años, era el que más rebotaba siempre.",
+      "Saltaba de la cama al pasillo sin tocar el suelo apenas.",
+      "Una tarde, la tarta de mi hermana quedó arriba del armario.",
+      "Nadie llegaba, ni con silla, ni con escoba, ni de puntillas.",
+      "Mi hermana lloraba porque venían sus amigas en cinco minutos.",
+      "Miré la baldosa, miré el armario y corrí por el pasillo.",
+      "Pisé fuerte, la casa rebotó y salí disparado hacia arriba.",
+      "Agarré la tarta en el aire y caí sentado en el sofá.",
+      "La tarta llegó entera. Yo todavía reboto cuando oigo «cumpleaños».",
+    ],
+  },
+  c24v3: {
+    shots: C24V3, totalFrames: 1820,
+    lines: [
+      "En mi cole, cuando suena el timbre, las mochilas corren solas.",
+      "Salen de las clases en fila y bajan las escaleras botando.",
+      "Una mochila con ruedas adelantó a la profe en el pasillo.",
+      "Por eso atamos las mochilas a las sillas antes del recreo.",
+      "Yo, Sara, de doce años, olvidé atar la mía un lunes.",
+      "Sonó el timbre y mi mochila salió corriendo con mi bocadillo.",
+      "La perseguí entre niños, balones y una fila de paraguas mojados.",
+      "Bajó al patio, giró dos veces y se escondió tras la portería.",
+      "Entonces vi a un niño pequeño llorando junto a la fuente.",
+      "Su mochila también había escapado, con su peluche dentro asomando.",
+      "Agarré mi bocadillo, solté mi mochila y corrí tras la suya.",
+      "La alcancé saltando un charco y le devolví el peluche empapado.",
+      "Ahora ato mi mochila. Pero dejo un nudo flojo, por si acaso.",
     ],
   },
 };

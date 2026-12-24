@@ -1,0 +1,220 @@
+{
+ "key": "primo3",
+ "scenes": [
+  {
+   "bg": "winter",
+   "counter": [
+    "BULTITOS",
+    "1000"
+   ],
+   "pose": "shiver",
+   "expr": "pain",
+   "bump": 26,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh",
+    "scarf": true
+   },
+   "prop": "coat",
+   "dur": 3.86,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "12°"
+   ],
+   "pose": "walk",
+   "expr": "happy",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh",
+    "scarf": true
+   },
+   "dur": 4.211,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "11°"
+   ],
+   "pose": "shiver",
+   "expr": "nervous",
+   "rival": {
+    "expr": "laugh",
+    "pose": "point",
+    "scarf": true
+   },
+   "prop": "thermo",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "10°"
+   ],
+   "pose": "shiver",
+   "expr": "shock",
+   "bump": 6,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh",
+    "scarf": true
+   },
+   "prop": "thermo",
+   "dur": 2.456,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "5°"
+   ],
+   "pose": "shiver",
+   "expr": "pain",
+   "bump": 20,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "thermo",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "BULTITOS",
+    "1000"
+   ],
+   "pose": "shiver",
+   "expr": "pain",
+   "bump": 34,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "needles",
+   "dur": 2.105,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "5°"
+   ],
+   "pose": "shiver",
+   "expr": "pain",
+   "bump": 26,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh",
+    "scarf": true
+   },
+   "dur": 2.456,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "BULTITOS",
+    "900"
+   ],
+   "pose": "shiver",
+   "expr": "shock",
+   "bump": 18,
+   "scarf": true,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "dur": 4.211,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "MÚSCULO",
+    "x1000"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "bump": 14,
+   "rival": {
+    "expr": "nervous",
+    "pose": "stand"
+   },
+   "prop": "muscle",
+   "dur": 4.561,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "AIRE",
+    "CALIENTE"
+   ],
+   "pose": "stand",
+   "expr": "happy",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "coat",
+   "dur": 5.263,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "BULTITOS",
+    "1000"
+   ],
+   "pose": "shiver",
+   "expr": "pain",
+   "bump": 30,
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "coat",
+   "dur": 5.263,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "winter",
+   "counter": [
+    "GRADOS",
+    "5°"
+   ],
+   "pose": "laugh",
+   "expr": "laugh",
+   "scarf": true,
+   "rival": {
+    "expr": "pain",
+    "pose": "shiver"
+   },
+   "dur": 9.123,
+   "zoom": 0.055,
+   "pan": 28
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "key": "dias30",
+ "scenes": [
+  {
+   "bg": "gym",
+   "counter": [
+    "FOTO",
+    "30 DÍAS"
+   ],
+   "pose": "fall",
+   "expr": "pain",
+   "prop": "dumbbell",
+   "pct": 0,
+   "dur": 5.263,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "PESO",
+    "52 kg"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "prop": "scale",
+   "pct": 0,
+   "dur": 5.263,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "FILTRO",
+    "0"
+   ],
+   "pose": "phone",
+   "expr": "nervous",
+   "prop": "phone",
+   "pct": 0,
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "FLEXIONES",
+    "3"
+   ],
+   "pose": "pushup",
+   "expr": "pain",
+   "pct": 0,
+   "cy": 820,
+   "dur": 3.86,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "gym",
+   "counter": [
+    "MANCUERNA",
+    "1 - 0"
+   ],
+   "pose": "jump",
+   "expr": "shock",
+   "prop": "dumbbell",
+   "pct": 0,
+   "dur": 4.211,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "kitchen",
+   "counter": [
+    "PROTEÍNA",
+    "0"
+   ],
+   "pose": "stand",
+   "expr": "sad",
+   "prop": "fridge_open",
+   "pct": 0,
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "kitchen",
+   "counter": [
+    "HUEVOS",
+    "2"
+   ],
+   "pose": "laugh",
+   "expr": "laugh",
+   "prop": "egg",
+   "pct": 0,
+   "dur": 4.561,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "hall",
+   "counter": [
+    "CUARTO",
+    "0%"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "prop": "clothes",
+   "mother": true,
+   "pct": 0,
+   "dur": 4.211,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "hall",
+   "counter": [
+    "ROPA",
+    "20 kg"
+   ],
+   "pose": "carry",
+   "expr": "pain",
+   "prop": "clothes",
+   "pct": 1,
+   "dur": 3.86,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "gym",
+   "counter": [
+    "MAMADO",
+    "3%"
+   ],
+   "pose": "laugh",
+   "expr": "laugh",
+   "prop": "dumbbell",
+   "pct": 3,
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "DINERO",
+    "7,40 €"
+   ],
+   "pose": "stand",
+   "expr": "nervous",
+   "prop": "pocket",
+   "pct": 3,
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "gym",
+   "counter": [
+    "VOTA",
+    "1 PALABRA"
+   ],
+   "pose": "point",
+   "expr": "shock",
+   "prop": "vote",
+   "pct": 3,
+   "cx": 540,
+   "cy": 560,
+   "scale": 0.82,
+   "dur": 6.667,
+   "zoom": 0.055,
+   "pan": 28
+  }
+ ],
+ "hud": {
+  "left": "DÍA 1/30 · MAMADO",
+  "right": "7,40 €",
+  "pct": 0
+ }
+}

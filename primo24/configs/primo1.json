@@ -1,0 +1,207 @@
+{
+ "key": "primo1",
+ "scenes": [
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "20"
+   ],
+   "pose": "fall",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "needles",
+   "dur": 4.912,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "0"
+   ],
+   "pose": "sit",
+   "expr": "happy",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "phone",
+   "dur": 4.912,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "1"
+   ],
+   "pose": "sit",
+   "expr": "nervous",
+   "rival": {
+    "expr": "laugh",
+    "pose": "point"
+   },
+   "prop": "phone",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "5"
+   ],
+   "pose": "sit",
+   "expr": "shock",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "10"
+   ],
+   "pose": "sit",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "needles",
+   "dur": 3.158,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "20"
+   ],
+   "pose": "jump",
+   "expr": "laugh",
+   "rival": {
+    "expr": "shock",
+    "pose": "stand"
+   },
+   "prop": "phone",
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "20"
+   ],
+   "pose": "fall",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "dur": 3.86,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "HORMIGUEO",
+    "x10"
+   ],
+   "pose": "fall",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "phone"
+   },
+   "prop": "phone",
+   "dur": 2.807,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "HORMIGUEO",
+    "x100"
+   ],
+   "pose": "jump",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "needles",
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room2",
+   "counter": [
+    "HORMIGUEO",
+    "x1000"
+   ],
+   "pose": "jump",
+   "expr": "pain",
+   "rival": {
+    "expr": "laugh",
+    "pose": "laugh"
+   },
+   "prop": "needles",
+   "dur": 3.509,
+   "zoom": 0.055,
+   "pan": 28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "NERVIO",
+    "APRETADO"
+   ],
+   "pose": "stand",
+   "expr": "shock",
+   "rival": {
+    "expr": "nervous",
+    "pose": "stand"
+   },
+   "prop": "muscle",
+   "dur": 6.667,
+   "zoom": 0.055,
+   "pan": -28
+  },
+  {
+   "bg": "room",
+   "counter": [
+    "MINUTOS SENTADO",
+    "20"
+   ],
+   "pose": "laugh",
+   "expr": "laugh",
+   "rival": {
+    "expr": "pain",
+    "pose": "fall"
+   },
+   "prop": "needles",
+   "dur": 6.316,
+   "zoom": 0.055,
+   "pan": 28
+  }
+ ]
+}

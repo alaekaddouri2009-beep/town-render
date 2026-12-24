@@ -1,0 +1,98 @@
+{
+ "lead": 0.12,
+ "tail": 0.65,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "He saved 669 children, then told almost no one for 50 years.",
+   "after": 0.16,
+   "say": "He saved six hundred sixty-nine children, then told almost no one for fifty years.",
+   "file": "l01.wav"
+  },
+  {
+   "id": "l02",
+   "text": "In 1938, Nicholas Winton is a London stockbroker planning a ski holiday.",
+   "after": 0.16,
+   "say": "In nineteen thirty-eight, Nicholas Winton is a London stockbroker planning a ski holiday.",
+   "file": "l02.wav"
+  },
+  {
+   "id": "l03",
+   "text": "A friend begs him: come to Prague. See the refugee crisis yourself.",
+   "after": 0.16,
+   "file": "l03.wav"
+  },
+  {
+   "id": "l04",
+   "text": "Jewish children are in danger. Their parents are desperate.",
+   "after": 0.16,
+   "file": "l04.wav"
+  },
+  {
+   "id": "l05",
+   "text": "Winton has no army and no title. He starts with lists and photographs.",
+   "after": 0.16,
+   "file": "l05.wav"
+  },
+  {
+   "id": "l06",
+   "text": "Every child needs a host family in Britain, and a 50-pound guarantee.",
+   "after": 0.16,
+   "say": "Every child needs a host family in Britain, and a fifty-pound guarantee.",
+   "file": "l06.wav"
+  },
+  {
+   "id": "l07",
+   "text": "Volunteers, including his own mother, work around the clock.",
+   "after": 0.16,
+   "file": "l07.wav"
+  },
+  {
+   "id": "l08",
+   "text": "From March to August 1939, eight transports carry children to Britain.",
+   "after": 0.16,
+   "say": "From March to August nineteen thirty-nine, eight transports carry children to Britain.",
+   "file": "l08.wav"
+  },
+  {
+   "id": "l09",
+   "text": "Then, September 1: one more train, 250 children. War begins. It never leaves.",
+   "after": 0.16,
+   "say": "Then, September first: one more train, two hundred fifty children. War begins. It never leaves.",
+   "file": "l09.wav"
+  },
+  {
+   "id": "l10",
+   "text": "Winton believed none of those 250 children was ever heard from again.",
+   "after": 0.16,
+   "say": "Winton believed none of those two hundred fifty children was ever heard from again.",
+   "file": "l10.wav"
+  },
+  {
+   "id": "l11",
+   "text": "He keeps a scrapbook: names, photographs, families. Then silence.",
+   "after": 0.16,
+   "file": "l11.wav"
+  },
+  {
+   "id": "l12",
+   "text": "In 1988, a BBC show invites him into the audience. He knows nothing.",
+   "after": 0.16,
+   "say": "In nineteen eighty-eight, a BBC show invites him into the audience. He knows nothing.",
+   "file": "l12.wav"
+  },
+  {
+   "id": "l13",
+   "text": "The presenter asks who owes him their life. The people around him stand.",
+   "after": 0.16,
+   "file": "l13.wav"
+  },
+  {
+   "id": "l14",
+   "text": "Nicholas Winton died at 106. He never thought he had done anything extraordinary.",
+   "after": 0.16,
+   "say": "Nicholas Winton died at one hundred six. He never thought he had done anything extraordinary.",
+   "file": "l14.wav"
+  }
+ ]
+}
