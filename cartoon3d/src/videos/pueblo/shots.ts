@@ -5,7 +5,7 @@ import { Place, FxPlace } from "../bridge/cast";
 import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
 import { C23V1, C23V2, C23V3 } from "./shots23";
-import { C24V1, C24V2, C24V3 } from "./shots24";
+import { C24V1, C24V2, C24V3, C24V4 } from "./shots24";
 
 export type Light = "day" | "golden" | "night";
 export type Shot = {
@@ -1091,6 +1091,24 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "Agarré mi bocadillo, solté mi mochila y corrí tras la suya.",
       "La alcancé saltando un charco y le devolví el peluche empapado.",
       "Ahora ato mi mochila. Pero dejo un nudo flojo, por si acaso.",
+    ],
+  },
+  c24v4: {
+    shots: C24V4, totalFrames: 1440,
+    lines: [
+      "Si silbas en el parque, todos los perros vienen corriendo. Todos.",
+      "El grande, el pequeño, el que dormía bajo el banco.",
+      "Una vez silbé sin querer y veinte perros cruzaron la plaza.",
+      "La gente se apartó, los columpios giraron y yo salí corriendo.",
+      "Yo, Teo, de once años, ya nunca silbaba en el parque.",
+      "Ni para llamar a mi perro. Ni con la boca cerrada.",
+      "Esa tarde, una niña lloraba junto a la fuente del parque.",
+      "Su perrito se había soltado y la correa quedó enredada en la fuente.",
+      "Lo buscamos entre bancos, columpios y gente que paseaba tranquila.",
+      "Entonces respiré, miré a la niña y silbé a propósito.",
+      "Vinieron perros de la calle, de la plaza y de detrás de los árboles.",
+      "Y entre todos, saltando la fuente, apareció su perrito con la correa.",
+      "Ahora silbo cada tarde. Pero primero aviso a todo el parque.",
     ],
   },
 };

@@ -340,3 +340,238 @@ export const C24V3: Shot[] = [
       mochilaRun(X("clase", 0.9 + Math.sin(t * 5) * 0.3), 1.15 + bob(t, 0.07, 8), -3.3, 1.2, "#e2453c", t * 1.6),
       cuerda(X("clase", -0.1), 1.3, -3.1, 1.15)] }) },
 ];
+
+// ================= C24 V4 · PARQUE «SI SILBAS, VIENEN LOS PERROS» =================
+// Set nuevo hoy (parque principal + plaza + calle), historia nueva, cero
+// símbolos/frases/flechas: solo perros/gente/props físicos en movimiento.
+type DogOpts = { col: string; dark: string; spot?: string; collar: string };
+const DOGS: DogOpts[] = [
+  { col: "#c98a4b", dark: "#9a6530", spot: "#fff3d6", collar: "#e2453c" },
+  { col: "#f4f1ea", dark: "#b9b2a4", spot: "#2e3440", collar: "#3f6fb5" },
+  { col: "#e8b45a", dark: "#b9852f", collar: "#2f9a8a" },
+  { col: "#8d949c", dark: "#5f666e", spot: "#f4f1ea", collar: "#e86e9a" },
+  { col: "#4a3a30", dark: "#2e211a", spot: "#c98a4b", collar: "#ffd23f" },
+  { col: "#e8dcc4", dark: "#b8a67f", spot: "#c98a4b", collar: "#7b5ac9" },
+];
+const perro = (x: number, y: number, z: number, s = 1, d = DOGS[0], dir: 1 | -1 = 1, phase = 0, mode: "run" | "sit" | "sleep" = "run") => {
+  const pq = Math.round(((phase % 1) + 1) % 1 * 6) % 6;
+  return prop("perro" + d.col + d.collar + dir + mode + pq, x, y, z, 2.15 * s, 1.32 * s, (p) => {
+    const fx = (v: number) => (dir > 0 ? v : 600 - v);
+    const ph = pq / 6;
+    if (mode === "sleep") {
+      p.line([[fx(150), 300], [fx(95), 335], [fx(55), 310]], d.col, 30);
+      p.ell(fx(290), 300, 185, 68, d.col, 16);
+      if (d.spot) p.ell(fx(250), 278, 70, 36, d.spot, 0);
+      p.ell(fx(455), 305, 78, 55, d.col, 15);
+      p.ell(fx(520), 322, 42, 28, "#fff3d6", 10); p.dot(fx(555), 312, 13, "#16171b");
+      p.poly([[fx(420), 262], [fx(390), 330], [fx(465), 330]], d.dark, 12);
+      p.arc(fx(468), 292, 20, 13, 15, 165, 9);
+      p.ell(fx(480), 362, 62, 20, d.dark, 9); p.ell(fx(350), 365, 62, 20, d.dark, 9);
+      return;
+    }
+    if (mode === "sit") {
+      const wag = Math.sin(ph * Math.PI * 2) * 26;
+      p.line([[fx(215), 350], [fx(130), 375], [fx(85), 335 + wag]], d.col, 32);
+      p.ell(fx(300), 285, 125, 112, d.col, 17);
+      p.ell(fx(335), 320, 78, 72, "#fff3d6", 0);
+      if (d.spot) p.ell(fx(255), 245, 52, 42, d.spot, 0);
+      p.line([[fx(365), 320], [fx(375), 392]], d.col, 38); p.line([[fx(300), 330], [fx(300), 392]], d.dark, 36);
+      p.ell(fx(385), 398, 40, 17, "#fff3d6", 9); p.ell(fx(305), 398, 40, 17, "#fff3d6", 9);
+      p.ell(fx(215), 380, 66, 30, d.dark, 11);
+      p.poly([[fx(355), 95], [fx(320), 200], [fx(410), 190]], d.dark, 13);
+      p.ell(fx(405), 145, 82, 76, d.col, 16);
+      p.ell(fx(478), 178, 55, 36, "#fff3d6", 11); p.dot(fx(525), 164, 16, "#16171b");
+      p.dot(fx(420), 128, 13, "#16171b");
+      p.ell(fx(482), 218, 18, 30, "#e86e9a", 8);
+      p.line([[fx(350), 205], [fx(400), 248]], d.collar, 24);
+      return;
+    }
+    const wag = Math.sin(ph * Math.PI * 2) * 34;
+    const ear = Math.sin(ph * Math.PI * 2 + 1.2) * 30;
+    // patas lejanas primero
+    const leg = (hip: number, off: number, col: string) => {
+      const a = (ph + off) * Math.PI * 2;
+      const footX = hip + Math.sin(a) * 88, footY = 368 - Math.max(0, Math.cos(a)) * 58;
+      p.line([[fx(hip), 262], [fx((hip + footX) / 2 + 18), 322], [fx(footX), footY]], col, 36);
+      p.ell(fx(footX + 14), footY + 4, 34, 16, "#fff3d6", 9);
+    };
+    leg(228, 0.5, d.dark); leg(415, 0.05, d.dark);
+    p.line([[fx(132), 178], [fx(72), 128 + wag], [fx(42), 68 + wag]], d.col, 34);
+    p.ell(fx(288), 205, 168, 90, d.col, 17);
+    p.ell(fx(305), 248, 118, 50, "#fff3d6", 0);
+    if (d.spot) p.ell(fx(238), 178, 64, 46, d.spot, 0);
+    leg(185, 0, d.col); leg(372, 0.55, d.col);
+    p.poly([[fx(432), 92], [fx(392 + ear), 205], [fx(478), 185]], d.dark, 13);
+    p.ell(fx(468), 148, 84, 76, d.col, 16);
+    p.ell(fx(542), 180, 56, 37, "#fff3d6", 11); p.dot(fx(590), 166, 16, "#16171b");
+    p.dot(fx(482), 130, 13, "#16171b");
+    p.ell(fx(548), 222, 19, 33, "#e86e9a", 8);
+    p.line([[fx(408), 188], [fx(448), 238]], d.collar, 25);
+  });
+};
+const fuente = (x: number, y: number, z: number, s = 1, k = 0) => prop("fuente" + k, x, y, z, 2.9 * s, 2.25 * s, (p) => {
+  const drop = (k % 3) * 26;
+  for (const sgn of [-1, 1]) {
+    p.arc(300 + sgn * 105, 150 + drop * 0.4, 105, 120, sgn < 0 ? 180 : 270, sgn < 0 ? 270 : 360, 13, "#7ab6e8");
+    p.dot(300 + sgn * (185 + drop * 0.3), 265 + drop, 13, "#7ab6e8");
+    p.dot(300 + sgn * 150, 320 - drop * 0.5, 10, "#a8d4f0");
+  }
+  p.stroke([[300, 300], [300, 95]], 20, "#7ab6e8"); p.dot(300, 72, 17, "#7ab6e8");
+  p.ell(300, 150, 118, 34, "#b9c4c9", 14); p.ell(300, 142, 92, 24, "#7ab6e8", 0);
+  p.poly([[272, 175], [328, 175], [345, 385], [255, 385]], "#9aa8b0", 14);
+  p.ell(300, 405, 272, 62, "#b9c4c9", 16); p.ell(300, 392, 228, 46, "#7ab6e8", 0);
+  p.poly([[70, 405], [530, 405], [495, 540], [105, 540]], "#8d9aa2", 15);
+  p.stroke([[150, 470], [450, 470]], 10, "#6e7c84");
+});
+const banco = (x: number, y: number, z: number, s = 1) => prop("banco", x, y, z, 2.7 * s, 1.25 * s, (p) => {
+  for (let i = 0; i < 3; i++) p.poly([[55, 105 + i * 62], [545, 105 + i * 62], [545, 148 + i * 62], [55, 148 + i * 62]], "#a87f4f", 11);
+  p.poly([[40, 330], [560, 330], [560, 382], [40, 382]], "#b98d5a", 12);
+  p.stroke([[105, 382], [90, 540]], 26, "#2e3440"); p.stroke([[495, 382], [510, 540]], 26, "#2e3440");
+});
+const correa = (x: number, y: number, z: number, s = 1, k = 0) => prop("correa" + k, x, y, z, 2.0 * s, 0.85 * s, (p) => {
+  const w = Math.sin(k * 2.1) * 34;
+  p.line([[35, 210], [190, 105 + w], [360, 235 - w], [520, 130 + w * 0.5]], "#e2453c", 24);
+  p.arc(70, 215, 42, 42, 0, 360, 17, "#b8302a");
+  p.ell(548, 128 + w * 0.5, 34, 34, "#ffd23f", 10);
+});
+// oleada de perros cruzando en capas (dir 1 = izq->der), determinista por u/t
+const oleada = (set: string, u: number, t: number, n = 7, dir: 1 | -1 = 1) =>
+  Array.from({ length: n }, (_, i) => {
+    const layer = i % 3;
+    const span = 10.6, speed = 0.85 + layer * 0.14;
+    const raw = ((u * speed + i * 0.173) % 1 + 1) % 1;
+    const x = dir > 0 ? -5.3 + raw * span : 5.3 - raw * span;
+    const s = [1.28, 1.02, 0.8][layer];
+    return perro(X(set, x), 0.58 * s + bob(t + i * 0.7, 0.13, 9), [-2.35, -3.5, -4.9][layer], s, DOGS[i % DOGS.length], dir, t * 1.7 + i * 0.37);
+  });
+// perros convergiendo hacia el centro desde ambos lados
+const convergen = (set: string, u: number, t: number, n = 6) =>
+  Array.from({ length: n }, (_, i) => {
+    const sgn = i % 2 ? 1 : -1, layer = Math.floor(i / 2) % 3;
+    const s = [1.3, 1.05, 0.82][layer];
+    const x = sgn * ([3.05, 3.85, 4.65][layer] - ease(u) * [1.8, 2.1, 2.4][layer]);
+    return perro(X(set, x), 0.58 * s + bob(t + i, 0.13, 9), [-2.4, -3.6, -5.0][layer], s, DOGS[i % DOGS.length], (sgn > 0 ? -1 : 1) as 1 | -1, t * 1.7 + i * 0.41);
+  });
+// gente apartándose de golpe a los lados
+const apartan = (set: string, u: number, t: number) => {
+  const k = ease(step(u, 0.12, 0.4));
+  const who = [C.vecina, C.vecino, C.panadero, C.mara];
+  return who.map((w, i) => {
+    const sgn = i % 2 ? 1 : -1;
+    return P(w, X(set, sgn * (1.5 + k * 2.1 + (i > 1 ? 0.7 : 0))), Math.sin(k * Math.PI) * 0.42 + bob(t + i, 0.04, 7),
+      i > 1 ? -4.7 : -3.3, { expr: "shock", facing: (sgn > 0 ? -1 : 1) as 1 | -1, wave: Math.sin(t * 10 + i) * 0.8, scaleK: i > 1 ? 0.92 : 1.05 });
+  });
+};
+
+export const C24V4: Shot[] = [
+  // 1 hook: Teo grande silba, perros ya corriendo hacia él en capas
+  { set: "parque", light: "day", cam: [0, 2.5, 6.8], look: [0, 1.5, -3.9], build: (u, t) => ({
+    places: [P(C.marco, X("parque", -0.95), bob(t, 0.07, 7), -2.45, { expr: "grin", scaleK: 1.28, wave: 0.85 }),
+      ...crowd("parque", t, 5, -6.3, 1)],
+    fx: [...convergen("parque", u, t, 6), banco(X("parque", -4.7), 0.4, -5.7, 0.8)] }) },
+  // 2 el grande, el pequeño, el que dormía bajo el banco (despierta y sale)
+  { set: "parque", light: "day", cam: [0.2, 2.6, 7.6], look: [0.1, 1.45, -4.2], build: (u, t) => {
+    const wake = ease(step(u, 0.42, 0.4));
+    return { places: [P(C.marco, X("parque", 3.7), bob(t, 0.06, 7), -4.3, { expr: "shock", facing: -1, scaleK: 1.05 }),
+      ...crowd("parque", t + 2, 5, -6.5, -1)],
+      fx: [perro(X("parque", -4.4 + u * 7.6), 0.85 + bob(t, 0.15, 9), -2.4, 1.45, DOGS[4], 1, t * 1.6),
+        perro(X("parque", 4.5 - u * 7.8), 0.42 + bob(t + 1, 0.1, 11), -3.4, 0.68, DOGS[1], -1, t * 2.1),
+        banco(X("parque", 0.55), 0.48, -4.8, 1.15),
+        wake < 0.25
+          ? perro(X("parque", 0.55), 0.3, -4.55, 0.92, DOGS[2], 1, 0, "sleep")
+          : perro(X("parque", 0.55 - wake * 3.6), 0.55 + bob(t, 0.12, 10), -4.1 + wake * 0.9, 0.95, DOGS[2], -1, t * 1.8)] }; } },
+  // 3 veinte perros cruzaron la plaza, gente apartándose
+  { set: "plaza", light: "day", cam: [0.3, 2.7, 8.4], look: [0.2, 1.45, -4.4], build: (u, t) => ({
+    places: [P(C.marco, X("plaza", -1.6 + u * 3.0), bob(t, 0.1, 9), -2.9, { expr: "shock", mode: "stroll", phase: (t * 1.25) % 1, facing: 1, scaleK: 1.18 }),
+      ...apartan("plaza", u, t), ...crowd("plaza", t + 3, 5, -6.6, -1)],
+    fx: [...oleada("plaza", u, t, 8, 1), ...oleada("plaza", u + 0.37, t + 2, 4, -1)] }),
+    dyn: (d) => { d.statue.visible = false; } },
+  // 4 gente se aparta, columpio girando, Teo sale corriendo con perros detrás
+  { set: "parque", light: "day", cam: [0, 2.6, 7.8], look: [0, 1.5, -4.2], build: (u, t) => ({
+    places: [P(C.marco, X("parque", -4.1 + u * 7.4), bob(t, 0.11, 10), -2.7, { expr: "nervous", mode: "stroll", phase: (t * 1.35) % 1, facing: 1, scaleK: 1.22 }),
+      ...apartan("parque", u, t)],
+    fx: [perro(X("parque", -5.2 + u * 7.4), 0.72 + bob(t, 0.13, 9), -3.5, 1.2, DOGS[0], 1, t * 1.7),
+      perro(X("parque", -6.1 + u * 7.4), 0.6 + bob(t + 1, 0.12, 9), -4.5, 1.0, DOGS[3], 1, t * 1.7 + 0.4),
+      perro(X("parque", -4.9 + u * 6.6), 0.5 + bob(t + 2, 0.11, 10), -5.3, 0.85, DOGS[5], 1, t * 1.8),
+      balon(X("parque", 2.9 - u * 2.2), 0.72 + Math.abs(Math.sin(t * 6)) * 0.45, -3.1, 0.9)] }),
+    dyn: (d, u, t) => { d.swingSeat.rotation.x = Math.sin(t * 3.4) * 0.6; } },
+  // 5 Teo ya nunca silbaba: cruza la calle, su perro trotando al lado
+  { set: "calle", light: "day", cam: [0, 2.5, 7.0], look: [0, 1.5, -3.9], build: (u, t) => ({
+    places: [P(C.marco, X("calle", -2.9 + u * 5.2), bob(t, 0.07, 8), -2.6, { expr: "nervous", mode: "stroll", phase: (t * 0.95) % 1, facing: 1, scaleK: 1.24, headTilt: 12 }),
+      ...crowd("calle", t + 1, 6, -6.2, -1)],
+    fx: [perro(X("calle", -1.7 + u * 5.2), 0.62 + bob(t, 0.1, 9), -2.35, 1.05, DOGS[2], 1, t * 1.5),
+      perro(X("calle", 3.9), 0.5, -4.3, 0.9, DOGS[3], -1, t * 0.9, "sit"),
+      perro(X("calle", -4.1), 0.46, -5.1, 0.82, DOGS[5], 1, t * 0.9 + 0.5, "sit")] }) },
+  // 6 ni con la boca cerrada: perros sentados mirándole en semicírculo
+  { set: "calle", light: "day", cam: [0, 2.5, 6.9], look: [0, 1.5, -3.9], build: (u, t) => ({
+    places: [P(C.marco, X("calle", 2.6 - u * 4.6), bob(t, 0.06, 7), -2.7, { expr: "nervous", mode: "stroll", phase: (t * 0.85) % 1, facing: -1, scaleK: 1.24 }),
+      ...crowd("calle", t + 4, 5, -6.4, 1)],
+    fx: [perro(X("calle", -3.2), 0.62 + bob(t, 0.03, 6), -2.5, 1.12, DOGS[0], 1, t * 1.1, "sit"),
+      perro(X("calle", 3.3), 0.6 + bob(t + 1, 0.03, 6), -2.6, 1.08, DOGS[4], -1, t * 1.1 + 0.4, "sit"),
+      perro(X("calle", -1.9), 0.5, -4.2, 0.92, DOGS[1], 1, t * 1.2, "sit"),
+      perro(X("calle", 2.0), 0.48, -4.5, 0.88, DOGS[2], -1, t * 1.2 + 0.6, "sit"),
+      balon(X("calle", -4.6 + u * 9.0), 0.7 + Math.abs(Math.sin(t * 7)) * 0.4, -3.3, 0.85)] }) },
+  // 7 niña llorando junto a la fuente, Teo llega corriendo
+  { set: "parque", light: "day", cam: [0, 2.5, 7.0], look: [0.1, 1.5, -4.0], build: (u, t) => ({
+    places: [P(C.hermanaPeq, X("parque", -1.35), bob(t, 0.05, 6), -2.65, { expr: "pained", scaleK: 1.32, tilt: Math.sin(t * 6) * 3 }),
+      P(C.marco, X("parque", -3.4 + u * 1.1), bob(t, 0.1, 9), -3.4, { expr: "shock", mode: "stroll", phase: (t * 1.2) % 1, facing: 1, scaleK: 1.16 }),
+      ...crowd("parque", t + 5, 5, -6.4, 1)],
+    fx: [fuente(X("parque", 1.35), 0.95, -4.3, 1.18, Math.floor(t * 3) % 3),
+      FX.lagrimas(X("parque", -1.35), 1.95, -2.45, 0.68, Math.floor(t * 2.4) % 2),
+      perro(X("parque", -4.8 + u * 9.2), 0.55 + bob(t, 0.11, 9), -5.4, 0.9, DOGS[3], 1, t * 1.6),
+      banco(X("parque", 3.9), 0.42, -3.6, 0.95)] }) },
+  // 8 correa enredada en la fuente, perrito escapando al fondo
+  { set: "parque", light: "day", cam: [0.2, 2.6, 7.6], look: [0.1, 1.5, -4.2], build: (u, t) => ({
+    places: [P(C.hermanaPeq, X("parque", -2.9), bob(t, 0.05, 6), -3.1, { expr: "pained", facing: 1, scaleK: 1.22, wave: 0.8 }),
+      P(C.marco, X("parque", 3.1 - u * 1.7), bob(t, 0.08, 8), -3.3, { expr: "shock", mode: "stroll", phase: (t * 1.0) % 1, facing: -1, scaleK: 1.16, headTilt: -14 }),
+      ...crowd("parque", t + 6, 5, -6.6, -1)],
+    fx: [fuente(X("parque", 0.25), 1.0, -4.1, 1.28, Math.floor(t * 3) % 3),
+      correa(X("parque", -1.25), 1.55 + bob(t, 0.05, 5), -3.75, 1.05, Math.floor(t * 2.5)),
+      perro(X("parque", 1.6 + u * 3.8), 0.44 + bob(t, 0.1, 11), -5.9, 0.72, DOGS[1], 1, t * 2.1),
+      banco(X("parque", -4.0), 0.42, -5.0, 0.95)] }) },
+  // 9 búsqueda entre bancos y columpios, perros ayudando
+  { set: "parque", light: "day", cam: [0, 2.7, 8.3], look: [0, 1.45, -4.4], build: (u, t) => ({
+    places: [P(C.marco, X("parque", -4.2 + u * 7.8), bob(t, 0.11, 10), -3.0, { expr: "nervous", mode: "stroll", phase: (t * 1.3) % 1, facing: 1, scaleK: 1.18 }),
+      P(C.hermanaPeq, X("parque", 4.3 - u * 7.4), bob(t + 1, 0.1, 10), -3.8, { expr: "nervous", mode: "stroll", phase: (t * 1.3 + 0.4) % 1, facing: -1, scaleK: 1.18 }),
+      ...crowd("parque", t + 7, 6, -6.3, 1)],
+    fx: [...oleada("parque", u, t, 5, 1), banco(X("parque", -2.7), 0.45, -2.9, 1.0),
+      banco(X("parque", 2.8), 0.42, -4.9, 0.95), balon(X("parque", 0.4 - u * 3.4), 0.68 + Math.abs(Math.cos(t * 6)) * 0.42, -3.4, 0.85)] }),
+    dyn: (d, u, t) => { d.swingSeat.rotation.x = Math.sin(t * 3.1 + 1) * 0.55; } },
+  // 10 respira y silba a propósito: perros arrancan al fondo
+  { set: "parque", light: "day", cam: [0, 2.5, 6.8], look: [0, 1.55, -3.9], build: (u, t) => ({
+    places: [P(C.marco, X("parque", -0.7), bob(t, 0.06, 6) + ease(step(u, 0.35, 0.3)) * 0.12, -2.45, { expr: "grin", scaleK: 1.3, wave: 0.9 }),
+      P(C.hermanaPeq, X("parque", 1.55), bob(t + 1, 0.06, 7), -3.0, { expr: "shock", facing: -1, scaleK: 1.2 }),
+      ...crowd("parque", t + 8, 5, -6.5, -1)],
+    fx: [...convergen("parque", ease(step(u, 0.3, 0.65)), t, 6),
+      fuente(X("parque", 3.8), 0.88, -5.2, 1.0, Math.floor(t * 3) % 3)] }) },
+  // 11 oleada de la calle: perros en capas, gente apartándose
+  { set: "calle", light: "day", cam: [0, 2.7, 8.5], look: [0, 1.45, -4.5], build: (u, t) => ({
+    places: [P(C.marco, X("calle", -1.15), bob(t, 0.08, 8), -3.2, { expr: "laugh", facing: 1, scaleK: 1.16, wave: Math.sin(t * 9) * 0.8 }),
+      P(C.hermanaPeq, X("calle", 0.85), bob(t + 1, 0.08, 8), -3.5, { expr: "shock", facing: -1, scaleK: 1.14 }),
+      ...apartan("calle", u, t), ...crowd("calle", t + 2, 5, -6.7, 1)],
+    fx: [...oleada("calle", u, t, 8, 1), ...oleada("calle", u + 0.5, t + 3, 5, -1)] }) },
+  // 12 el perrito salta la fuente con la correa, entre todos
+  { set: "parque", light: "day", cam: [0.1, 2.6, 7.7], look: [0.1, 1.55, -4.2], build: (u, t) => {
+    const jump = Math.sin(clamp01((u - 0.18) / 0.55) * Math.PI);
+    const px = -3.1 + ease(step(u, 0.1, 0.68)) * 5.6;
+    return { places: [P(C.hermanaPeq, X("parque", 3.15), bob(t, 0.09, 8), -2.9, { expr: u > 0.72 ? "laugh" : "shock", facing: -1, scaleK: 1.24, wave: 0.9 }),
+      P(C.marco, X("parque", -3.7), bob(t + 1, 0.08, 8), -3.4, { expr: "laugh", facing: 1, scaleK: 1.16, wave: Math.sin(t * 9) * 0.8 }),
+      ...crowd("parque", t + 9, 5, -6.5, 1)],
+      fx: [fuente(X("parque", 0.15), 0.98, -4.25, 1.24, Math.floor(t * 3) % 3),
+        perro(X("parque", px), 0.5 + jump * 1.55 + bob(t, 0.05, 10), -3.55, 0.78, DOGS[1], 1, t * 2.2),
+        correa(X("parque", px - 1.15), 0.95 + jump * 1.45, -3.45, 0.85, Math.floor(t * 3)),
+        perro(X("parque", -4.7 + u * 8.8), 0.68 + bob(t, 0.12, 9), -2.45, 1.12, DOGS[0], 1, t * 1.7),
+        perro(X("parque", 4.8 - u * 8.6), 0.6 + bob(t + 1, 0.11, 9), -4.9, 0.95, DOGS[2], -1, t * 1.8),
+        perro(X("parque", -4.2 + u * 7.6), 0.52 + bob(t + 2, 0.1, 10), -5.7, 0.82, DOGS[5], 1, t * 1.9)] }; } },
+  // 13 botón: silba cada tarde, pero primero avisa a todo el parque (plaza)
+  { set: "plaza", light: "day", cam: [0, 2.5, 7.1], look: [0, 1.55, -4.0], build: (u, t) => ({
+    places: [P(C.marco, X("plaza", -0.85), bob(t, 0.09, 8), -2.55, { expr: "laugh", scaleK: 1.26, wave: Math.sin(t * 9) * 0.9 }),
+      P(C.hermanaPeq, X("plaza", 1.9), bob(t + 1, 0.07, 7), -3.1, { expr: "laugh", facing: -1, scaleK: 1.18, wave: Math.sin(t * 9 + 2) * 0.8 }),
+      ...crowd("plaza", t + 4, 6, -6.4, -1)],
+    fx: [perro(X("plaza", 2.95), 0.48 + bob(t, 0.03, 6), -2.85, 0.8, DOGS[1], -1, t * 1.3, "sit"),
+      perro(X("plaza", -3.3), 0.6 + bob(t, 0.03, 6), -2.7, 1.1, DOGS[0], 1, t * 1.2, "sit"),
+      perro(X("plaza", -4.8 + u * 9.4), 0.66 + bob(t, 0.12, 9), -4.4, 1.02, DOGS[2], 1, t * 1.7),
+      perro(X("plaza", 4.9 - u * 9.2), 0.56 + bob(t + 1, 0.11, 9), -5.3, 0.88, DOGS[4], -1, t * 1.8),
+      banco(X("plaza", -3.9), 0.42, -5.1, 0.95)] }),
+    dyn: (d) => { d.statue.visible = false; } },
+];

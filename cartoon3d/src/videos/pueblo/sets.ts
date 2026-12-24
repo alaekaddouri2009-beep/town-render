@@ -292,7 +292,7 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     b.add(boxGeo(V(-0.68, 0.35, -0.68), V(0.68, 2.0, 0.68), 1.5), stone);
     b.add(boxGeo(V(-0.88, 2.0, -0.88), V(0.88, 2.28, 0.88), 1.5), stone);
     b.add(quad(V(-0.55, 0.9, 0.69), V(0.55, 0.9, 0.69), V(0.55, 1.6, 0.69), V(-0.55, 1.6, 0.69)),
-      lam("placa", () => ({ map: signTex("fundador", "EL FUNDADOR", "#4a4238", "#e8d9ae", "1 8 7 3") })));
+      lam("placa", () => ({ map: stoneHD("placa") })));
     b.build(pedestal); root.add(pedestal);
   }
   const statue = statueFigure(lam("statueStone", () => ({ map: stoneHD("statue"), color: "#b9c4c9" })));
