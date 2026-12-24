@@ -2,9 +2,9 @@ name: RickClips Estrasburgo 1518 (aislado)
 
 # Workflow aislado: NO hace checkout de town-render ni usa secretos.
 # Clona el codigo de terceros en el runner efimero de Actions, lo compila
-# (C++ con clang++ + FFmpeg; g++ no acepta las extensiones vectoriales
-# del motor), ejecuta la skill rickclips-style-cpp con la historia real
-# y absurda de la peste del baile de Estrasburgo (1518) y sube el MP4.
+# (C++ con clang++ y libc++ + FFmpeg), ejecuta la skill
+# rickclips-style-cpp con la historia real y absurda de la peste del
+# baile de Estrasburgo (1518) y sube el MP4 como artefacto.
 
 on:
   workflow_dispatch:
@@ -23,16 +23,16 @@ jobs:
     timeout-minutes: 30
     env:
       NUCLEOS: "4"
-      CXX: clang++
-      CC: clang
     steps:
-      - name: Instalar clang++ y FFmpeg
+      - name: Instalar clang++, libc++ y FFmpeg
         run: |
           sudo apt-get update
-          sudo apt-get install -y clang ffmpeg
+          sudo apt-get install -y clang libc++-dev libc++abi-dev ffmpeg
           mkdir -p "$RUNNER_TEMP/shims"
-          ln -sf "$(command -v clang++)" "$RUNNER_TEMP/shims/g++"
-          ln -sf "$(command -v clang++)" "$RUNNER_TEMP/shims/c++"
+          printf '#!/bin/sh\nexec clang++ -stdlib=libc++ "$@"\n' > "$RUNNER_TEMP/shims/g++"
+          cp "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/c++"
+          cp "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/clang++-libc"
+          chmod +x "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/c++" "$RUNNER_TEMP/shims/clang++-libc"
           echo "$RUNNER_TEMP/shims" >> "$GITHUB_PATH"
           clang++ --version
           ffmpeg -version | head -1
