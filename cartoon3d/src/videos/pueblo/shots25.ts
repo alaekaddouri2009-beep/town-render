@@ -20,7 +20,7 @@ const prop = (key: string, x: number, y: number, z: number, w: number, h: number
 
 // ---------- animales 2D grandes, ink, detalle ----------
 const emu = (x: number, y: number, z: number, s = 1, phase = 0, angry = true) =>
-  prop("emu" + Math.round(phase * 8) + (angry ? "A" : ""), x, y, z, 3.1 * s, 3.4 * s, (p) => {
+  prop("emu" + Math.round(phase * 8) + (angry ? "A" : ""), x, y, z, 2.55 * s, 2.85 * s, (p) => {
     const sw = Math.sin(phase * Math.PI * 2) * 95, sw2 = Math.sin(phase * Math.PI * 2 + Math.PI) * 95;
     // patas corriendo con dedos
     p.line([[315, 560], [300 + sw * 0.5, 680], [285 + sw, 790]], "#8a6a4a", 30);
@@ -45,12 +45,12 @@ const emu = (x: number, y: number, z: number, s = 1, phase = 0, angry = true) =>
   });
 
 const whale = (x: number, y: number, z: number, s = 1, dead = true) =>
-  prop("whale" + (dead ? "D" : ""), x, y, z, 6.4 * s, 3.0 * s, (p) => {
+  prop("whale" + (dead ? "D" : ""), x, y, z, 5.1 * s, 2.45 * s, (p) => {
     // cola
     p.poly([[585, 205], [678, 105], [660, 225], [690, 335], [588, 285]], "#5d7285", 16);
     // cuerpo enorme
     p.ell(330, 235, 305, 140, "#6d8499", 18, 0, 360, -4);
-    p.ell(310, 285, 260, 92, "#d9e2e8", 0, 0, 360, -3); // panza
+    p.ell(315, 300, 235, 68, "#cfdde6", 0, 0, 360, -3); // panza
     for (let i = 0; i < 6; i++) p.arc(150 + i * 62, 300, 34, 62, 25, 155, 7, "#aebfca");
     p.ell(255, 165, 150, 58, "rgba(255,255,255,.35)", 0, 0, 360, -10);
     // aleta
@@ -63,7 +63,7 @@ const whale = (x: number, y: number, z: number, s = 1, dead = true) =>
   });
 
 const bear = (x: number, y: number, z: number, s = 1, phase = 0, carry = true) =>
-  prop("bear" + Math.round(phase * 8) + (carry ? "C" : ""), x, y, z, 3.0 * s, 3.7 * s, (p) => {
+  prop("bear" + Math.round(phase * 8) + (carry ? "C" : ""), x, y, z, 2.45 * s, 3.05 * s, (p) => {
     const sw = Math.sin(phase * Math.PI * 2) * 42;
     // piernas caminando
     p.line([[300, 640], [285 + sw, 790]], "#6e4b2e", 74);
@@ -186,24 +186,24 @@ const soldiers = (set: string, t: number, n = 5, zBase = -6.2, dir = 1) =>
 
 // ================= C25 V1 · GUERRA DEL EMU =================
 export const C25V1: Shot[] = [
-  { set: "emu", light: "day", cam: [-1.2, 2.7, 7.4], look: [0.4, 1.7, -4.2], build: (u, t) => ({
+  { set: "emu", light: "day", cam: [-1.2, 3.2, 11.6], look: [0.4, 1.7, -4.2], build: (u, t) => ({
     places: [P(C.soldado, X("emu", 3.4), 0, -4.6, { expr: "shock", facing: -1, scaleK: 1.05 }),
       P(C.soldado, X("emu", 4.6), 0, -5.6, { expr: "shock", facing: -1 }), ...soldiers("emu", t, 4, -7.4, -1)],
     fx: [emu(X("emu", -1.7 + u * 1.1), 1.75 + bob(t, 0.12, 7), -2.3, 1.28, (t * 1.15) % 1), B(X("emu", -1.2), 0, -2.3, 1.7),
       lewis(X("emu", 3.0), 1.15, -4.3, 0.95, u > 0.55 ? 1 : 0), dust(X("emu", -3.4 + u * 1.1), 0.55, -2.7, 1.15, 1)] }) },
-  { set: "emu", light: "golden", cam: [1.4, 3.0, 8.6], look: [-0.4, 1.5, -5.0], build: (u, t) => ({
+  { set: "emu", light: "golden", cam: [1.4, 3.5, 12.8], look: [-0.4, 1.5, -5.0], build: (u, t) => ({
     places: [...crowd("emu", t, 5, -5.2, 1, [C.panadero, C.vecino, C.vecina]),
       P(C.panadero, X("emu", -3.2), 0, -3.2, { expr: "shock", facing: 1, scaleK: 1.12, wave: Math.sin(t * 8) * 0.8 })],
     fx: [emu(X("emu", 0.6 + u * 2.6), 1.35 + bob(t, 0.1, 7), -3.4, 1.0, (t * 1.15) % 1),
       emu(X("emu", -1.8 + u * 2.2), 1.1 + bob(t + 0.4, 0.09, 7), -4.8, 0.82, (t * 1.15 + 0.4) % 1),
       emu(X("emu", 2.9 - u * 1.8), 1.0, -5.8, 0.72, (t * 1.15 + 0.7) % 1, false), dust(X("emu", -0.6 + u * 2.2), 0.5, -4.0, 1.3, 2)] }) },
-  { set: "emu", light: "day", cam: [0, 2.6, 7.0], look: [0, 1.6, -4.0], build: (u, t) => ({
+  { set: "emu", light: "day", cam: [0, 3.1, 11.2], look: [0, 1.6, -4.0], build: (u, t) => ({
     places: [P(C.soldado, X("emu", -1.9), bob(t, 0.06, 6), -2.9, { expr: "stern", facing: 1, scaleK: 1.2 }),
       P(C.soldado, X("emu", 1.7), bob(t + 0.3, 0.06, 6), -3.3, { expr: "shock", facing: 1, scaleK: 1.14 }),
       P(C.ingeniero, X("emu", 3.6), 0, -4.8, { expr: "nervous", facing: -1 }), ...soldiers("emu", t + 2, 4, -7.0, 1)],
     fx: [lewis(X("emu", -0.7), 1.25, -2.7, 1.05, u > 0.4 && u < 0.75 ? 1 : 0),
       lewis(X("emu", 2.8), 1.15, -3.1, 0.95, u > 0.6 ? 1 : 0), shellCrate(X("emu", -3.5), 0.72, -3.8, 1.0), shellCrate(X("emu", 4.2), 0.72, -4.2, 0.9)] }) },
-  { set: "emu", light: "day", cam: [-1.6, 3.1, 9.0], look: [0.8, 1.4, -5.2], build: (u, t) => {
+  { set: "emu", light: "day", cam: [-1.6, 3.6, 13.2], look: [0.8, 1.4, -5.2], build: (u, t) => {
     const zig = Math.sin(u * Math.PI * 3) * 1.5;
     return { places: [...soldiers("emu", t, 5, -4.6, 1),
       P(C.soldado, X("emu", -4.0 + u * 2.0), 0, -3.4, { expr: "shock", facing: 1, scaleK: 1.1 })],
@@ -211,24 +211,24 @@ export const C25V1: Shot[] = [
         emu(X("emu", -3.8 + u * 5.0), 1.15 + bob(t + 0.5, 0.1, 8), -4.9 - zig * 0.3, 0.88, (t * 1.3 + 0.5) % 1),
         emu(X("emu", 3.6 - u * 4.6), 1.2 + bob(t + 0.2, 0.1, 8), -5.6 + zig * 0.25, 0.92, (t * 1.3 + 0.2) % 1, false),
         dust(X("emu", -3.4 + u * 5.2), 0.5, -3.6, 1.25, 3), lewis(X("emu", -3.1 + u * 2.0), 1.1, -3.2, 0.9, u > 0.5 ? 1 : 0)] }; } },
-  { set: "emu", light: "golden", cam: [1.2, 2.8, 8.2], look: [-0.6, 1.45, -4.8], build: (u, t) => ({
+  { set: "emu", light: "golden", cam: [1.2, 3.3, 12.4], look: [-0.6, 1.45, -4.8], build: (u, t) => ({
     places: [P(C.soldado, X("emu", -3.6), 0, -4.2, { expr: "stern", facing: 1, scaleK: 1.08 }),
       P(C.soldado, X("emu", 3.8), 0, -4.6, { expr: "shock", facing: -1 }), ...soldiers("emu", t + 3, 4, -7.2, -1)],
     fx: [emu(X("emu", -0.9 + u * 1.7), 1.3 + bob(t, 0.1, 7), -3.6, 1.05, (t * 1.15) % 1),
       emu(X("emu", 1.5 - u * 1.2), 1.1, -5.0, 0.85, (t * 1.15 + 0.5) % 1, false),
       lewis(X("emu", -2.7), 1.05, -4.0, 0.9, u > 0.65 ? 1 : 0)] }) },
-  { set: "emu", light: "day", cam: [0, 3.2, 9.4], look: [0, 1.35, -5.4], build: (u, t) => ({
+  { set: "emu", light: "day", cam: [0, 3.7, 13.6], look: [0, 1.35, -5.4], build: (u, t) => ({
     places: [...soldiers("emu", t * 1.4, 7, -4.4, 1),
       P(C.ingeniero, X("emu", 0.2), 0, -7.4, { expr: "nervous", scaleK: 1.0, wave: Math.sin(t * 5) * 0.6 })],
     fx: [emu(X("emu", -3.4 + u * 6.2), 1.25 + bob(t, 0.11, 8), -3.3, 1.0, (t * 1.3) % 1),
       emu(X("emu", 3.8 - u * 5.8), 1.05, -5.2, 0.82, (t * 1.3 + 0.4) % 1),
       shellCrate(X("emu", -1.6), 0.7, -6.4, 0.95), shellCrate(X("emu", 1.9), 0.7, -6.6, 0.9), dust(X("emu", 0), 0.55, -4.2, 1.5, 1)] }) },
-  { set: "emu", light: "golden", cam: [-1.0, 2.7, 8.0], look: [0.6, 1.5, -4.6], build: (u, t) => ({
+  { set: "emu", light: "golden", cam: [-1.0, 3.2, 12.2], look: [0.6, 1.5, -4.6], build: (u, t) => ({
     places: [P(C.soldado, X("emu", -3.4 + u * 2.4), bob(t, 0.07, 6), -3.8, { expr: "nervous", mode: "stroll", phase: (t * 0.8) % 1, facing: 1, scaleK: 1.12 }),
       P(C.soldado, X("emu", -1.6 + u * 2.4), bob(t + 0.4, 0.07, 6), -4.6, { expr: "shock", mode: "stroll", phase: (t * 0.8 + 0.3) % 1, facing: 1 }),
       ...soldiers("emu", t + 4, 4, -7.0, 1)],
     fx: [emu(X("emu", 3.2), 1.5 + bob(t, 0.08, 5), -3.2, 1.18, (t * 0.7) % 1), B(X("emu", 3.2), 0, -3.2, 1.5)] }) },
-  { set: "emu", light: "day", cam: [0, 2.8, 7.6], look: [0, 1.65, -4.2], build: (u, t) => ({
+  { set: "emu", light: "day", cam: [0, 3.3, 11.8], look: [0, 1.65, -4.2], build: (u, t) => ({
     places: [...soldiers("emu", t, 4, -7.4, -1),
       P(C.soldado, X("emu", -4.2 + u * 1.4), 0, -4.4, { expr: "shock", facing: 1 })],
     fx: [emu(X("emu", -0.5), 1.95 + bob(t, 0.14, 6), -2.2, 1.42, (t * 0.9) % 1), B(X("emu", -0.5), 0, -2.2, 1.9),
@@ -238,31 +238,31 @@ export const C25V1: Shot[] = [
 
 // ================= C25 V2 · BALLENA OREGON =================
 export const C25V2: Shot[] = [
-  { set: "playa", light: "day", cam: [-1.4, 3.0, 8.8], look: [0.5, 1.6, -4.8], build: (u, t) => ({
+  { set: "playa", light: "day", cam: [-1.4, 3.5, 13.0], look: [0.5, 1.6, -4.8], build: (u, t) => ({
     places: [P(C.ingeniero, X("playa", -3.8), bob(t, 0.06, 6), -3.4, { expr: "grin", facing: 1, scaleK: 1.15, wave: Math.sin(t * 7) * 0.8 }),
       ...crowd("playa", t, 5, -7.2, 1)],
     fx: [whale(X("playa", 0.7), 1.55, -4.6, 1.22), B(X("playa", 0.7), 0, -4.6, 2.6),
-      dynCrate(X("playa", -0.6), 3.15, -4.4, 0.95), dynCrate(X("playa", 1.5), 3.3, -4.7, 0.9), dynCrate(X("playa", -2.9), 0.72, -3.6, 0.95)] }) },
-  { set: "playa", light: "day", cam: [1.6, 3.4, 9.6], look: [-0.6, 1.4, -5.4], build: (u, t) => ({
+      dynCrate(X("playa", -0.6), 2.78, -4.4, 0.9), dynCrate(X("playa", 1.5), 2.92, -4.7, 0.85), dynCrate(X("playa", -2.9), 0.72, -3.6, 0.95)] }) },
+  { set: "playa", light: "day", cam: [1.6, 3.9, 13.8], look: [-0.6, 1.4, -5.4], build: (u, t) => ({
     places: [...crowd("playa", t, 7, -4.8, -1),
       P(C.vecina, X("playa", -3.4), 0, -3.2, { expr: "shock", facing: 1, scaleK: 1.1 })],
     fx: [whale(X("playa", 1.2), 1.35, -5.6, 1.05), gull(X("playa", -2.8 + u * 4.5), 4.3 + Math.sin(t * 3) * 0.25, -4.6, 1.0, (t * 1.2) % 1),
       gull(X("playa", 3.6 - u * 3.6), 4.9, -5.8, 0.85, (t * 1.2 + 0.5) % 1)] }) },
-  { set: "playa", light: "day", cam: [0, 2.7, 7.6], look: [0, 1.6, -4.4], build: (u, t) => ({
+  { set: "playa", light: "day", cam: [0, 3.2, 11.8], look: [0, 1.6, -4.4], build: (u, t) => ({
     places: [P(C.ingeniero, X("playa", -1.6), bob(t, 0.08, 7), -2.9, { expr: "grin", facing: 1, scaleK: 1.2, wave: Math.sin(t * 9) * 0.9 }),
       P(C.vecino, X("playa", 2.6), 0, -4.2, { expr: "shock", facing: -1 }), ...crowd("playa", t + 2, 5, -6.8, 1)],
     fx: [whale(X("playa", 1.1), 1.3, -5.4, 0.98), gull(X("playa", -3.2 + u * 5.2), 3.9, -3.8, 1.05, (t * 1.3) % 1),
       gull(X("playa", 3.4 - u * 4.4), 4.5, -4.8, 0.9, (t * 1.3 + 0.4) % 1), dynCrate(X("playa", -3.4), 0.72, -3.8, 0.95)] }) },
-  { set: "playa", light: "golden", cam: [-1.2, 2.6, 7.2], look: [0.5, 1.55, -4.0], build: (u, t) => ({
+  { set: "playa", light: "golden", cam: [-1.2, 3.1, 11.4], look: [0.5, 1.55, -4.0], build: (u, t) => ({
     places: [P(C.abuelo, X("playa", -1.4), bob(t, 0.05, 5), -2.8, { expr: "stern", facing: 1, scaleK: 1.22, wave: 0.9 }),
       P(C.ingeniero, X("playa", 2.2), 0, -3.6, { expr: "shock", facing: -1, scaleK: 1.12 }), ...crowd("playa", t + 3, 4, -6.6, -1)],
     fx: [dynCrate(X("playa", 0.5), 0.72, -3.3, 0.8), whale(X("playa", 1.6), 1.2, -6.0, 0.9)] }) },
-  { set: "playa", light: "day", cam: [1.0, 2.8, 8.0], look: [-0.4, 1.55, -4.6], build: (u, t) => ({
+  { set: "playa", light: "day", cam: [1.0, 3.3, 12.2], look: [-0.4, 1.55, -4.6], build: (u, t) => ({
     places: [P(C.ingeniero, X("playa", -3.2 + u * 2.6), bob(t, 0.08, 7), -3.4, { expr: "grin", mode: "stroll", phase: (t * 0.9) % 1, facing: 1, scaleK: 1.14, wave: Math.sin(t * 8) * 0.8 }),
       P(C.abuelo, X("playa", 3.7), 0, -4.4, { expr: "nervous", facing: -1 }), ...crowd("playa", t + 4, 5, -7.0, 1)],
     fx: [whale(X("playa", 0.9), 1.45, -5.2, 1.12), dynCrate(X("playa", -0.4), 3.0, -5.0, 0.95),
       dynCrate(X("playa", 1.7), 3.15, -5.4, 0.9), dynCrate(X("playa", 0.65), 3.95, -5.2, 0.85)] }) },
-  { set: "playa", light: "day", cam: [0, 3.6, 10.2], look: [0, 2.2, -5.6], build: (u, t) => {
+  { set: "playa", light: "day", cam: [0, 4.1, 14.4], look: [0, 2.2, -5.6], build: (u, t) => {
     const boom = ease(step(u, 0.18, 0.4));
     return { places: [...crowd("playa", t, 6, -4.6, 1),
       P(C.vecina, X("playa", -3.8), 0, -3.4, { expr: "shock", facing: 1, scaleK: 1.12 })],
@@ -272,20 +272,20 @@ export const C25V2: Shot[] = [
         chunk(X("playa", 2.4 + boom * 2.4), 3.8 + boom * 3.0, -5.9, 0.9, u + 0.4),
         chunk(X("playa", 0.7), 4.2 + boom * 4.2, -5.5, 1.15, u + 0.7),
         gull(X("playa", -3.6 - boom * 1.6), 5.2 + boom, -4.6, 0.95, (t * 1.6) % 1)] }; } },
-  { set: "playa", light: "day", cam: [-1.4, 3.3, 9.2], look: [0.7, 1.7, -5.0], build: (u, t) => {
+  { set: "playa", light: "day", cam: [-1.4, 3.8, 13.4], look: [0.7, 1.7, -5.0], build: (u, t) => {
     const fall = ease(step(u, 0.1, 0.65));
     return { places: [...crowd("playa", t * 1.5, 7, -4.8, -1),
       P(C.ingeniero, X("playa", 3.6), bob(t, 0.1, 8), -3.6, { expr: "shock", facing: -1, scaleK: 1.12 })],
       fx: [car(X("playa", -2.7), 0.92, -3.9, 1.08, "#3f6fb5", fall), car(X("playa", 1.8), 0.92, -5.4, 0.95, "#c2453a", fall * 0.8),
         chunk(X("playa", -2.7), 5.6 - fall * 3.5, -3.9, 1.2, u), chunk(X("playa", 1.8), 6.0 - fall * 3.9, -5.4, 1.0, u + 0.5),
         chunk(X("playa", -0.4), 6.4 - fall * 5.2, -4.6, 0.85, u + 0.2)] }; } },
-  { set: "playa", light: "golden", cam: [1.2, 2.8, 8.4], look: [-0.5, 1.45, -4.8], build: (u, t) => ({
+  { set: "playa", light: "golden", cam: [1.2, 3.3, 12.6], look: [-0.5, 1.45, -4.8], build: (u, t) => ({
     places: [P(C.ingeniero, X("playa", -2.6 + u * 2.2), bob(t, 0.07, 6), -3.6, { expr: "nervous", mode: "stroll", phase: (t * 0.8) % 1, facing: 1, scaleK: 1.12 }),
       P(C.vecina, X("playa", 2.8 - u * 1.8), bob(t + 0.4, 0.07, 6), -4.4, { expr: "shock", mode: "stroll", phase: (t * 0.8 + 0.3) % 1, facing: -1 }),
       ...crowd("playa", t + 5, 5, -7.0, 1)],
     fx: [chunk(X("playa", -0.8), 0.62, -4.2, 1.15), chunk(X("playa", 1.6), 0.55, -5.2, 0.95),
       car(X("playa", 3.9), 0.9, -6.2, 0.9, "#3f9a5a", 1), whale(X("playa", -1.8), 1.1, -7.2, 0.85)] }) },
-  { set: "playa", light: "day", cam: [0, 2.9, 7.8], look: [0, 1.7, -4.4], build: (u, t) => ({
+  { set: "playa", light: "day", cam: [0, 3.4, 12.0], look: [0, 1.7, -4.4], build: (u, t) => ({
     places: [...crowd("playa", t, 4, -7.4, -1),
       P(C.ingeniero, X("playa", -4.0), 0, -4.2, { expr: "shock", facing: 1 })],
     fx: [whale(X("playa", 0.4), 1.7, -4.2, 1.3), B(X("playa", 0.4), 0, -4.2, 2.8),
@@ -294,38 +294,38 @@ export const C25V2: Shot[] = [
 
 // ================= C25 V3 · WOJTEK =================
 export const C25V3: Shot[] = [
-  { set: "cuartel", light: "day", cam: [-1.2, 2.8, 7.6], look: [0.5, 1.8, -4.2], build: (u, t) => ({
+  { set: "cuartel", light: "day", cam: [-1.2, 3.3, 11.8], look: [0.5, 1.8, -4.2], build: (u, t) => ({
     places: [P(C.polaco, X("cuartel", 3.5), 0, -4.4, { expr: "shock", facing: -1, scaleK: 1.08 }),
       ...soldiers("cuartel", t, 4, -7.2, -1)],
     fx: [bear(X("cuartel", -1.4 + u * 1.0), 2.0 + bob(t, 0.09, 6), -2.4, 1.3, (t * 0.95) % 1), B(X("cuartel", -1.0), 0, -2.4, 1.8),
       shellCrate(X("cuartel", 2.9), 0.72, -3.8, 1.0)] }) },
-  { set: "cuartel", light: "golden", cam: [1.4, 3.0, 8.8], look: [-0.5, 1.5, -5.0], build: (u, t) => ({
+  { set: "cuartel", light: "golden", cam: [1.4, 3.5, 13.0], look: [-0.5, 1.5, -5.0], build: (u, t) => ({
     places: [...soldiers("cuartel", t, 6, -5.0, 1),
       P(C.polaco, X("cuartel", -3.3), bob(t, 0.06, 6), -3.3, { expr: "grin", facing: 1, scaleK: 1.12, wave: Math.sin(t * 7) * 0.8 })],
     fx: [bear(X("cuartel", 0.8 + u * 1.8), 1.55 + bob(t, 0.08, 6), -3.8, 1.05, (t * 0.95) % 1, false),
       shellCrate(X("cuartel", -2.2), 0.72, -4.6, 0.95), shellCrate(X("cuartel", 3.8), 0.72, -5.2, 0.9)] }) },
-  { set: "cuartel", light: "day", cam: [0, 2.6, 7.2], look: [0, 1.65, -4.0], build: (u, t) => ({
+  { set: "cuartel", light: "day", cam: [0, 3.1, 11.4], look: [0, 1.65, -4.0], build: (u, t) => ({
     places: [P(C.polaco, X("cuartel", -2.4), bob(t, 0.06, 6), -3.0, { expr: "grin", facing: 1, scaleK: 1.18, wave: Math.sin(t * 8) * 0.85 }),
       P(C.soldado, X("cuartel", 3.1), 0, -4.6, { expr: "shock", facing: -1 }), ...soldiers("cuartel", t + 2, 4, -7.0, 1)],
     fx: [bear(X("cuartel", 0.9), 1.8 + bob(t, 0.07, 5), -3.2, 1.18, (t * 0.8) % 1, false),
       libreta(X("cuartel", -0.9), 1.65 + Math.sin(t * 4) * 0.08, -2.7, 1.15), B(X("cuartel", 0.9), 0, -3.2, 1.6)] }) },
-  { set: "cuartel", light: "day", cam: [-1.6, 3.1, 9.2], look: [0.8, 1.5, -5.2], build: (u, t) => ({
+  { set: "cuartel", light: "day", cam: [-1.6, 3.6, 13.4], look: [0.8, 1.5, -5.2], build: (u, t) => ({
     places: [...soldiers("cuartel", t, 6, -4.7, 1),
       P(C.polaco, X("cuartel", -4.0 + u * 2.2), bob(t, 0.07, 6), -3.5, { expr: "shock", mode: "stroll", phase: (t * 0.85) % 1, facing: 1, scaleK: 1.1 })],
     fx: [bear(X("cuartel", -1.8 + u * 4.6), 1.7 + bob(t, 0.1, 6), -3.4, 1.18, (t * 1.0) % 1),
       shellCrate(X("cuartel", 3.6), 0.72, -4.8, 1.0), shellCrate(X("cuartel", 3.7), 1.95, -5.0, 0.92), dust(X("cuartel", -2.8 + u * 4.4), 0.5, -3.9, 1.15, 3)] }) },
-  { set: "cuartel", light: "golden", cam: [1.2, 2.9, 8.4], look: [-0.6, 1.55, -4.8], build: (u, t) => ({
+  { set: "cuartel", light: "golden", cam: [1.2, 3.4, 12.6], look: [-0.6, 1.55, -4.8], build: (u, t) => ({
     places: [P(C.polaco, X("cuartel", -3.5), 0, -4.0, { expr: "grin", facing: 1, scaleK: 1.1, wave: Math.sin(t * 8) * 0.9 }),
       P(C.soldado, X("cuartel", 3.7), bob(t, 0.08, 7), -4.6, { expr: "shock", facing: -1 }), ...soldiers("cuartel", t + 3, 5, -7.2, -1)],
     fx: [bear(X("cuartel", 0.2 + u * 1.6), 1.75 + bob(t, 0.1, 6), -3.6, 1.22, (t * 1.0) % 1),
       shellCrate(X("cuartel", -1.9), 0.72, -5.0, 0.95), shellCrate(X("cuartel", 2.8), 0.72, -5.6, 0.9)] }) },
-  { set: "cuartel", light: "day", cam: [0, 2.7, 7.6], look: [0, 1.7, -4.2], build: (u, t) => ({
+  { set: "cuartel", light: "day", cam: [0, 3.2, 11.8], look: [0, 1.7, -4.2], build: (u, t) => ({
     places: [P(C.polaco, X("cuartel", -2.9), bob(t, 0.09, 7), -3.4, { expr: "laugh", facing: 1, scaleK: 1.15, wave: Math.sin(t * 10) * 0.95 }),
       P(C.soldado, X("cuartel", 3.2), bob(t + 0.4, 0.09, 7), -3.8, { expr: "laugh", facing: -1, wave: Math.sin(t * 10 + 2) * 0.9 }),
       ...soldiers("cuartel", t + 4, 5, -6.8, 1)],
     fx: [bear(X("cuartel", 0.2), 1.95 + bob(t, 0.12, 6), -2.9, 1.3, (t * 0.85) % 1, false), B(X("cuartel", 0.2), 0, -2.9, 1.8),
       libreta(X("cuartel", 1.9), 2.5 + Math.sin(t * 5) * 0.1, -3.1, 0.9)] }) },
-  { set: "cuartel", light: "golden", cam: [-1.0, 3.0, 8.8], look: [0.6, 1.7, -4.8], build: (u, t) => ({
+  { set: "cuartel", light: "golden", cam: [-1.0, 3.5, 13.0], look: [0.6, 1.7, -4.8], build: (u, t) => ({
     places: [...soldiers("cuartel", t, 6, -5.2, 1),
       P(C.polaco, X("cuartel", -3.6), 0, -3.6, { expr: "grin", facing: 1, scaleK: 1.12 })],
     fx: [flagBear(X("cuartel", 1.9), 2.55, -4.6, 1.25, (t * 0.7) % 1),

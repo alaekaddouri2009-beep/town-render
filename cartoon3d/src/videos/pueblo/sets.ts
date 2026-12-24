@@ -1091,8 +1091,8 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     const pond2 = new THREE.CircleGeometry(2.2, 22); pond2.rotateX(-Math.PI / 2);
     b.add(pond2, lam("emuPond2", () => ({ color: "#7ac2e8" })), M4(ox + 6.4, 0.06, -7.3));
     // colinas + granja + arboles en capas
-    for (const [hx, hz, hr, hh] of [[-16, -26, 11, 6.5], [2, -30, 14, 8], [17, -25, 10, 5.5]] as const)
-      b.add(new THREE.ConeGeometry(hr, hh, 9), lam("emuHill", () => ({ color: "#8fae5a" })), M4(ox + hx, hh / 2 - 0.4, hz));
+    for (const [hx, hz, hr, hh] of [[-19, -44, 14, 4.2], [4, -48, 17, 5.0], [20, -43, 13, 3.8]] as const)
+      b.add(new THREE.ConeGeometry(hr, hh, 9), lam("emuHill", () => ({ color: "#6d8a5e" })), M4(ox + hx, hh / 2 - 0.4, hz));
     house(b, ox - 12.5, -16, 0.35, 8, 7, 6.4, 3, 0);
     tree(b, ox - 8.5, -11, 7.6); tree(b, ox + 11.5, -12, 8.2, "tree_fat"); tree(b, ox + 14, -6, 6.8);
     bush(b, ox - 10, -4, 1.5); bush(b, ox + 10.5, -3.4, 1.4); bush(b, ox - 6, -13, 1.3);
@@ -1128,7 +1128,7 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
       const rock = new THREE.SphereGeometry(rs, 10, 7); rock.scale(1, 0.62, 0.85);
       b.add(rock, cliff, M4(ox + rx, rs * 0.35, rz, rx));
     }
-    houseRow(b, ox - 6, -19.5, 5, 26);
+    houseRow(b, ox - 10, -34, 5, 22);
     tree(b, ox - 13.5, -11, 7.4); tree(b, ox - 15, -6, 6.6, "tree_fat");
     bush(b, ox - 11.5, -4, 1.3); bush(b, ox + 10, -3.6, 1.2);
     // postes de muelle en fuga hacia el oceano
@@ -1152,8 +1152,8 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
       b.add(new THREE.ConeGeometry(mr, mh, 8), lam("cuartelMtn", () => ({ color: "#7a8aa8" })), M4(ox + mx, mh / 2 - 0.5, mz));
       b.add(new THREE.ConeGeometry(mr * 0.34, mh * 0.32, 8), lam("cuartelSnow", () => ({ color: "#ffffff" })), M4(ox + mx, mh * 0.84, mz));
     }
-    houseRow(b, ox, -18.5, 2, 36);
-    house(b, ox - 14.5, -7, Math.PI / 2, 8, 8, 7.6, 4, 0);
+    houseRow(b, ox - 4, -33, 2, 30);
+    house(b, ox - 16.5, -10, Math.PI / 2, 8, 8, 7.6, 4, 0);
     // tiendas de campana en diagonal
     const tentMat = lam("tentCanvas", () => ({ color: "#8a9a5a" }));
     const tentMat2 = lam("tentCanvas2", () => ({ color: "#7a8a4e" }));
