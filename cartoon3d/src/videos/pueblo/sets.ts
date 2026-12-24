@@ -5,7 +5,7 @@
 // registran en `dyn` y shots.ts los posa por plano/frame.
 import * as THREE from "three";
 import { Batch, V, boxGeo, house, lam, prop, quad, tri } from "../bridge/build";
-import { cobbleHD, grassHD, planks, stoneHD, ctex, rep, brick, roofHD } from "../bridge/paint";
+import { cobbleHD, grassHD, planks, stoneHD, ctex, rep, brick, roofHD, waterFar } from "../bridge/paint";
 import { NOINK } from "../bridge/ink";
 
 export const SET_X: Record<string, number> = {
@@ -114,6 +114,46 @@ function ground(b: Batch, ox: number, kind: "cobble" | "grass" | "wood" | "floor
   const uv = g.attributes.uv as THREE.BufferAttribute;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 4, uv.getY(i) * d / 4);
   b.add(g, mat, M4(ox, 0, zc));
+}
+
+
+// textura pintada con variacion/manchas (bible: ninguna superficie plana grande)
+const paintedGround = (key: string, base: string, spots: string[]) =>
+  lam(key, () => ({ map: rep(ctex(key, 1024, 1024, (g, r) => {
+    g.fillStyle = base; g.fillRect(0, 0, 1024, 1024);
+    for (let i = 0; i < 2600; i++) { g.fillStyle = spots[i % spots.length]; g.globalAlpha = 0.16 + r() * 0.3;
+      g.beginPath(); g.ellipse(r() * 1024, r() * 1024, 6 + r() * 46, 3 + r() * 16, r() * 3, 0, 7); g.fill(); }
+    g.globalAlpha = 0.5; g.strokeStyle = spots[0]; g.lineWidth = 3;
+    for (let i = 0; i < 220; i++) { const x = r() * 1024, y = r() * 1024; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 14 - r() * 28, y - 8 - r() * 20); g.stroke(); }
+    g.globalAlpha = 1;
+  }), 7, 7) }));
+// densidad bible: foreground + props en capas diagonales (wides >=20 objetos)
+function dress(b: Batch, ox: number, kind: "emu" | "playa" | "cuartel") {
+  const crate = lam("dressCrate", () => ({ map: rep(planks(), 1.5, 1), color: "#a8905e" }));
+  const barrel = lam("dressBarrel", () => ({ map: rep(planks(), 2, 1), color: "#8a6a4a" }));
+  const sack = lam("dressSack", () => ({ color: kind === "playa" ? "#d9c9a0" : "#9a8a62" }));
+  const rock = lam("dressRock", () => ({ map: stoneHD("dressRock"), color: "#9a8a7a" }));
+  // foreground borroso en bordes (gold >=60% planos, 8-20% del frame)
+  for (const sx of [-1, 1]) {
+    b.add(boxGeo(V(-0.55, 0, -0.42), V(0.55, 0.68, 0.42), 1), crate, M4(ox + sx * 1.38, 0, 0.7, sx * 0.4));
+    b.add(new THREE.CylinderGeometry(0.34, 0.38, 0.85, 10), barrel, M4(ox + sx * 1.72, 0.42, -0.3));
+    const r1 = new THREE.SphereGeometry(0.62, 10, 7); r1.scale(1, 0.62, 0.85);
+    b.add(r1, rock, M4(ox + sx * 1.55, 0.3, 1.8, sx));
+  }
+  // filas diagonales en fuga: postes, sacos, barriles, arbustos, cajas
+  for (let i = 0; i < 7; i++) for (const sx of [-1, 1]) {
+    const x = ox + sx * (2.3 + i * 0.62), z = -0.5 - i * 2.2;
+    if (i % 3 === 0) b.add(new THREE.CylinderGeometry(0.3, 0.34, 0.78, 10), barrel, M4(x, 0.39, z));
+    else if (i % 3 === 1) { const sk = new THREE.SphereGeometry(0.52, 10, 8); sk.scale(1, 0.78, 0.9); b.add(sk, sack, M4(x, 0.36, z, i)); }
+    else b.add(boxGeo(V(-0.5, 0, -0.4), V(0.5, 0.62, 0.4), 1), crate, M4(x, 0, z, i * 0.5));
+    if (i >= 2) bush(b, x + sx * 0.85, z - 1.1, 0.55 + (i % 3) * 0.12); // v4: fuera blob FG
+  }
+  tree(b, ox - 9.5, -15, 7.2); tree(b, ox + 10, -16, 7.6, "tree_fat"); // v4: copas fuera de esquinas
+  tree(b, ox - 12, -22, 8.2); tree(b, ox + 13, -23, 8.6);
+  // camino diagonal pintado que fuga al sujeto (deck del bridge)
+  const path = new THREE.PlaneGeometry(3.4, 26); path.rotateX(-Math.PI / 2);
+  b.add(path, kind === "playa" ? paintedGround("dressPathPlaya", "#e2c491", ["#c9a878", "#f2e2b8", "#b98d5a"]) : kind === "emu" ? paintedGround("dressPathEmu", "#c9a05e", ["#a87c3e", "#e8c888", "#7a8a42"]) : lam("dressPathcuartel", () => ({ map: rep(cobbleHD(), 1.2, 7) })),
+    new THREE.Matrix4().compose(V(ox + 0.4, 0.09, -6), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.38, 0)), V(1, 1, 1)));
 }
 
 function houseRow(b: Batch, ox: number, z: number, seed = 0, span = 34) {
@@ -1057,9 +1097,11 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
   {
     const ox = SET_X.emu, b = new Batch();
     ground(b, ox, "grass", 52, 48, -7);
+    const frontE = new THREE.PlaneGeometry(40, 16); frontE.rotateX(-Math.PI / 2);
+    b.add(frontE, paintedGround("emuFront", "#c9a05e", ["#a87c3e", "#e8c888", "#7a8a42"]), M4(ox, 0.015, 2));
     // tierra seca diagonal (franjas que fugan)
-    const dry = lam("emuDry", () => ({ color: "#d9b078" }));
-    const dry2 = lam("emuDry2", () => ({ color: "#c9a05e" }));
+    const dry = paintedGround("emuDry", "#d9b078", ["#b98d4e", "#eed09a", "#8a9a4e"]);
+    const dry2 = paintedGround("emuDry2", "#c9a05e", ["#a87c3e", "#e8c888", "#7a8a42"]);
     for (let i = 0; i < 5; i++) {
       const strip = new THREE.PlaneGeometry(34 - i * 2, 3.4); strip.rotateX(-Math.PI / 2);
       b.add(strip, i % 2 ? dry : dry2, new THREE.Matrix4().compose(V(ox - 2 + i * 1.6, 0.02 + i * 0.004, -3.5 - i * 3.4),
@@ -1091,16 +1133,16 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     const pond2 = new THREE.CircleGeometry(2.2, 22); pond2.rotateX(-Math.PI / 2);
     b.add(pond2, lam("emuPond2", () => ({ color: "#7ac2e8" })), M4(ox + 6.4, 0.06, -7.3));
     // colinas + granja + arboles en capas
-    for (const [hx, hz, hr, hh] of [[-19, -44, 14, 4.2], [4, -48, 17, 5.0], [20, -43, 13, 3.8]] as const)
-      b.add(new THREE.ConeGeometry(hr, hh, 9), lam("emuHill", () => ({ color: "#6d8a5e" })), M4(ox + hx, hh / 2 - 0.4, hz));
-    house(b, ox - 12.5, -16, 0.35, 8, 7, 6.4, 3, 0);
+    for (const [hx, hz, hr, hh] of [[-24, -62, 16, 5.0], [2, -68, 20, 6.0], [26, -60, 15, 4.6]] as const)
+      b.add(new THREE.ConeGeometry(hr, hh, 9), lam("emuHill", () => ({ map: stoneHD("emuHill"), color: "#7d9a68" })), M4(ox + hx, hh / 2 - 0.4, hz));
+    house(b, ox - 14, -40, 0.35, 8, 7, 6.4, 3, 0); // v4 fondo lejos
     tree(b, ox - 8.5, -11, 7.6); tree(b, ox + 11.5, -12, 8.2, "tree_fat"); tree(b, ox + 14, -6, 6.8);
     bush(b, ox - 10, -4, 1.5); bush(b, ox + 10.5, -3.4, 1.4); bush(b, ox - 6, -13, 1.3);
     // sacos y cajas de municion en el suelo
     for (const [cx, cz] of [[-5.5, -5.2], [5.8, -4.6], [-4.6, -5.4]] as const)
       b.add(boxGeo(V(-0.62, 0, -0.45), V(0.62, 0.72, 0.45), 1), lam("crateWood", () => ({ map: rep(planks(), 1.5, 1) })), M4(ox + cx, 0, cz, cx));
     b.build(root);
-    addLamps("emu", [[-4.5, -6], [4.8, -6.4]]);
+    dress(b, ox, "emu"); b.build(root); addLamps("emu", [[-4.5, -6], [4.8, -6.4]]);
   }
 
   // ---------- PLAYA 25 dic: arena, oceano diagonal, acantilado, coches ----------
@@ -1109,10 +1151,10 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     ground(b, ox, "grass", 52, 48, -7);
     // arena
     const sand = new THREE.PlaneGeometry(52, 30); sand.rotateX(-Math.PI / 2);
-    b.add(sand, lam("playaSand", () => ({ color: "#eed9a8" })), M4(ox, 0.025, -5));
+    b.add(sand, paintedGround("playaSand", "#eed9a8", ["#d9b978", "#fff3d0", "#b98d5a"]), M4(ox, 0.025, -5));
     // oceano en diagonal al fondo con espuma
     const ocean = new THREE.PlaneGeometry(58, 20); ocean.rotateX(-Math.PI / 2);
-    b.add(ocean, lam("playaOcean", () => ({ color: "#1f8ac9" })), new THREE.Matrix4().compose(V(ox - 2, 0.05, -21),
+    b.add(ocean, lam("playaOcean", () => ({ map: rep(waterFar(), 5, 3), color: "#2f9ad9" })), new THREE.Matrix4().compose(V(ox - 2, 0.05, -21),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0.16, 0)), V(1, 1, 1)));
     const foam = lam("playaFoam", () => ({ color: "#ffffff" }));
     for (let i = 0; i < 4; i++) {
@@ -1122,13 +1164,13 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     }
     // acantilado derecha + rocas
     const cliff = lam("playaCliff", () => ({ map: stoneHD("cliff"), color: "#9a8a7a" }));
-    b.add(new THREE.ConeGeometry(7.5, 13, 8), cliff, M4(ox + 15.5, 5.4, -15));
-    b.add(new THREE.ConeGeometry(5.5, 9, 8), cliff, M4(ox + 19, 3.8, -9));
+    b.add(new THREE.ConeGeometry(7.5, 13, 8), cliff, M4(ox + 17.5, 5.4, -26));
+    b.add(new THREE.ConeGeometry(5.5, 9, 8), cliff, M4(ox + 15, 3.8, -18));
     for (const [rx, rz, rs] of [[-11, -9, 1.6], [-9.4, -10.4, 1.1], [11, -7.5, 1.3], [12.6, -8.8, 0.9], [-13, -5, 1.2]] as const) {
       const rock = new THREE.SphereGeometry(rs, 10, 7); rock.scale(1, 0.62, 0.85);
       b.add(rock, cliff, M4(ox + rx, rs * 0.35, rz, rx));
     }
-    houseRow(b, ox - 10, -34, 5, 22);
+    // v4: playa sin casas, manda oceano/acantilado
     tree(b, ox - 13.5, -11, 7.4); tree(b, ox - 15, -6, 6.6, "tree_fat");
     bush(b, ox - 11.5, -4, 1.3); bush(b, ox + 10, -3.6, 1.2);
     // postes de muelle en fuga hacia el oceano
@@ -1136,7 +1178,7 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     for (let i = 0; i < 6; i++) for (const dx of [-1.5, 1.5])
       b.add(new THREE.CylinderGeometry(0.13, 0.16, 2.6, 8), pierWood, M4(ox - 8.5 + dx + i * 0.55, 1.1, -9.5 - i * 2.0));
     b.build(root);
-    addLamps("playa", [[-5, -6.4], [5.2, -6.8]]);
+    dress(b, ox, "playa"); b.build(root); addLamps("playa", [[-5, -6.4], [5.2, -6.8]]);
   }
 
   // ---------- CUARTEL 25 dic: barracones, tiendas, montanas, cajas ----------
@@ -1145,15 +1187,15 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     ground(b, ox, "grass", 52, 48, -7);
     // explanada de tierra diagonal
     const yard = new THREE.PlaneGeometry(38, 15); yard.rotateX(-Math.PI / 2);
-    b.add(yard, lam("cuartelYard", () => ({ color: "#c9b088" })), new THREE.Matrix4().compose(V(ox, 0.025, -6.5),
+    b.add(yard, paintedGround("cuartelYard", "#c9b088", ["#a8885a", "#e8d0a0", "#7a8a5a"]), new THREE.Matrix4().compose(V(ox, 0.025, -6.5),
       new THREE.Quaternion().setFromEuler(new THREE.Euler(0, -0.14, 0)), V(1, 1, 1)));
     // montanas al fondo (Montecassino)
-    for (const [mx, mz, mr, mh] of [[-17, -28, 12, 11], [-2, -33, 16, 14], [15, -27, 11, 9.5]] as const) {
-      b.add(new THREE.ConeGeometry(mr, mh, 8), lam("cuartelMtn", () => ({ color: "#7a8aa8" })), M4(ox + mx, mh / 2 - 0.5, mz));
+    for (const [mx, mz, mr, mh] of [[-30, -98, 16, 11], [-4, -108, 20, 13], [26, -96, 15, 10]] as const) {
+      b.add(new THREE.ConeGeometry(mr, mh, 8), lam("cuartelMtn", () => ({ map: stoneHD("cuartelMtn"), color: "#8a9ab8" })), M4(ox + mx, mh / 2 - 0.5, mz));
       b.add(new THREE.ConeGeometry(mr * 0.34, mh * 0.32, 8), lam("cuartelSnow", () => ({ color: "#ffffff" })), M4(ox + mx, mh * 0.84, mz));
     }
-    houseRow(b, ox - 4, -33, 2, 30);
-    house(b, ox - 16.5, -10, Math.PI / 2, 8, 8, 7.6, 4, 0);
+    // v4: cuartel sin fila de casas, mandan tiendas/montanas
+    house(b, ox - 20, -52, Math.PI / 2, 8, 8, 7.6, 4, 0);
     // tiendas de campana en diagonal
     const tentMat = lam("tentCanvas", () => ({ color: "#8a9a5a" }));
     const tentMat2 = lam("tentCanvas2", () => ({ color: "#7a8a4e" }));
@@ -1175,7 +1217,7 @@ export function buildPueblo(): { root: THREE.Group; dyn: Dyn } {
     // mastil de bandera
     b.add(new THREE.CylinderGeometry(0.07, 0.1, 7.2, 8), lam("flagPole", () => ({ color: "#6e4b33" })), M4(ox + 6.4, 3.6, -9.6));
     b.build(root);
-    addLamps("cuartel", [[-4.6, -6.2], [4.9, -6.6]]);
+    dress(b, ox, "cuartel"); b.build(root); addLamps("cuartel", [[-4.6, -6.2], [4.9, -6.6]]);
   }
 
   // ---------- cielo: estrellas + luna (globales, siguen a la cámara) ----------

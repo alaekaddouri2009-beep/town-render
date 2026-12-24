@@ -25,7 +25,7 @@ type PostToggles = { ink: boolean; lens: boolean; bloom: boolean; grade: boolean
 const toggles = (): PostToggles => ({ ink: true, lens: true, bloom: true, grade: true, ...((getInputProps() as { post?: Partial<PostToggles> }).post ?? {}) });
 
 const makeBloom = () => {
-  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.55, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
+  const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
   const mip = b.mipmapBlurPass;
   const setSize = mip.setSize.bind(mip);
   mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
@@ -105,13 +105,13 @@ class PuebloWorld {
     const ox = SET_X[shot.set];
     const light: Light = shot.light;
     // cámara: push-in suave del 13 % durante el plano + deriva lateral mínima
-    const push = 1 - 0.13 * (u * u * (3 - 2 * u));
+    const push = 1 - 0.20 * (u * u * (3 - 2 * u));
     // reencuadre: cámara un 38 % más cerca de lo escrito en shots.ts (personajes grandes)
     const look = new THREE.Vector3(ox + shot.look[0] * 0.48, shot.look[1] * 1.08 + 0.25, shot.look[2]);
     const camPos = new THREE.Vector3(ox + shot.cam[0] * 0.48, shot.cam[1] * 0.94, shot.cam[2]);
     camPos.lerp(look, 1 - 0.68 * push);
     camPos.x += Math.sin(u * Math.PI) * 0.14;
-    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(look);
+    cam.position.copy(camPos); cam.up.set(0, 1, 0); cam.lookAt(look); cam.rotateZ((idx % 2 ? -1 : 1) * 0.07); // gold roll 4deg
     cam.fov = shot.fov ?? 42; cam.near = 0.2; cam.far = 1600;
     cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
@@ -123,7 +123,7 @@ class PuebloWorld {
       charTint: L!.charTint, charShade: L!.charShade, charGrad: L!.charGrad, bodyGrad: L!.bodyGrad, sideTint: L!.sideTint,
       sky: LOOK[light].sky.c, fog: L!.fog, sunCol: L!.sunCol, sunI: L!.sunI, hemiI: L!.hemiI, skyCol: L!.sky, ground: L!.ground,
     };
-    TONE.uLitCol.value.set(...P.lit); TONE.uShadeCol.value.set(...P.shade); TONE.uShadeLift.value.set(...P.lift);
+    TONE.uLitCol.value.set(...P.lit); TONE.uShadeCol.value.set(...(light === "day" ? [0.24, 0.2, 0.34] as [number,number,number] : P.shade)); // gold plum shade TONE.uShadeLift.value.set(...P.lift);
     TONE.uLambert.value = P.lambert; TONE.uSideK.value = P.sideK; TONE.uTerm.value = P.term;
     TONE.uBounce.value.set(...(light === "night" ? [0.01, 0.01, 0.03] as [number, number, number] : LOOK[light].bounce));
     TONE.uSat.value = light === "night" ? 0.92 : LOOK[light].sat;
@@ -131,8 +131,8 @@ class PuebloWorld {
     CHAR.uGrad.value = P.charGrad; CHAR.uBodyGrad.value = P.bodyGrad; CHAR.uSideTint.value.set(...P.sideTint);
     this.hemi.color.set(P.skyCol); this.hemi.groundColor.set(P.ground); this.hemi.intensity = P.hemiI;
     this.sun.color.set(P.sunCol); this.sun.intensity = P.sunI;
-    const az = THREE.MathUtils.degToRad(light === "day" ? 68 : light === "golden" ? 24 : -38);
-    const el = THREE.MathUtils.degToRad(light === "day" ? 50 : light === "golden" ? 16 : 52);
+    const az = THREE.MathUtils.degToRad(light === "night" ? -38 : LIGHTS[light].az);
+    const el = THREE.MathUtils.degToRad(light === "night" ? 52 : LIGHTS[light].el);
     const fwd = look.clone().sub(camPos).normalize();
     const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
     const sunDir = fwd.clone().multiplyScalar(Math.cos(az)).addScaledVector(right, Math.sin(az))
@@ -150,7 +150,7 @@ class PuebloWorld {
     su.e.value.set(elev[0], elev[1], elev[2], elev[3]);
     this.sky.position.copy(camPos);
     untone(P.fog, this.fog.color);
-    this.fog.near = light === "night" ? 26 : 34; this.fog.far = light === "night" ? 240 : 360;
+    this.fog.near = light === "night" ? 26 : LIGHTS[light].fogNear; this.fog.far = light === "night" ? 240 : LIGHTS[light].fogFar;
     scene.fog = this.fog; scene.background = null;
     for (let i = 0; i < this.clouds.length; i++) {
       const m = this.clouds[i];
@@ -243,7 +243,7 @@ const Inner: React.FC<{ variant: string }> = ({ variant }) => {
   const look = world.update(variant, f, cam, scene);
   noInkFallback(world.root);
   fx.lens.focus = Math.max(0.5, cam.position.distanceTo(look));
-  fx.lens.cInf = 0.55;
+  fx.lens.cInf = 12; // gold MS 10-12px, focus=look/eyes
   const { idx } = shotAt(variant, f);
   const light = VIDEOS[variant].shots[idx].light;
   gradeFor(fx.grade, light === "golden" ? "golden" : "day");
