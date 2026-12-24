@@ -29,20 +29,27 @@ jobs:
       - name: Compilar C++
         run: |
           g++ -O3 -march=native -std=c++17 -fopenmp -Wall \
-            -o render labs-cpp/cartoon-parque-cpp/src/*.cpp labs-cpp/cartoon-parque-cpp/src/scenes/*.cpp -lm
+            -o render labs-cpp/cartoon-parque-cpp/src/*.cpp \
+            labs-cpp/cartoon-parque-cpp/src/scenes/*.cpp -lm
           ls -lh render
 
       - name: Renderizar 14 escenas (540x960, 24 fps)
         run: |
-          mkdir -p frames out
-          time ./render frames 0.5 0
-          ls frames | wc -l
-          ls frames | head -3
-          ls frames | tail -3
+          mkdir -p frames out seq
+          time ./render --scale 0.5 --scene 0 --out frames
+          find frames -name '*.ppm' | wc -l
+          ls frames
 
       - name: Codificar MP4 clean
         run: |
-          ffmpeg -y -v error -framerate 24 -i frames/f_%05d.ppm \
+          i=0
+          for f in frames/escena*/*.ppm; do
+            printf -v n "seq/f_%05d.ppm" "$i"
+            mv "$f" "$n"
+            i=$((i+1))
+          done
+          echo "frames en secuencia: $i"
+          ffmpeg -y -v error -framerate 24 -i seq/f_%05d.ppm \
             -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
             -movflags +faststart out/labs-cpp-clean.mp4
           ffprobe -v error -show_entries format=duration,size \
