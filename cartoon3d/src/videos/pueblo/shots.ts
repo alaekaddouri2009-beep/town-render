@@ -5,7 +5,7 @@ import { Place, FxPlace } from "../bridge/cast";
 import { SET_X, Dyn, setLamp, setSemaforo } from "./sets";
 import { CAST, FX, blobFx, person, shadowOf, Who } from "./cast";
 import { C23V1, C23V2, C23V3 } from "./shots23";
-import { C24V1, C24V2, C24V3, C24V4 } from "./shots24";
+import { C24V1, C24V2, C24V3, C24V4, C24V5, C24V6 } from "./shots24";
 
 export type Light = "day" | "golden" | "night";
 export type Shot = {
@@ -1109,6 +1109,42 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
       "Vinieron perros de la calle, de la plaza y de detrás de los árboles.",
       "Y entre todos, saltando la fuente, apareció su perrito con la correa.",
       "Ahora silbo cada tarde. Pero primero aviso a todo el parque.",
+    ],
+  },
+  c24v5: {
+    shots: C24V5, totalFrames: 1440,
+    lines: [
+      "Si aplaudes en la biblioteca, los libros aplauden contigo, todos a la vez.",
+      "Abren y cierran las tapas, y las páginas salen volando.",
+      "Una vez aplaudí sin querer y desperté trescientos libros que dormían.",
+      "Las estanterías temblaron, las sillas saltaron y la bibliotecaria salió corriendo.",
+      "Yo, Vera, de once años, ya nunca aplaudía allí dentro.",
+      "Ni al terminar un cuento buenísimo. Ni con las manos escondidas.",
+      "Esa tarde, un niño pequeño lloraba junto a la escalera alta.",
+      "Su cuento favorito estaba arriba, en el estante más alto de todos.",
+      "Lo buscamos entre mesas, sillas y lectores que leían muy tranquilos.",
+      "Entonces respiré, miré al niño y aplaudí a propósito, muy fuerte.",
+      "Los libros aplaudieron, saltaron de las estanterías y formaron una escalera viva.",
+      "Subí peldaño a peldaño y bajé el cuento entre páginas volando.",
+      "Ahora aplaudo cada tarde. Pero primero aviso a toda la biblioteca.",
+    ],
+  },
+
+  c24v6: {
+    shots: C24V6, totalFrames: 1320,
+    lines: [
+      "En 1962, tres alumnas empezaron a reírse… y no podían parar.",
+      "Pasó en Kashasha, Tanganyika, hoy Tanzania, sin ningún chiste.",
+      "Una reía, otra lloraba, y la risa saltaba de pupitre en pupitre.",
+      "En semanas, noventa y cinco de ciento cincuenta y nueve alumnas estaban afectadas.",
+      "Los ataques duraban horas… y a veces hasta dieciséis días.",
+      "El dieciocho de marzo cerraron la escuela y las mandaron a casa.",
+      "Pero cerrar no lo paró: la risa viajó con ellas a sus pueblos.",
+      "Al reabrir en mayo, otras cincuenta y siete alumnas cayeron.",
+      "Los médicos buscaron virus y veneno en comida, sangre y líquido espinal.",
+      "No encontraron nada. Se contagiaba mirando y conviviendo.",
+      "Al final, unas mil personas y catorce escuelas cerradas.",
+      "Dieciocho meses después paró solo. ¿Te reirías o saldrías corriendo?",
     ],
   },
 };

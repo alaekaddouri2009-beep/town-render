@@ -448,7 +448,7 @@ const oleada = (set: string, u: number, t: number, n = 7, dir: 1 | -1 = 1) =>
 const convergen = (set: string, u: number, t: number, n = 6) =>
   Array.from({ length: n }, (_, i) => {
     const sgn = i % 2 ? 1 : -1, layer = Math.floor(i / 2) % 3;
-    const s = [1.3, 1.05, 0.82][layer];
+    const s = [1.05, 0.86, 0.68][layer];
     const x = sgn * ([3.05, 3.85, 4.65][layer] - ease(u) * [1.8, 2.1, 2.4][layer]);
     return perro(X(set, x), 0.58 * s + bob(t + i, 0.13, 9), [-2.4, -3.6, -5.0][layer], s, DOGS[i % DOGS.length], (sgn > 0 ? -1 : 1) as 1 | -1, t * 1.7 + i * 0.41);
   });
@@ -574,4 +574,251 @@ export const C24V4: Shot[] = [
       perro(X("plaza", 4.9 - u * 9.2), 0.56 + bob(t + 1, 0.11, 9), -5.3, 0.88, DOGS[4], -1, t * 1.8),
       banco(X("plaza", -3.9), 0.42, -5.1, 0.95)] }),
     dyn: (d) => { d.statue.visible = false; } },
+];
+
+// ================= C24 V5 · BIBLIOTECA «SI APLAUDES, LOS LIBROS APLAUDEN» =================
+// Set nuevo biblioteca, historia nueva, cero símbolos/frases/flechas/nubes:
+// solo libros/páginas/gente físicos en movimiento continuo.
+const LIBCOLS = ["#e2453c", "#3f6fb5", "#2f9a8a", "#f08a2c", "#7b5ac9", "#e86e9a", "#3f9a5a", "#d9a441"];
+// libro abierto aplaudiendo: las tapas se abren/cierran con la fase (6 pasos)
+const libro = (x: number, y: number, z: number, s = 1, col = LIBCOLS[0], phase = 0) => {
+  const pq = Math.round((((phase % 1) + 1) % 1) * 6) % 6;
+  return prop("libro" + col + pq, x, y, z, 1.85 * s, 1.45 * s, (p) => {
+    const k = Math.abs(Math.sin((pq / 6) * Math.PI * 2)); // 0 cerrado, 1 abierto
+    const spread = 62 + k * 205; // semiancho de tapa
+    const topY = 150 + (1 - k) * 95, botY = 520 - (1 - k) * 40;
+    // tapas de color (detrás, un poco más grandes que las páginas)
+    p.poly([[300, topY - 26], [300 - spread - 34, topY + 52], [300 - spread - 34, botY + 30], [300, botY + 58]], col, 17);
+    p.poly([[300, topY - 26], [300 + spread + 34, topY + 52], [300 + spread + 34, botY + 30], [300, botY + 58]], col, 17);
+    // páginas blancas
+    p.poly([[300, topY], [300 - spread, topY + 66], [300 - spread, botY], [300, botY + 30]], "#fff8ea", 13);
+    p.poly([[300, topY], [300 + spread, topY + 66], [300 + spread, botY], [300, botY + 30]], "#fff3d6", 13);
+    p.stroke([[300, topY], [300, botY + 30]], 11, "#c9b48a");
+    // ojos en las páginas + boca abierta de risa
+    const ex = 52 + k * 58;
+    p.ell(300 - ex, 330, 30, 40, "#ffffff", 9); p.ell(300 + ex, 330, 30, 40, "#ffffff", 9);
+    p.dot(300 - ex + 7, 338, 13, "#16171b"); p.dot(300 + ex + 7, 338, 13, "#16171b");
+    p.arc(300, 408, 44, 34, 15, 165, 13, "#b8302a");
+    p.ell(300 - ex - 58, 398, 26, 15, "rgba(232,110,154,.65)", 0);
+    p.ell(300 + ex + 58, 398, 26, 15, "rgba(232,110,154,.65)", 0);
+    // piececitos colgando
+    const sw = Math.sin((pq / 6) * Math.PI * 2) * 26;
+    p.line([[238, botY + 52], [228 + sw, botY + 128]], "#2e3440", 30);
+    p.line([[362, botY + 52], [372 - sw, botY + 128]], "#2e3440", 30);
+    p.ell(222 + sw, botY + 140, 40, 19, "#ffffff", 10);
+    p.ell(378 - sw, botY + 140, 40, 19, "#ffffff", 10);
+  });
+};
+// cuento cerrado grande (el favorito), con cinta marcapáginas
+const cuento = (x: number, y: number, z: number, s = 1, col = "#e2453c") =>
+  prop("cuento" + col, x, y, z, 1.25 * s, 1.6 * s, (p) => {
+    p.poly([[150, 60], [470, 60], [470, 700], [150, 700]], col, 18);
+    p.poly([[150, 60], [205, 60], [205, 700], [150, 700]], "rgba(0,0,0,.22)", 10);
+    p.poly([[440, 90], [495, 90], [495, 675], [440, 675]], "#fff8ea", 11);
+    p.ell(330, 330, 105, 105, "#ffd23f", 13);
+    p.ell(330, 330, 62, 62, "#f08a2c", 0);
+    p.poly([[330, 700], [330, 790], [368, 748], [406, 790], [406, 700]], "#3f6fb5", 11);
+  });
+// página suelta volando (en blanco, con esquina doblada)
+const pagina = (x: number, y: number, z: number, s = 1, phase = 0) => {
+  const pq = Math.round((((phase % 1) + 1) % 1) * 4) % 4;
+  return prop("pagina" + pq, x, y, z, 0.95 * s, 1.25 * s, (p) => {
+    const w = Math.sin((pq / 4) * Math.PI * 2) * 55;
+    p.poly([[140, 90 + w], [330, 40 - w], [470, 130 + w], [430, 650], [180, 700], [120, 420]], "#fffdf4", 14);
+    p.poly([[470, 130 + w], [390, 215], [430, 650]], "rgba(201,180,138,.45)", 9);
+    p.ell(300, 380, 78, 78, "rgba(122,182,232,.5)", 0);
+  });
+};
+// escalera alta de biblioteca (la de verdad, de madera con ruedas)
+const escaleraAlta = (x: number, y: number, z: number, s = 1) =>
+  prop("escaleraAlta", x, y, z, 1.9 * s, 3.6 * s, (p) => {
+    p.line([[190, 60], [120, 1020]], "#8a5f3d", 40);
+    p.line([[430, 60], [510, 1020]], "#8a5f3d", 40);
+    for (let i = 0; i < 7; i++) {
+      const yy = 190 + i * 128, lx = 178 - i * 9, rx = 442 + i * 10;
+      p.line([[lx, yy], [rx, yy]], "#b98d5a", 34);
+    }
+    p.line([[190, 60], [430, 60]], "#6e4b33", 42);
+    p.ell(115, 1065, 46, 46, "#2e3440", 12); p.ell(518, 1065, 46, 46, "#2e3440", 12);
+  });
+// carrito de libros rodando
+const carritoLibros = (x: number, y: number, z: number, s = 1, k = 0) =>
+  prop("carritoLibros" + (k % 2), x, y, z, 2.0 * s, 1.8 * s, (p) => {
+    p.poly([[80, 250], [520, 250], [520, 560], [80, 560]], "#2f7a5a", 16);
+    p.poly([[80, 250], [520, 250], [520, 330], [80, 330]], "#256a4c", 12);
+    LIBCOLS.slice(0, 6).forEach((c, i) => {
+      const bx = 130 + i * 62, bh = 120 + ((i * 37) % 55);
+      p.poly([[bx, 255 - bh], [bx + 48, 255 - bh], [bx + 48, 258], [bx, 258]], c, 10);
+    });
+    p.stroke([[80, 300], [25, 250]], 20, "#2e3440");
+    const rot = (k % 2) * 30;
+    for (const cx of [150, 450]) {
+      p.ell(cx, 640, 52, 52, "#2e3440", 11);
+      p.stroke([[cx - 40 + rot, 610], [cx + 40 - rot, 670]], 11, "#c9ccd2");
+      p.stroke([[cx - 40 + rot, 670], [cx + 40 - rot, 610]], 11, "#c9ccd2");
+    }
+  });
+// oleada de libros volando en capas
+const librosOleada = (set: string, u: number, t: number, n = 7, dir: 1 | -1 = 1) =>
+  Array.from({ length: n }, (_, i) => {
+    const layer = i % 3;
+    const raw = (((u * (0.8 + layer * 0.15) + i * 0.19) % 1) + 1) % 1;
+    const x = dir > 0 ? -4.6 + raw * 9.2 : 4.6 - raw * 9.2;
+    const s = [1.0, 0.82, 0.65][layer];
+    return libro(X(set, x), [1.75, 2.45, 3.15][layer] + bob(t + i * 0.8, 0.16, 7), [-2.5, -3.8, -5.2][layer],
+      s, LIBCOLS[i % LIBCOLS.length], t * 1.9 + i * 0.43);
+  });
+// libros convergiendo hacia el centro
+const librosConvergen = (set: string, u: number, t: number, n = 6) =>
+  Array.from({ length: n }, (_, i) => {
+    const sgn = i % 2 ? 1 : -1, layer = Math.floor(i / 2) % 3;
+    const s = [1.05, 0.86, 0.68][layer];
+    const x = sgn * ([2.35, 3.05, 3.75][layer] - ease(u) * [1.15, 1.45, 1.75][layer]);
+    return libro(X(set, x), [1.8, 2.6, 3.4][layer] + bob(t + i, 0.15, 7), [-2.6, -4.0, -5.4][layer],
+      s, LIBCOLS[i % LIBCOLS.length], t * 1.9 + i * 0.47);
+  });
+const paginasVolando = (set: string, u: number, t: number, n = 5) =>
+  Array.from({ length: n }, (_, i) => {
+    const raw = (((u * 0.9 + i * 0.23) % 1) + 1) % 1;
+    return pagina(X(set, -4.4 + raw * 8.8), 2.2 + (i % 3) * 0.85 + Math.sin(t * 3 + i * 2) * 0.3,
+      -3.0 - (i % 3) * 1.1, 0.85 - (i % 3) * 0.14, t * 1.4 + i * 0.31);
+  });
+// lectores sentados en mesas del fondo, balanceándose
+const lectores = (t: number, expr: "shock" | "laugh" | "grin" = "shock") => [
+  P(C.mara, X("biblioteca", -3.6), 0.3 + bob(t, 0.05, 7), -5.6, { expr, mode: "sit", scaleK: 0.95 }),
+  P(C.ivan, X("biblioteca", 3.7), 0.3 + bob(t + 1, 0.05, 7), -5.7, { expr, mode: "sit", facing: -1, scaleK: 0.95 }),
+  P(C.hermana, X("biblioteca", -1.9), 0.3 + bob(t + 2, 0.05, 7), -6.3, { expr, mode: "sit", scaleK: 0.88 }),
+  P(C.dani, X("biblioteca", 2.0), 0.3 + bob(t + 3, 0.05, 7), -6.4, { expr, mode: "sit", facing: -1, scaleK: 0.88 }),
+];
+
+export const C24V5: Shot[] = [
+  // 1 hook: Vera grande aplaude, libros ya aplaudiendo con ella en capas
+  { set: "biblioteca", light: "day", cam: [0, 2.5, 6.8], look: [0, 1.55, -3.9], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -1.05), bob(t, 0.08, 8), -2.45, { expr: "laugh", scaleK: 1.3, wave: Math.sin(t * 11) * 0.95 }),
+      ...lectores(t, "shock")],
+    fx: [libro(X("biblioteca", 2.05), 2.35 + bob(t, 0.13, 7), -2.5, 1.02, LIBCOLS[0], t * 2.0),
+      libro(X("biblioteca", -2.85), 2.8 + bob(t + 1, 0.12, 7), -3.2, 0.88, LIBCOLS[1], t * 2.0 + 0.5),
+      ...librosConvergen("biblioteca", u, t, 6), ...paginasVolando("biblioteca", u, t, 3)] }) },
+  // 2 tapas abren/cierran, páginas volando entre mesas
+  { set: "biblioteca", light: "day", cam: [0.2, 2.7, 7.9], look: [0.1, 1.6, -4.3], build: (u, t) => ({
+    places: [P(C.profe, X("biblioteca", -3.5 + u * 2.4), bob(t, 0.08, 8), -3.5, { expr: "shock", mode: "stroll", phase: (t * 1.1) % 1, facing: 1, scaleK: 1.12, wave: Math.sin(t * 9) * 0.8 }),
+      P(C.lucia, X("biblioteca", 3.6), bob(t + 1, 0.07, 8), -4.4, { expr: "laugh", facing: -1, scaleK: 1.05 }),
+      ...lectores(t, "shock")],
+    fx: [...librosOleada("biblioteca", u, t, 7, 1), ...paginasVolando("biblioteca", u, t, 6)] }) },
+  // 3 desperté trescientos libros: oleadas en los dos sentidos, gente apartándose
+  { set: "biblioteca", light: "day", cam: [0, 2.8, 8.6], look: [0, 1.6, -4.6], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -0.5), bob(t, 0.09, 9), -2.9, { expr: "shock", scaleK: 1.2, wave: Math.sin(t * 11) * 0.9 }),
+      ...apartan("biblioteca", u, t), ...lectores(t, "shock")],
+    fx: [...librosOleada("biblioteca", u, t, 8, 1), ...librosOleada("biblioteca", u + 0.45, t + 2, 5, -1),
+      ...paginasVolando("biblioteca", u, t, 5)] }) },
+  // 4 estanterías temblaron, sillas saltaron, bibliotecaria corriendo
+  { set: "biblioteca", light: "day", cam: [0, 2.6, 7.8], look: [0, 1.5, -4.2], build: (u, t) => ({
+    places: [P(C.profe, X("biblioteca", -4.3 + u * 8.2), bob(t, 0.11, 10), -2.8, { expr: "nervous", mode: "stroll", phase: (t * 1.35) % 1, facing: 1, scaleK: 1.2 }),
+      P(C.lucia, X("biblioteca", -3.6), bob(t + 1, 0.08, 8), -4.3, { expr: "shock", scaleK: 1.08 }), ...lectores(t, "shock")],
+    fx: [silla(X("biblioteca", -2.2), 1.25 + bounce(t, 0.4), -3.6, 1.0),
+      silla(X("biblioteca", 0.6), 1.25 + bounce(t, 1.8), -4.1, 0.95),
+      silla(X("biblioteca", 3.1), 1.25 + bounce(t, 3.0), -3.7, 1.0),
+      ...librosOleada("biblioteca", u, t, 5, -1), ...paginasVolando("biblioteca", u, t, 4)] }) },
+  // 5 Vera ya nunca aplaudía: cruza con las manos quietas, libros la siguen bajito
+  { set: "biblioteca", light: "day", cam: [0, 2.5, 7.0], look: [0, 1.5, -3.9], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -3.0 + u * 5.4), bob(t, 0.06, 7), -2.6, { expr: "nervous", mode: "stroll", phase: (t * 0.9) % 1, facing: 1, scaleK: 1.26, headTilt: 12 }),
+      ...lectores(t, "grin")],
+    fx: [libro(X("biblioteca", -1.7 + u * 5.4), 1.95 + bob(t, 0.1, 6), -2.4, 1.05, LIBCOLS[1], t * 0.9),
+      libro(X("biblioteca", -4.3 + u * 5.4), 2.5 + bob(t + 1, 0.1, 6), -3.6, 0.9, LIBCOLS[4], t * 0.9 + 0.4),
+      libro(X("biblioteca", 3.9), 2.2 + bob(t + 2, 0.08, 5), -4.8, 0.85, LIBCOLS[2], t * 0.8),
+      ...paginasVolando("biblioteca", u, t, 2)] }) },
+  // 6 ni al terminar un cuento: Vera lee sentada, manos escondidas, libros aplauden bajito
+  { set: "biblioteca", light: "day", cam: [0.2, 2.5, 6.9], look: [0.1, 1.55, -3.9], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -0.9), 0.32 + bob(t, 0.04, 6), -2.7, { expr: "grin", mode: "sit", scaleK: 1.28, overlay: "libro" }),
+      P(C.mara, X("biblioteca", 2.9), bob(t + 1, 0.07, 8), -4.2, { expr: "laugh", facing: -1, wave: Math.sin(t * 8) * 0.7 }),
+      ...lectores(t, "grin")],
+    fx: [libro(X("biblioteca", 1.35), 2.0 + bob(t, 0.1, 6), -2.6, 1.15, LIBCOLS[0], t * 1.1),
+      libro(X("biblioteca", -3.2), 2.4 + bob(t + 1, 0.1, 6), -3.8, 0.95, LIBCOLS[3], t * 1.1 + 0.5),
+      libro(X("biblioteca", 3.9), 3.1 + bob(t + 2, 0.09, 6), -5.0, 0.85, LIBCOLS[5], t * 1.0),
+      silla(X("biblioteca", -0.9), 1.2, -3.0, 1.05), ...paginasVolando("biblioteca", u, t, 3)] }) },
+  // 7 niño llorando junto a la escalera alta, Vera llega corriendo
+  { set: "biblioteca", light: "day", cam: [0, 2.5, 7.0], look: [0.1, 1.55, -4.0], build: (u, t) => ({
+    places: [P(C.hermanaPeq, X("biblioteca", -1.3), bob(t, 0.05, 6), -2.65, { expr: "pained", scaleK: 1.34, tilt: Math.sin(t * 6) * 3 }),
+      P(C.lucia, X("biblioteca", -3.7 + u * 1.5), bob(t, 0.1, 9), -3.5, { expr: "shock", mode: "stroll", phase: (t * 1.2) % 1, facing: 1, scaleK: 1.16 }),
+      ...lectores(t, "shock")],
+    fx: [escaleraAlta(X("biblioteca", 1.95), 2.15, -4.6, 1.12),
+      FX.lagrimas(X("biblioteca", -1.3), 1.95, -2.45, 0.68, Math.floor(t * 2.4) % 2),
+      libro(X("biblioteca", -4.6 + u * 9.0), 2.6 + bob(t, 0.12, 7), -5.3, 0.9, LIBCOLS[6], t * 1.6),
+      ...paginasVolando("biblioteca", u, t, 2)] }) },
+  // 8 su cuento arriba en el estante más alto: niño señala, Vera mira arriba
+  { set: "biblioteca", light: "day", cam: [0.2, 2.9, 7.6], look: [0.2, 1.9, -4.2], build: (u, t) => ({
+    places: [P(C.hermanaPeq, X("biblioteca", -2.5), bob(t, 0.08, 8), -3.0, { expr: "pained", facing: 1, scaleK: 1.24, wave: 0.95 }),
+      P(C.lucia, X("biblioteca", -0.7), bob(t + 1, 0.06, 7), -3.3, { expr: "shock", facing: 1, scaleK: 1.18, headTilt: -18 }),
+      ...lectores(t, "shock")],
+    fx: [escaleraAlta(X("biblioteca", 1.6), 2.1, -4.9, 1.05),
+      cuento(X("biblioteca", 2.55), 4.35 + bob(t, 0.05, 5), -5.6, 1.05),
+      libro(X("biblioteca", -4.0 + u * 7.6), 2.3 + bob(t, 0.11, 7), -4.4, 0.9, LIBCOLS[2], t * 1.5),
+      libro(X("biblioteca", 4.4 - u * 7.8), 3.2 + bob(t + 1, 0.1, 7), -5.8, 0.8, LIBCOLS[7], t * 1.4)] }) },
+  // 9 búsqueda entre mesas y lectores, carrito de libros cruzando
+  { set: "biblioteca", light: "day", cam: [0, 2.7, 8.4], look: [0, 1.5, -4.4], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -4.3 + u * 8.0), bob(t, 0.11, 10), -3.0, { expr: "nervous", mode: "stroll", phase: (t * 1.3) % 1, facing: 1, scaleK: 1.18 }),
+      P(C.hermanaPeq, X("biblioteca", 4.4 - u * 7.6), bob(t + 1, 0.1, 10), -3.9, { expr: "nervous", mode: "stroll", phase: (t * 1.3 + 0.4) % 1, facing: -1, scaleK: 1.18 }),
+      ...lectores(t, "shock")],
+    fx: [carritoLibros(X("biblioteca", 4.6 - u * 8.8), 1.05 + bob(t, 0.05, 9), -4.7, 1.0, Math.floor(t * 6)),
+      ...librosOleada("biblioteca", u, t, 5, 1), ...paginasVolando("biblioteca", u, t, 4)] }) },
+  // 10 respira y aplaude a propósito: los libros arrancan hacia ella
+  { set: "biblioteca", light: "day", cam: [0, 2.5, 6.8], look: [0, 1.6, -3.9], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -0.75), bob(t, 0.07, 8) + ease(step(u, 0.35, 0.3)) * 0.14, -2.45, { expr: "laugh", scaleK: 1.32, wave: Math.sin(t * 12) * 0.95 }),
+      P(C.hermanaPeq, X("biblioteca", 1.6), bob(t + 1, 0.07, 8), -3.1, { expr: "shock", facing: -1, scaleK: 1.2 }),
+      ...lectores(t, "shock")],
+    fx: [...librosConvergen("biblioteca", ease(step(u, 0.3, 0.65)), t, 6),
+      ...paginasVolando("biblioteca", u, t, 3)] }) },
+  // 11 los libros forman una escalera viva hacia el estante alto
+  { set: "biblioteca", light: "day", cam: [0, 2.8, 8.2], look: [0.2, 1.8, -4.4], build: (u, t) => {
+    const k = ease(step(u, 0.08, 0.7));
+    return { places: [P(C.lucia, X("biblioteca", -3.4), bob(t, 0.09, 9), -3.1, { expr: "laugh", facing: 1, scaleK: 1.18, wave: Math.sin(t * 10) * 0.85 }),
+      P(C.hermanaPeq, X("biblioteca", -4.3), bob(t + 1, 0.08, 8), -4.2, { expr: "shock", facing: 1, scaleK: 1.14 }),
+      ...lectores(t, "laugh")],
+      fx: [...Array.from({ length: 7 }, (_, i) => {
+        const fx0 = -4.6 + i * 0.35, fy0 = 3.6 - (i % 3) * 0.5;
+        const fx1 = -2.2 + i * 0.72, fy1 = 1.15 + i * 0.52;
+        return libro(X("biblioteca", fx0 + (fx1 - fx0) * k), fy0 + (fy1 - fy0) * k + bob(t + i, 0.07, 7),
+          -3.5 - (i % 2) * 0.5, 1.02, LIBCOLS[i % LIBCOLS.length], t * 2.0 + i * 0.4);
+      }),
+      cuento(X("biblioteca", 2.65), 4.4 + bob(t, 0.05, 5), -5.4, 1.05),
+      ...paginasVolando("biblioteca", u, t, 5)] }; } },
+  // 12 Vera sube la escalera de libros y baja el cuento entre páginas
+  { set: "biblioteca", light: "day", cam: [0.1, 2.8, 8.0], look: [0.2, 1.9, -4.3], build: (u, t) => {
+    const up = ease(step(u, 0.05, 0.55)), dn = ease(step(u, 0.68, 0.3));
+    const vx = -2.4 + up * 4.9 - dn * 2.2, vy = up * 2.75 - dn * 2.35 + bob(t, 0.07, 9);
+    return { places: [P(C.lucia, X("biblioteca", vx), vy, -3.15, { expr: u > 0.6 ? "laugh" : "nervous", facing: dn > 0.4 ? -1 : 1, scaleK: 1.22, wave: u > 0.62 ? 0.9 : undefined }),
+      P(C.hermanaPeq, X("biblioteca", -3.9), bob(t + 1, 0.09, 9), -3.7, { expr: u > 0.75 ? "laugh" : "shock", facing: 1, scaleK: 1.18, wave: Math.sin(t * 9) * 0.8 }),
+      ...lectores(t, "laugh")],
+      fx: [...Array.from({ length: 7 }, (_, i) =>
+        libro(X("biblioteca", -2.2 + i * 0.72), 1.15 + i * 0.52 + bob(t + i, 0.07, 7), -3.6 - (i % 2) * 0.5,
+          1.02, LIBCOLS[i % LIBCOLS.length], t * 2.0 + i * 0.4)),
+      cuento(X("biblioteca", u > 0.6 ? vx + 0.95 : 2.65), u > 0.6 ? vy + 1.55 : 4.4 + bob(t, 0.05, 5), -3.3, 0.95),
+      ...paginasVolando("biblioteca", u, t, 6)] }; } },
+  // 13 botón: aplaudo cada tarde, pero primero aviso a toda la biblioteca
+  { set: "biblioteca", light: "golden", cam: [0, 2.5, 7.0], look: [0, 1.6, -4.0], build: (u, t) => ({
+    places: [P(C.lucia, X("biblioteca", -0.95), bob(t, 0.09, 9), -2.55, { expr: "laugh", scaleK: 1.28, wave: Math.sin(t * 11) * 0.95 }),
+      P(C.hermanaPeq, X("biblioteca", 1.75), bob(t + 1, 0.08, 9), -3.0, { expr: "laugh", facing: -1, scaleK: 1.2, wave: Math.sin(t * 11 + 2) * 0.85 }),
+      P(C.profe, X("biblioteca", 3.7), bob(t + 2, 0.06, 8), -4.5, { expr: "laugh", facing: -1, wave: Math.sin(t * 9) * 0.7 }),
+      ...lectores(t, "laugh")],
+    fx: [cuento(X("biblioteca", 2.85), 1.5 + bob(t + 1, 0.08, 9), -2.8, 0.8),
+      ...librosConvergen("biblioteca", 0.55 + Math.sin(t * 1.6) * 0.18, t, 6),
+      ...paginasVolando("biblioteca", u, t, 5)] }) },
+];
+
+// ================= C24 V6 · TANGANYIKA 1962 (historia real) =================
+const laughCrowd=(set:string,t:number,n=7,z=-5.8,dir=1)=>{const who=[C.hermana,C.mara,C.lucia,C.hermanaPeq,C.vecina,C.dani,C.ivan];return Array.from({length:n},(_,i)=>{const x=-5.2+(((t*(0.5+(i%3)*0.2)*dir+i*1.9)%10.4)+10.4)%10.4;return P(who[i%who.length],X(set,x),bob(t+i*0.7,0.14,9),z-(i%3)*0.85,{expr:i%4===3?"pained":"laugh",mode:"stroll",phase:(t*1.1+i*0.29)%1,facing:(dir>0?1:-1) as 1|-1,scaleK:0.9+(i%3)*0.08,wave:Math.sin(t*10+i)*0.85,tilt:Math.sin(t*7+i)*5});});};
+const desks=(set:string,t:number)=>[-3.4,-1.2,1.2,3.4].map((x,i)=>mesa(X(set,x),0.72+bob(t+i,0.05,8),-4.2-(i%2)*1.1,0.9));
+export const C24V6:Shot[]=[
+{set:"clase",light:"day",cam:[0,2.5,6.7],look:[0,1.55,-3.9],build:(u,t)=>({places:[P(C.lucia,X("clase",-1.5),bob(t,0.16,10),-2.4,{expr:"laugh",scaleK:1.34,wave:Math.sin(t*12)*0.95,tilt:Math.sin(t*8)*6}),P(C.mara,X("clase",0.2),bob(t+1,0.16,10),-2.8,{expr:"laugh",scaleK:1.28,wave:Math.sin(t*12+2)*0.95}),P(C.hermana,X("clase",1.8),bob(t+2,0.15,10),-3.2,{expr:"pained",scaleK:1.2,facing:-1}),...laughCrowd("clase",t,6,-6.0)],fx:desks("clase",t)})},
+{set:"clase",light:"day",cam:[0.3,2.7,7.6],look:[0.1,1.5,-4.2],build:(u,t)=>({places:[P(C.profe,X("clase",-3.6+u*2),0,-3.4,{expr:"shock",mode:"stroll",phase:(t*1.1)%1,facing:1,scaleK:1.15,wave:Math.sin(t*9)*0.8}),...laughCrowd("clase",t+2,8,-4.8,-1)],fx:desks("clase",t)})},
+{set:"clase",light:"day",cam:[0,2.6,7.2],look:[0,1.5,-4],build:(u,t)=>({places:[P(C.lucia,X("clase",-3+u*6),bob(t,0.18,11),-2.5,{expr:"laugh",mode:"stroll",phase:(t*1.4)%1,facing:1,scaleK:1.3,wave:0.95}),...laughCrowd("clase",t+4,9,-5.2)],fx:desks("clase",t)})},
+{set:"clase",light:"golden",cam:[0,3,9],look:[0,1.4,-5],build:(u,t)=>({places:[...laughCrowd("clase",t,10,-3.8),...laughCrowd("clase",t+5,8,-6.8,-1),P(C.profe,X("clase",3.8),0,-6.2,{expr:"shock",facing:-1,scaleK:1.05})],fx:desks("clase",t)})},
+{set:"clase",light:"night",cam:[0,2.6,7.4],look:[0,1.5,-4.1],build:(u,t)=>({places:[P(C.mara,X("clase",-1.2),bob(t,0.2,11),-2.5,{expr:"laugh",scaleK:1.32,wave:Math.sin(t*12)*0.95,tilt:Math.sin(t*9)*7}),P(C.hermana,X("clase",1.5),bob(t+1,0.12,8),-3.1,{expr:"pained",scaleK:1.22,facing:-1}),...laughCrowd("clase",t+7,7,-6.2,-1)],fx:desks("clase",t)})},
+{set:"calle",light:"day",cam:[0,2.6,7.6],look:[0,1.5,-4],build:(u,t)=>({places:[P(C.profe,X("calle",-3.8+u*3),0,-3.2,{expr:"stern",mode:"stroll",phase:(t)%1,facing:1,scaleK:1.18,wave:0.9}),...laughCrowd("calle",t,9,-5.4)],fx:[mochilaRun(X("calle",-2+u*6),0.95,-2.5,1,"#e2453c",t),mochilaRun(X("calle",3-u*6),0.9,-3.6,0.9,"#3f6fb5",t+0.4)]})},
+{set:"calle",light:"golden",cam:[0,2.8,8.6],look:[0,1.45,-4.5],build:(u,t)=>({places:[...laughCrowd("calle",t,10,-3.6),...laughCrowd("calle",t+4,8,-6.6,-1)],fx:[mochilaRun(X("calle",-4.5+u*9),0.95,-2.4,1.05,"#2f9a8a",t),mochilaRun(X("calle",4.5-u*9),0.9,-4.8,0.9,"#f08a2c",t+0.5)]})},
+{set:"clase",light:"day",cam:[0,2.7,8],look:[0,1.5,-4.3],build:(u,t)=>({places:[P(C.lucia,X("clase",-2.8+u*5.6),bob(t,0.18,11),-2.5,{expr:"laugh",mode:"stroll",phase:(t*1.4)%1,facing:1,scaleK:1.3,wave:0.95}),...laughCrowd("clase",t+9,10,-5.4,-1)],fx:desks("clase",t)})},
+{set:"casa",light:"day",cam:[0,2.6,7.4],look:[0,1.5,-4],build:(u,t)=>({places:[P(C.profesor,X("casa",-2.6),0,-3,{expr:"shock",scaleK:1.2,wave:Math.sin(t*8)*0.8}),P(C.profe,X("casa",2.6),0,-3.4,{expr:"nervous",facing:-1,scaleK:1.15}),...laughCrowd("casa",t,7,-6)],fx:[mesa(X("casa",0),0.85,-3.2,1.15),silla(X("casa",-1.6),1,-4.4,0.9),silla(X("casa",1.6),1,-4.4,0.9)]})},
+{set:"plaza",light:"day",cam:[0,2.7,8.2],look:[0,1.5,-4.4],build:(u,t)=>({places:[P(C.lucia,X("plaza",-1.4),bob(t,0.18,11),-2.4,{expr:"laugh",scaleK:1.34,wave:0.95}),P(C.vecina,X("plaza",1.7),bob(t+1,0.1,8),-3,{expr:"shock",facing:-1,scaleK:1.2}),...laughCrowd("plaza",t,9,-5.8,-1)],fx:[banco(X("plaza",3.6),0.42,-4.8,0.95)]})},
+{set:"plaza",light:"golden",cam:[0,3.1,9.4],look:[0,1.4,-5.2],build:(u,t)=>({places:[...laughCrowd("plaza",t,11,-3.4),...laughCrowd("plaza",t+6,9,-6.8,-1)],fx:[banco(X("plaza",-3.8),0.42,-5.4,0.95),banco(X("plaza",3.8),0.42,-5.4,0.95)]})},
+{set:"plaza",light:"day",cam:[0,2.5,6.8],look:[0,1.55,-3.9],build:(u,t)=>({places:[P(C.lucia,X("plaza",-0.9),bob(t,0.08,7),-2.4,{expr:u>0.65?"shock":"laugh",scaleK:1.34,wave:Math.sin(t*10)*0.9}),P(C.mara,X("plaza",1.5),bob(t+1,0.08,7),-3,{expr:"grin",facing:-1,scaleK:1.24}),...laughCrowd("plaza",t+11,7,-6.2)],fx:[banco(X("plaza",-3.7),0.42,-4.8,0.95)]})},
 ];
