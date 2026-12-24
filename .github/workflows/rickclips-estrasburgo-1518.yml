@@ -5,6 +5,8 @@ name: RickClips Estrasburgo 1518 (aislado)
 # (C++ con clang++ y libc++ + FFmpeg), ejecuta la skill
 # rickclips-style-cpp con la historia real y absurda de la peste del
 # baile de Estrasburgo (1518) y sube el MP4 como artefacto.
+# Se usa el render rascunho de la skill: el final a maxima calidad
+# supero el limite de 30 minutos del runner en la corrida 5.
 
 on:
   workflow_dispatch:
@@ -20,7 +22,7 @@ jobs:
   render:
     name: Compilar y renderizar Estrasburgo 1518
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     env:
       NUCLEOS: "4"
     steps:
@@ -31,8 +33,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/shims"
           printf '#!/bin/sh\nexec clang++ -stdlib=libc++ "$@"\n' > "$RUNNER_TEMP/shims/g++"
           cp "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/c++"
-          cp "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/clang++-libc"
-          chmod +x "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/c++" "$RUNNER_TEMP/shims/clang++-libc"
+          chmod +x "$RUNNER_TEMP/shims/g++" "$RUNNER_TEMP/shims/c++"
           echo "$RUNNER_TEMP/shims" >> "$GITHUB_PATH"
           clang++ --version
           ffmpeg -version | head -1
@@ -74,9 +75,9 @@ jobs:
         working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
         run: ./historia.sh som estrasburgo-1518
 
-      - name: Render final MP4
+      - name: Render MP4 (rascunho de la skill)
         working-directory: ${{ runner.temp }}/RickClips-Style/skills/rickclips-style-cpp
-        run: ./historia.sh final estrasburgo-1518
+        run: ./historia.sh rascunho estrasburgo-1518
 
       - name: Localizar y verificar el MP4
         run: |
