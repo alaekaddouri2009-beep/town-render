@@ -1,0 +1,226 @@
+# INSTALAR EN: alaekaddouri2009-beep/town-render/.github/workflows/render-cartoon-2026-12-25.yml
+# (el conector GitHub de Muse da 403 en .github/workflows: a la GitHub App le
+# falta el permiso de repositorio "Workflows: Read and write"; hay que crear el
+# archivo desde la web de GitHub con la cuenta propietaria o conceder ese permiso.)
+#
+# Renderiza los 3 cartoon del 25 dic 2026 (clean, SIN voz/subs; el montaje con
+# voz clon + subs prime + musica se hace en local con montar_cartoon_25.py):
+#   c25v1 CartoonC25V1  960 frames (32 s)  emu
+#   c25v2 CartoonC25V2 1080 frames (36 s)  ballena Oregon
+#   c25v3 CartoonC25V3  900 frames (30 s)  Wojtek
+# 1080x1920 30fps, chunks en paralelo (12/video por defecto = 36 jobs de
+# 75-90 frames). Assemble une cada video con ffmpeg concat sin recodificar,
+# verifica duracion, sube artefactos cartoon-c25v{1,2,3}-clean y commitea los
+# mp4 a la rama renders-c25-20261225 (descarga raw).
+#
+# OJO: al crear este archivo en main se dispara solo (push paths = el propio
+# workflow) en modo full. El codigo cartoon3d/** v4 + fix melaza debe estar ya
+# en main antes de crearlo.
+#
+# Leccion 24 dic (render-cartoon3d fallo 20/20 chunks): Root.tsx importaba
+# ./videos/melaza/Melaza y ese archivo nunca se pusheo -> module-not-found en
+# el bundle de TODOS los chunks. Por eso hay job preflight: bundlea una vez y
+# si falta un import falla 1 job en ~2 min, no 36.
+name: render-cartoon-2026-12-25
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/render-cartoon-2026-12-25.yml']
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "full = completo | test = 90 frames draft por video"
+        type: choice
+        options: [full, test]
+        default: full
+      chunks:
+        description: "Chunks en paralelo POR VIDEO (full)"
+        default: "12"
+permissions:
+  contents: write
+concurrency:
+  group: render-cartoon-2026-12-25
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      mode: ${{ steps.m.outputs.mode }}
+      chunks: ${{ steps.m.outputs.chunks }}
+    steps:
+      - id: m
+        env:
+          MODE: ${{ inputs.mode || 'full' }}
+          CHUNKS: ${{ inputs.chunks || '12' }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          VIDEOS = {"c25v1": ("CartoonC25V1", 960), "c25v2": ("CartoonC25V2", 1080), "c25v3": ("CartoonC25V3", 900)}
+          mode = os.environ["MODE"]
+          n = max(1, min(20, int(os.environ["CHUNKS"])))
+          jobs = []
+          for v, (comp, total) in VIDEOS.items():
+              if mode == "test":
+                  jobs.append(dict(video=v, comp=comp, name=f"{v}-test", start=0, end=89, scale="0.25"))
+              else:
+                  size = -(-total // n)
+                  for i in range(n):
+                      if i * size < total:
+                          jobs.append(dict(video=v, comp=comp, name=f"{v}-chunk-{i:02d}",
+                                           start=i * size, end=min(total, (i + 1) * size) - 1, scale="1"))
+          print("matrix=" + json.dumps(jobs))
+          print("mode=" + mode)
+          print("chunks=" + str(1 if mode == "test" else n))
+          PY
+  preflight:
+    # Bundle una sola vez: caza imports ausentes (causa del 20/20 del 24 dic)
+    # antes de lanzar los 36 chunks. No necesita Chrome.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Bundle Remotion (falla aqui si falta algun import)
+        working-directory: cartoon3d
+        run: npx remotion bundle src/index.ts --out-dir /tmp/preflight-bundle
+  render:
+    needs: [prepare, preflight]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: cartoon3d/package-lock.json
+      - name: Deps sistema Chrome headless
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
+            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
+            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - name: Cache Chrome Remotion
+        uses: actions/cache@v4
+        with:
+          path: cartoon3d/node_modules/.remotion
+          key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: cartoon3d
+      - name: Render ${{ matrix.job.comp }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+        working-directory: cartoon3d
+        env:
+          REMOTION_GL: swangle
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          npx remotion render src/index.ts ${{ matrix.job.comp }} "out/${{ matrix.job.name }}.mp4" \
+            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
+            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
+            --timeout=180000 --codec=h264
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee "out/${{ matrix.job.name }}.timing.txt"
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cartoon-${{ matrix.job.name }}
+          path: cartoon3d/out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      MODE: ${{ needs.prepare.outputs.mode }}
+      CHUNKS: ${{ needs.prepare.outputs.chunks }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cartoon-c25v*
+          path: parts
+          merge-multiple: true
+      - name: Unir chunks por video (concat sin recodificar) + verificar
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          ls parts
+          mkdir -p renders
+          declare -A TOTAL=( [c25v1]=960 [c25v2]=1080 [c25v3]=900 )
+          for v in c25v1 c25v2 c25v3; do
+            if [ "$MODE" = "test" ]; then
+              ls parts/${v}-test.mp4 > /dev/null
+              cp "parts/${v}-test.mp4" "renders/cartoon-${v}-test.mp4"
+            else
+              count=$(ls parts/${v}-chunk-*.mp4 | wc -l)
+              echo "$v chunks=$count esperado=$CHUNKS"
+              [ "$count" -eq "$CHUNKS" ] || { echo "FALTAN CHUNKS de $v: no se monta clean parcial"; exit 1; }
+              for f in $(ls parts/${v}-chunk-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list-${v}.txt
+              cat list-${v}.txt
+              ffmpeg -y -f concat -safe 0 -i list-${v}.txt -c copy renders/cartoon-${v}-clean.mp4
+              dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 renders/cartoon-${v}-clean.mp4)
+              esperado=$(python3 -c "print(${TOTAL[$v]}/30)")
+              echo "$v duracion=${dur}s esperado=${esperado}s"
+              python3 -c "import sys; sys.exit(0 if abs(float('$dur') - $esperado) < 0.2 else 1)" \
+                || { echo "DURACION MAL en $v"; exit 1; }
+            fi
+            ffprobe -v error -show_entries format=duration,size \
+              -show_entries stream=width,height,r_frame_rate,codec_name,sample_aspect_ratio \
+              -of default=noprint_wrappers=1 renders/cartoon-${v}-*.mp4
+          done
+          ls -la renders
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'full'
+        with:
+          name: cartoon-c25-clean
+          path: renders
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'full'
+        with:
+          name: cartoon-c25v1-clean
+          path: renders/cartoon-c25v1-clean.mp4
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'full'
+        with:
+          name: cartoon-c25v2-clean
+          path: renders/cartoon-c25v2-clean.mp4
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'full'
+        with:
+          name: cartoon-c25v3-clean
+          path: renders/cartoon-c25v3-clean.mp4
+          if-no-files-found: error
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: env.MODE == 'test'
+        with:
+          name: cartoon-c25-test
+          path: renders
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit mp4 a rama renders-c25-20261225
+        if: env.MODE == 'full'
+        run: |
+          git config user.name "town-render-bot"
+          git config user.email "bot@town-render.local"
+          git checkout --orphan renders-c25-20261225
+          git rm -rf --cached . >/dev/null 2>&1 || true
+          git add renders/cartoon-c25v1-clean.mp4 renders/cartoon-c25v2-clean.mp4 renders/cartoon-c25v3-clean.mp4
+          git commit -m "Cartoon 25 dic 2026 clean renders (sin voz/subs)"
+          git push -f origin renders-c25-20261225
