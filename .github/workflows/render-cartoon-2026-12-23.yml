@@ -1,57 +1,38 @@
-# Copiar a alaekaddouri2009-beep/town-render/.github/workflows/render-cartoon-2026-12-23.yml
-# y el proyecto actualizado a town-render/cartoon3d/ (sin node_modules ni out/).
-# Renderiza los 3 cartoon del 23 dic 2026 (CartoonC23V1/V2/V3, 1860 frames c/u,
-# 1080x1920 30fps, SIN voz/subs: clean), cada uno en 20 chunks paralelos.
-# Assemble une con ffmpeg y commitea los mp4 a la rama renders-c23-20261223
-# (descarga raw) + artefactos cartoon-c23v{1,2,3}-clean.
-name: render-cartoon-2026-12-23
+name: render-noche-2026-12-24
 on:
   push:
     branches: [main]
     paths: ['.github/workflows/render-cartoon-2026-12-23.yml']
   workflow_dispatch:
-    inputs:
-      mode:
-        description: "test = 90 frames draft por vídeo | full = completo"
-        type: choice
-        options: [full, test]
-        default: full
 permissions:
   contents: write
 jobs:
-  prepare:
+  cartoon-prepare:
     runs-on: ubuntu-24.04
     outputs:
       matrix: ${{ steps.m.outputs.matrix }}
     steps:
       - id: m
-        env:
-          MODE: ${{ inputs.mode || 'full' }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
-          VIDEOS = {"c23v1": ("CartoonC23V1", 1860), "c23v2": ("CartoonC23V2", 1860), "c23v3": ("CartoonC23V3", 1860)}
-          jobs = []
-          for v, (comp, total) in VIDEOS.items():
-              if os.environ["MODE"] == "test":
-                  jobs.append(dict(video=v, comp=comp, name=f"{v}-test", start=0, end=89, scale="0.25"))
-              else:
-                  n = 20
-                  size = -(-total // n)
-                  for i in range(n):
-                      if i * size < total:
-                          jobs.append(dict(video=v, comp=comp, name=f"{v}-chunk-{i:02d}",
-                                           start=i * size, end=min(total, (i + 1) * size) - 1, scale="1"))
-          print("matrix=" + json.dumps(jobs))
+          import json
+          VIDEOS={"c24v1":("CartoonC24V1",1554),"c24v2":("CartoonC24V2",1427),"c24v3":("CartoonC24V3",1476)}
+          jobs=[]
+          for v,(comp,total) in VIDEOS.items():
+              n=14; size=-(-total//n)
+              for i in range(n):
+                  if i*size<total:
+                      jobs.append(dict(video=v,comp=comp,name=f"{v}-chunk-{i:02d}",start=i*size,end=min(total,(i+1)*size)-1))
+          print("matrix="+json.dumps(jobs))
           PY
-  render:
-    needs: prepare
+  cartoon-render:
+    needs: cartoon-prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        job: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+        job: ${{ fromJSON(needs.cartoon-prepare.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -59,75 +40,128 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: cartoon3d/package-lock.json
-      - name: Deps sistema Chrome headless
+      - name: Deps Chrome headless
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 \
-            libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 \
-            libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
-      - name: Cache Chrome Remotion
-        uses: actions/cache@v4
+          sudo apt-get install -y -qq libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 libpango-1.0-0
+      - uses: actions/cache@v4
         with:
           path: cartoon3d/node_modules/.remotion
           key: remotion-chrome-${{ hashFiles('cartoon3d/package-lock.json') }}
       - run: npm ci --no-audit --no-fund
         working-directory: cartoon3d
-      - name: Render ${{ matrix.job.comp }} frames ${{ matrix.job.start }}-${{ matrix.job.end }}
+      - name: Render chunk
         working-directory: cartoon3d
         env:
           REMOTION_GL: swangle
         run: |
           mkdir -p out
           t0=$(date +%s)
-          npx remotion render src/index.ts ${{ matrix.job.comp }} "out/${{ matrix.job.name }}.mp4" \
-            --frames=${{ matrix.job.start }}-${{ matrix.job.end }} \
-            --scale=${{ matrix.job.scale }} --gl=swangle --concurrency=2 \
-            --timeout=180000 --codec=h264
+          npx remotion render src/index.ts ${{ matrix.job.comp }} "out/${{ matrix.job.name }}.mp4" --frames=${{ matrix.job.start }}-${{ matrix.job.end }} --scale=1 --gl=swangle --concurrency=2 --timeout=180000 --codec=h264
           echo "seconds=$(( $(date +%s) - t0 ))" | tee "out/${{ matrix.job.name }}.timing.txt"
-          ls -la out
       - uses: actions/upload-artifact@v4
         with:
-          name: cartoon-${{ matrix.job.name }}
+          name: noche-${{ matrix.job.name }}
           path: cartoon3d/out
           if-no-files-found: error
           retention-days: 7
-  assemble:
-    needs: render
+  primo-render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [primo1, primo2, primo3, dias30]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deps PIL ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python3 -m pip install -q pillow
+      - name: Render primo clean
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          python3 primo24/render_primo.py primo24/configs/${{ matrix.video }}.json out/${{ matrix.video }}-clean.mp4
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee out/${{ matrix.video }}.timing.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of default=nw=1 out/${{ matrix.video }}-clean.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noche-${{ matrix.video }}-clean
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+  celstory-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        piece: [vesna, winton]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Clonar cel-story y deps
+        run: |
+          git clone --depth 1 https://github.com/haiderfarooq3/cel-story.git cel-story
+          cd cel-story && npm install --no-audit --no-fund && npx playwright install --with-deps chromium
+          sudo apt-get install -y -qq ffmpeg
+      - name: Export cel-story clean
+        run: |
+          mkdir -p out
+          t0=$(date +%s)
+          node cel-story/bin/cel-story.mjs check pieces/${{ matrix.piece }} || true
+          node cel-story/bin/cel-story.mjs export pieces/${{ matrix.piece }} out/${{ matrix.piece }}-clean.mp4 --workers 3
+          echo "seconds=$(( $(date +%s) - t0 ))" | tee out/${{ matrix.piece }}.timing.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -show_entries format=duration -of default=nw=1 out/${{ matrix.piece }}-clean.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: noche-${{ matrix.piece }}-clean
+          path: out
+          if-no-files-found: error
+          retention-days: 7
+  assemble:
+    needs: [cartoon-render, primo-render, celstory-render]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
-          pattern: cartoon-c23v*-chunk-*
-          path: parts
-          merge-multiple: true
-      - name: Unir chunks con ffmpeg (concat sin recodificar)
+          pattern: noche-*
+          path: artifacts
+      - name: Assemble cartoon y recoger clean
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          ls parts
-          mkdir -p renders
-          for v in c23v1 c23v2 c23v3; do
-            for f in $(ls parts/${v}-chunk-*.mp4 | sort); do echo "file '$PWD/$f'"; done > list-${v}.txt
-            cat list-${v}.txt
-            ffmpeg -y -f concat -safe 0 -i list-${v}.txt -c copy renders/cartoon-${v}-clean.mp4
-            ffprobe -v error -show_entries format=duration,size \
-              -show_entries stream=width,height,r_frame_rate,codec_name,sample_aspect_ratio \
-              -of default=noprint_wrappers=1 renders/cartoon-${v}-clean.mp4
+          mkdir -p final
+          for v in c24v1 c24v2 c24v3; do
+            ls artifacts/noche-$v-chunk-*/$v-chunk-*.mp4 | sort > /tmp/$v.txt
+            wc -l /tmp/$v.txt
+            sed "s|^|file '$PWD/|;s|$|'|" /tmp/$v.txt > /tmp/$v-concat.txt
+            ffmpeg -y -v error -f concat -safe 0 -i /tmp/$v-concat.txt -c copy final/$v-clean.mp4
           done
-          ls -la renders
+          for v in primo1 primo2 primo3 dias30 vesna winton; do
+            cp artifacts/noche-$v-clean/$v-clean.mp4 final/ 2>/dev/null || echo "FALTA $v"
+          done
+          cp artifacts/noche-*/*.timing.txt final/ 2>/dev/null || true
+          ls -lh final
+          for f in final/*.mp4; do echo "== $f"; ffprobe -v error -show_entries stream=width,height,avg_frame_rate,sample_aspect_ratio -show_entries format=duration -of default=nw=1 "$f"; done
       - uses: actions/upload-artifact@v4
         with:
-          name: cartoon-c23-clean
-          path: renders
+          name: noche-2026-12-24-clean
+          path: final
           if-no-files-found: error
-          retention-days: 14
-      - name: Commit mp4 a rama renders-c23-20261223
+          retention-days: 7
+      - name: Commit mp4 a rama renders-noche-20261224
         run: |
-          git config user.name "town-render-bot"
-          git config user.email "bot@town-render.local"
-          git checkout --orphan renders-c23-20261223
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git checkout --orphan renders-noche-20261224
           git rm -rf --cached . >/dev/null 2>&1 || true
-          git add renders/cartoon-c23v1-clean.mp4 renders/cartoon-c23v2-clean.mp4 renders/cartoon-c23v3-clean.mp4
-          git commit -m "Cartoon 23 dic 2026 clean renders (sin voz/subs)"
-          git push -f origin renders-c23-20261223
+          git add -f final
+          git commit -m "Renders clean noche 24 dic 2026"
+          git push -f origin renders-noche-20261224
