@@ -13,7 +13,7 @@
     "expr": "laugh",
     "pose": "laugh"
    },
-   "dur": 3.509,
+   "dur": 3.617,
    "zoom": 0.055,
    "pan": -28
   },
@@ -30,7 +30,7 @@
     "pose": "laugh"
    },
    "prop": "coin",
-   "dur": 3.509,
+   "dur": 3.355,
    "zoom": 0.055,
    "pan": 28
   },
@@ -47,7 +47,7 @@
     "pose": "point"
    },
    "prop": "stopwatch",
-   "dur": 3.158,
+   "dur": 3.068,
    "zoom": 0.055,
    "pan": -28
   },
@@ -64,7 +64,7 @@
     "pose": "laugh"
    },
    "prop": "stopwatch",
-   "dur": 3.158,
+   "dur": 3.046,
    "zoom": 0.055,
    "pan": 28
   },
@@ -81,7 +81,7 @@
     "pose": "laugh"
    },
    "prop": "feather",
-   "dur": 4.211,
+   "dur": 3.072,
    "zoom": 0.055,
    "pan": -28
   },
@@ -98,7 +98,7 @@
     "pose": "laugh"
    },
    "prop": "stopwatch",
-   "dur": 2.456,
+   "dur": 2.936,
    "zoom": 0.055,
    "pan": 28
   },
@@ -115,7 +115,7 @@
     "pose": "point"
    },
    "prop": "feather",
-   "dur": 3.509,
+   "dur": 2.681,
    "zoom": 0.055,
    "pan": -28
   },
@@ -131,7 +131,7 @@
     "expr": "laugh",
     "pose": "laugh"
    },
-   "dur": 3.509,
+   "dur": 2.912,
    "zoom": 0.055,
    "pan": 28
   },
@@ -147,7 +147,7 @@
     "expr": "laugh",
     "pose": "point"
    },
-   "dur": 2.456,
+   "dur": 2.357,
    "zoom": 0.055,
    "pan": -28
   },
@@ -164,7 +164,7 @@
     "pose": "stand"
    },
    "prop": "brain",
-   "dur": 6.667,
+   "dur": 6.238,
    "zoom": 0.055,
    "pan": 28
   },
@@ -181,7 +181,7 @@
     "pose": "laugh"
    },
    "prop": "feather",
-   "dur": 5.965,
+   "dur": 4.783,
    "zoom": 0.055,
    "pan": -28
   },
@@ -198,7 +198,7 @@
     "pose": "roll"
    },
    "prop": "coin",
-   "dur": 5.965,
+   "dur": 5.919,
    "zoom": 0.055,
    "pan": 28
   }

@@ -11,7 +11,7 @@
    "expr": "pain",
    "prop": "dumbbell",
    "pct": 0,
-   "dur": 5.263,
+   "dur": 4.477,
    "zoom": 0.055,
    "pan": -28
   },
@@ -25,7 +25,7 @@
    "expr": "shock",
    "prop": "scale",
    "pct": 0,
-   "dur": 5.263,
+   "dur": 5.05,
    "zoom": 0.055,
    "pan": 28
   },
@@ -39,7 +39,7 @@
    "expr": "nervous",
    "prop": "phone",
    "pct": 0,
-   "dur": 3.158,
+   "dur": 3.232,
    "zoom": 0.055,
    "pan": -28
   },
@@ -53,7 +53,7 @@
    "expr": "pain",
    "pct": 0,
    "cy": 820,
-   "dur": 3.86,
+   "dur": 3.694,
    "zoom": 0.055,
    "pan": 28
   },
@@ -67,7 +67,7 @@
    "expr": "shock",
    "prop": "dumbbell",
    "pct": 0,
-   "dur": 4.211,
+   "dur": 3.85,
    "zoom": 0.055,
    "pan": -28
   },
@@ -81,7 +81,7 @@
    "expr": "sad",
    "prop": "fridge_open",
    "pct": 0,
-   "dur": 3.509,
+   "dur": 3.828,
    "zoom": 0.055,
    "pan": 28
   },
@@ -95,7 +95,7 @@
    "expr": "laugh",
    "prop": "egg",
    "pct": 0,
-   "dur": 4.561,
+   "dur": 3.937,
    "zoom": 0.055,
    "pan": -28
   },
@@ -110,7 +110,7 @@
    "prop": "clothes",
    "mother": true,
    "pct": 0,
-   "dur": 4.211,
+   "dur": 3.864,
    "zoom": 0.055,
    "pan": 28
   },
@@ -124,7 +124,7 @@
    "expr": "pain",
    "prop": "clothes",
    "pct": 1,
-   "dur": 3.86,
+   "dur": 3.958,
    "zoom": 0.055,
    "pan": -28
   },
@@ -138,7 +138,7 @@
    "expr": "laugh",
    "prop": "dumbbell",
    "pct": 3,
-   "dur": 3.509,
+   "dur": 3.457,
    "zoom": 0.055,
    "pan": 28
   },
@@ -152,7 +152,7 @@
    "expr": "nervous",
    "prop": "pocket",
    "pct": 3,
-   "dur": 3.509,
+   "dur": 3.967,
    "zoom": 0.055,
    "pan": -28
   },
@@ -169,7 +169,7 @@
    "cx": 540,
    "cy": 560,
    "scale": 0.82,
-   "dur": 6.667,
+   "dur": 5.196,
    "zoom": 0.055,
    "pan": 28
   }

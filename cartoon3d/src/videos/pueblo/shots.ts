@@ -1040,7 +1040,7 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
     ],
   },
   c24v1: {
-    shots: C24V1, totalFrames: 1820,
+    shots: C24V1, totalFrames: 1554,
     lines: [
       "Si en el mercado gritas «¡oferta!», todo el mundo corre hacia ti.",
       "Lo aprendí cuando mi primo gritó por unas naranjas baratas.",
@@ -1058,7 +1058,7 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
     ],
   },
   c24v2: {
-    shots: C24V2, totalFrames: 1820,
+    shots: C24V2, totalFrames: 1427,
     lines: [
       "En mi casa, si pisas la baldosa floja, toda la casa rebota.",
       "El sofá saltó, la mesa saltó y el gato salió volando.",
@@ -1076,7 +1076,7 @@ export const VIDEOS: Record<string, { shots: Shot[]; lines: string[]; totalFrame
     ],
   },
   c24v3: {
-    shots: C24V3, totalFrames: 1820,
+    shots: C24V3, totalFrames: 1476,
     lines: [
       "En mi cole, cuando suena el timbre, las mochilas corren solas.",
       "Salen de las clases en fila y bajan las escaleras botando.",

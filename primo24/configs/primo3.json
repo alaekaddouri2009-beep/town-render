@@ -16,7 +16,7 @@
     "scarf": true
    },
    "prop": "coat",
-   "dur": 3.86,
+   "dur": 2.515,
    "zoom": 0.055,
    "pan": -28
   },
@@ -33,7 +33,7 @@
     "pose": "laugh",
     "scarf": true
    },
-   "dur": 4.211,
+   "dur": 3.385,
    "zoom": 0.055,
    "pan": 28
   },
@@ -51,7 +51,7 @@
     "scarf": true
    },
    "prop": "thermo",
-   "dur": 3.158,
+   "dur": 3.48,
    "zoom": 0.055,
    "pan": -28
   },
@@ -70,7 +70,7 @@
     "scarf": true
    },
    "prop": "thermo",
-   "dur": 2.456,
+   "dur": 3.091,
    "zoom": 0.055,
    "pan": 28
   },
@@ -88,7 +88,7 @@
     "pose": "laugh"
    },
    "prop": "thermo",
-   "dur": 3.158,
+   "dur": 3.339,
    "zoom": 0.055,
    "pan": -28
   },
@@ -106,7 +106,7 @@
     "pose": "laugh"
    },
    "prop": "needles",
-   "dur": 2.105,
+   "dur": 3.341,
    "zoom": 0.055,
    "pan": 28
   },
@@ -124,7 +124,7 @@
     "pose": "laugh",
     "scarf": true
    },
-   "dur": 2.456,
+   "dur": 3.831,
    "zoom": 0.055,
    "pan": -28
   },
@@ -142,7 +142,7 @@
     "expr": "laugh",
     "pose": "laugh"
    },
-   "dur": 4.211,
+   "dur": 3.016,
    "zoom": 0.055,
    "pan": 28
   },
@@ -160,7 +160,7 @@
     "pose": "stand"
    },
    "prop": "muscle",
-   "dur": 4.561,
+   "dur": 4.206,
    "zoom": 0.055,
    "pan": -28
   },
@@ -177,7 +177,7 @@
     "pose": "laugh"
    },
    "prop": "coat",
-   "dur": 5.263,
+   "dur": 4.906,
    "zoom": 0.055,
    "pan": 28
   },
@@ -195,7 +195,7 @@
     "pose": "laugh"
    },
    "prop": "coat",
-   "dur": 5.263,
+   "dur": 4.671,
    "zoom": 0.055,
    "pan": -28
   },
@@ -212,7 +212,7 @@
     "expr": "pain",
     "pose": "shiver"
    },
-   "dur": 9.123,
+   "dur": 8.318,
    "zoom": 0.055,
    "pan": 28
   }

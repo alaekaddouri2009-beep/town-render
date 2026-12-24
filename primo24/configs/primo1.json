@@ -14,7 +14,7 @@
     "pose": "laugh"
    },
    "prop": "needles",
-   "dur": 4.912,
+   "dur": 3.813,
    "zoom": 0.055,
    "pan": -28
   },
@@ -31,7 +31,7 @@
     "pose": "laugh"
    },
    "prop": "phone",
-   "dur": 4.912,
+   "dur": 3.201,
    "zoom": 0.055,
    "pan": 28
   },
@@ -48,7 +48,7 @@
     "pose": "point"
    },
    "prop": "phone",
-   "dur": 3.158,
+   "dur": 2.652,
    "zoom": 0.055,
    "pan": -28
   },
@@ -64,7 +64,7 @@
     "expr": "laugh",
     "pose": "laugh"
    },
-   "dur": 3.509,
+   "dur": 3.16,
    "zoom": 0.055,
    "pan": 28
   },
@@ -81,7 +81,7 @@
     "pose": "laugh"
    },
    "prop": "needles",
-   "dur": 3.158,
+   "dur": 3.015,
    "zoom": 0.055,
    "pan": -28
   },
@@ -98,7 +98,7 @@
     "pose": "stand"
    },
    "prop": "phone",
-   "dur": 3.509,
+   "dur": 3.414,
    "zoom": 0.055,
    "pan": 28
   },
@@ -114,7 +114,7 @@
     "expr": "laugh",
     "pose": "laugh"
    },
-   "dur": 3.86,
+   "dur": 3.041,
    "zoom": 0.055,
    "pan": -28
   },
@@ -131,7 +131,7 @@
     "pose": "phone"
    },
    "prop": "phone",
-   "dur": 2.807,
+   "dur": 3.009,
    "zoom": 0.055,
    "pan": 28
   },
@@ -148,7 +148,7 @@
     "pose": "laugh"
    },
    "prop": "needles",
-   "dur": 3.509,
+   "dur": 2.955,
    "zoom": 0.055,
    "pan": -28
   },
@@ -165,7 +165,7 @@
     "pose": "laugh"
    },
    "prop": "needles",
-   "dur": 3.509,
+   "dur": 3.845,
    "zoom": 0.055,
    "pan": 28
   },
@@ -182,7 +182,7 @@
     "pose": "stand"
    },
    "prop": "muscle",
-   "dur": 6.667,
+   "dur": 6.291,
    "zoom": 0.055,
    "pan": -28
   },
@@ -199,7 +199,7 @@
     "pose": "fall"
    },
    "prop": "needles",
-   "dur": 6.316,
+   "dur": 5.764,
    "zoom": 0.055,
    "pan": 28
   }
