@@ -29,7 +29,7 @@ jobs:
       - name: Compilar C++
         run: |
           g++ -O3 -march=native -std=c++17 -fopenmp -Wall \
-            -o render labs-cpp/cartoon-parque-cpp/src/*.cpp -lm
+            -o render labs-cpp/cartoon-parque-cpp/src/*.cpp labs-cpp/cartoon-parque-cpp/src/scenes/*.cpp -lm
           ls -lh render
 
       - name: Renderizar 14 escenas (540x960, 24 fps)
