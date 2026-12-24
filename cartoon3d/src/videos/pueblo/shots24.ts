@@ -822,3 +822,4 @@ export const C24V6:Shot[]=[
 {set:"plaza",light:"golden",cam:[0,3.1,9.4],look:[0,1.4,-5.2],build:(u,t)=>({places:[...laughCrowd("plaza",t,11,-3.4),...laughCrowd("plaza",t+6,9,-6.8,-1)],fx:[banco(X("plaza",-3.8),0.42,-5.4,0.95),banco(X("plaza",3.8),0.42,-5.4,0.95)]})},
 {set:"plaza",light:"day",cam:[0,2.5,6.8],look:[0,1.55,-3.9],build:(u,t)=>({places:[P(C.lucia,X("plaza",-0.9),bob(t,0.08,7),-2.4,{expr:u>0.65?"shock":"laugh",scaleK:1.34,wave:Math.sin(t*10)*0.9}),P(C.mara,X("plaza",1.5),bob(t+1,0.08,7),-3,{expr:"grin",facing:-1,scaleK:1.24}),...laughCrowd("plaza",t+11,7,-6.2)],fx:[banco(X("plaza",-3.7),0.42,-4.8,0.95)]})},
 ];
+// c24v6 retry
