@@ -1,0 +1,58 @@
+name: labs-cpp
+
+# Render C++ de labs-cpp/cartoon-parque-cpp (fuentes del commit 3933026c).
+# Compila con g++, renderiza las 14 escenas a PPM y codifica el MP4 clean.
+
+on:
+  push:
+    paths:
+      - ".github/workflows/labs-cpp.yml"
+      - "labs-cpp/**"
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 3933026c7c0ed960f3d0eccfbe6db6abf45ad964
+
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          g++ --version | head -1
+          ffmpeg -version | head -1
+
+      - name: Compilar C++
+        run: |
+          g++ -O3 -march=native -std=c++17 -fopenmp -Wall \
+            -o render labs-cpp/cartoon-parque-cpp/src/*.cpp -lm
+          ls -lh render
+
+      - name: Renderizar 14 escenas (540x960, 24 fps)
+        run: |
+          mkdir -p frames out
+          time ./render frames 0.5 0
+          ls frames | wc -l
+          ls frames | head -3
+          ls frames | tail -3
+
+      - name: Codificar MP4 clean
+        run: |
+          ffmpeg -y -v error -framerate 24 -i frames/f_%05d.ppm \
+            -c:v libx264 -pix_fmt yuv420p -crf 18 -preset medium \
+            -movflags +faststart out/labs-cpp-clean.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -show_entries stream=width,height,r_frame_rate,nb_frames \
+            -of default=noprint_wrappers=1 out/labs-cpp-clean.mp4
+          ls -lh out/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: labs-cpp-clean
+          path: out/labs-cpp-clean.mp4
+          if-no-files-found: error
+          retention-days: 14
