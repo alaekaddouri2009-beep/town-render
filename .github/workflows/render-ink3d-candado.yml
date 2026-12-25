@@ -14,6 +14,12 @@ jobs:
         with: {repository: Cryburn/ink3d-shorts, ref: 4ea43a82fe7e2695a53d8415e971cd9c60d0dba9}
       - uses: actions/setup-node@v4
         with: {node-version: 20}
+      - name: Install ffmpeg (antes del render, fail-fast)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
       - name: Install (sin scripts de terceros)
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Reviewer candado
@@ -22,8 +28,20 @@ jobs:
         run: |
           mkdir -p out
           time npx remotion render CandadoLam out/candado.mp4 --gl=swangle --concurrency=4
+          ls -lh out/
+      - name: ffprobe
+        if: always()
+        run: |
+          ls -lh out/ || true
           ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -show_entries format=duration,size -of default=noprint_wrappers=1 out/candado.mp4
       - name: Mini 2-3MB
+        if: always()
         run: ffmpeg -y -i out/candado.mp4 -vf scale=540:960 -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k out/candado-mini.mp4 && ls -lh out/
-      - uses: actions/upload-artifact@v4
-        with: {name: ink3d-candado, path: out/, retention-days: 7}
+      - name: Upload artefacto (siempre, aunque falle un paso posterior)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ink3d-candado
+          path: out/
+          retention-days: 7
+          if-no-files-found: warn
