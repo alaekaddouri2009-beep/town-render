@@ -1,0 +1,86 @@
+name: render-ink3d-ascensor
+on:
+  push:
+    paths: ['.github/workflows/render-ink3d-ascensor.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: self}
+      - uses: actions/checkout@v4
+        with: {repository: Cryburn/ink3d-shorts, ref: 4ea43a82fe7e2695a53d8415e971cd9c60d0dba9, path: ink3d}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffmpeg -version | head -n 1
+      - name: Overlay escena ascensor
+        run: |
+          mkdir -p ink3d/src/canal/ascensor
+          cp self/ink3d-ascensor/Ascensor.tsx ink3d/src/canal/ascensor/
+          cp self/ink3d-ascensor/tiempos.json ink3d/src/canal/ascensor/
+          cp self/ink3d-ascensor/words.json ink3d/src/canal/ascensor/
+          cp self/ink3d-ascensor/Root.tsx ink3d/src/Root.tsx
+          ls -lh ink3d/src/canal/ascensor/
+      - name: Install (sin scripts de terceros)
+        working-directory: ink3d
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Typecheck + reviewer
+        working-directory: ink3d
+        run: |
+          npx tsc --noEmit
+          node revisar.mjs ascensor || true
+      - name: Render chunk
+        working-directory: ink3d
+        run: |
+          mkdir -p out
+          START=$(( ${{ matrix.chunk }} * 136 ))
+          END=$(( START + 135 ))
+          if [ $END -gt 1625 ]; then END=1625; fi
+          echo "frames $START-$END"
+          time npx remotion render Ascensor out/chunk-${{ matrix.chunk }}.mp4 --gl=swangle --concurrency=4 --frames=$START-$END
+          ls -lh out/
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ascensor-chunk-${{ matrix.chunk }}
+          path: ink3d/out/
+          retention-days: 7
+          if-no-files-found: warn
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: ascensor-chunk-*, merge-multiple: true, path: chunks}
+      - name: Concat + ffprobe + mini
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          ls -lh chunks/
+          for i in $(seq 0 11); do echo "file 'chunks/chunk-$i.mp4'"; done > lista.txt
+          cat lista.txt
+          ffmpeg -y -f concat -safe 0 -i lista.txt -c copy ascensor-clean.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -show_entries format=duration,size -of default=noprint_wrappers=1 ascensor-clean.mp4
+          ffmpeg -y -i ascensor-clean.mp4 -vf scale=540:960 -c:v libx264 -crf 28 -preset veryfast -an ascensor-clean-mini.mp4
+          ls -lh *.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ink3d-ascensor-clean
+          path: |
+            ascensor-clean.mp4
+            ascensor-clean-mini.mp4
+          retention-days: 7
+          if-no-files-found: warn
