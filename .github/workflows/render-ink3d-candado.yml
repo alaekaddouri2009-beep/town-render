@@ -1,0 +1,29 @@
+name: render-ink3d-candado
+on:
+  push:
+    paths: ['.github/workflows/render-ink3d-candado.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {repository: Cryburn/ink3d-shorts, ref: 4ea43a82fe7e2695a53d8415e971cd9c60d0dba9}
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - name: Install (sin scripts de terceros)
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Reviewer candado
+        run: node revisar.mjs candadolam || true
+      - name: Render CandadoLam
+        run: |
+          mkdir -p out
+          time npx remotion render CandadoLam out/candado.mp4 --gl=swangle --concurrency=4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration -show_entries format=duration,size -of default=noprint_wrappers=1 out/candado.mp4
+      - name: Mini 2-3MB
+        run: ffmpeg -y -i out/candado.mp4 -vf scale=540:960 -c:v libx264 -crf 28 -preset veryfast -c:a aac -b:a 96k out/candado-mini.mp4 && ls -lh out/
+      - uses: actions/upload-artifact@v4
+        with: {name: ink3d-candado, path: out/, retention-days: 7}
