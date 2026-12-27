@@ -1,0 +1,1580 @@
+{
+ "cast": {
+  "nino": "milo",
+  "abuela": "grandma",
+  "hermano": "ben",
+  "alcalde": "mayor",
+  "rico": "theo",
+  "vecina": "rosa"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, la balanza de la plaza no pesa kilos. ¡Pesa mentiras!",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Si dices la verdad, tu platillo sube como una pluma.",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Pero si mientes... ¡bajas hasta el suelo de golpe!",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Los ricos viven en las casas de oro y nunca se pesan.",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Los pobres nos pesamos cada mañana delante de todo el pueblo.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Mi abuela guarda una pluma en el bolsillo, pa' acordarse de decir la verdad.",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Todos se ríen de ella. Siempre.",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Yo soy el más pequeño de mi clase, y también se ríen de mí.",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Una mañana, el alcalde se subió a la balanza pa' presumir.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "«¡Yo nunca miento!», gritó delante de la multitud.",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "¡PLUM! Su platillo cayó tan rápido que se le voló el sombrero.",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "alcalde",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "El rico puso todas sus monedas en el otro platillo.",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "«Con oro, todo se equilibra», dijo riéndose.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Pero la balanza bajó más, porque eso también era mentira.",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "La plaza entera empezó a inclinarse como un barco.",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Las casas de oro resbalaban y el mercado se caía a pedazos.",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Mi abuela sacó su pluma y me la puso en la mano.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "«Di una verdad pequeña», me dijo. «Las pequeñas pesan menos.»",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Me subí temblando y grité: «¡Tengo miedo!»",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Y mi platillo subió... ¡hasta tocar las banderines!",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "El alcalde tuvo que decir su verdad delante de todos.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "«¡Me comí el pastel del pueblo yo solo!»",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "La balanza se equilibró y la plaza dejó de inclinarse.",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "El rico se quedó sin monedas, pero con la casa en su sitio.",
+   "set": "pueblo_balanza",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Desde ese día, nadie se ríe de la pluma de mi abuela.",
+   "set": "pueblo_balanza",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Porque en este pueblo, la balanza no pesa kilos. ¡Pesa mentiras!",
+   "set": "pueblo_balanza",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Y la verdad más pequeña es la que nos salva.",
+   "set": "pueblo_balanza",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "abuela": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "abuela",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "abuela"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  }
+ ]
+}

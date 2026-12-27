@@ -83,3 +83,20 @@ bounce/clips/ab-nuevo/bake.json
 !bounce/clips/ab-mode.json
 
 **/__pycache__/
+
+# Cuentos Blox inputs (plan, script, story, mode); renders/segs out
+!bounce/clips/blox-mode.json
+!bounce/clips/blox1-balanza/
+!bounce/clips/blox1-balanza/**
+bounce/clips/blox1-balanza/segs/
+bounce/clips/blox1-balanza/frames/
+bounce/clips/blox1-balanza/audio/
+bounce/clips/blox1-balanza/timings.json
+!bounce/clips/blox2-campana/
+!bounce/clips/blox2-campana/**
+bounce/clips/blox2-campana/segs/
+bounce/clips/blox2-campana/frames/
+bounce/clips/blox2-campana/audio/
+bounce/clips/blox2-campana/timings.json
+bounce/clips/blox1-balanza/__pycache__/
+bounce/clips/blox2-campana/__pycache__/

@@ -1,0 +1,1580 @@
+{
+ "cast": {
+  "nino": "milo",
+  "abuela": "grandma",
+  "hermano": "ben",
+  "alcalde": "mayor",
+  "rico": "theo",
+  "vecina": "rosa"
+ },
+ "beats": [
+  {
+   "text": "En este pueblo, la campana de la torre solo suena si dices la verdad.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Si mientes, suena sola... ¡a las tres de la mañana!",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Y si suena tres veces seguidas, todo el pueblo se duerme de pie.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Los ricos duermen en casas de oro con tapones en los oídos.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Los pobres dormimos junto a la torre, y oímos cada campanada.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Mi hermano pequeño colecciona tapones en un bote, pa' cuando suene.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Todos se ríen de él. Siempre.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Una noche, el rico más rico hizo una fiesta en la plaza.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Y gritó: «¡Mi casa es la más grande del pueblo!»",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "¡DON! La campana sonó sola y nos despertó a todos.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "rico",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "El alcalde corrió en pijama gritando: «¡Yo no fui!»",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "¡DON! Segunda campanada. La gente se dormía de pie en la calle.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "rico",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Solo faltaba una campanada pa' que todo el pueblo cayera dormido.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Mi hermano miró su bote de tapones y sonrió.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "«Si nadie oye la tercera, nadie se duerme», dijo.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Repartió tapones a todo el pueblo, uno por uno.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Hasta el alcalde se puso los suyos, todavía en pijama.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Entonces el rico gritó otra mentira, más grande que la primera.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "¡DON! La tercera campanada sonó... y nadie la oyó.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "alcalde",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Bueno, casi nadie. El rico no tenía tapones.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Se durmió de pie, en medio de la plaza, abrazado a su pastel.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "alcalde",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "A la mañana siguiente, tuvo que decir la verdad pa' despertarse.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "«¡Mi casa no es la más grande! ¡Es la de mi abuela!»",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "La campana sonó suave, como riéndose, y el rico despertó.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Desde ese día, nadie se ríe del bote de mi hermano.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Porque en este pueblo, la campana solo suena si dices la verdad.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Y el más pequeño es el que nos deja dormir.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  }
+ ]
+}
