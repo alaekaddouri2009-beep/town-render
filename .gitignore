@@ -70,3 +70,33 @@ bounce/clips/episodio01r/overlay.ass
 bounce/clips/episodio01r/audio/vo_raw.wav
 bounce/clips/episodio01r/audio/mix.wav
 bounce/clips/episodio01r/audio/final_audio.wav
+
+# A/B 5s inputs (plan, timings, story); frames/outputs stay out
+!bounce/clips/ab-viejo/
+!bounce/clips/ab-viejo/**
+bounce/clips/ab-viejo/frames/
+bounce/clips/ab-viejo/bake.json
+!bounce/clips/ab-nuevo/
+!bounce/clips/ab-nuevo/**
+bounce/clips/ab-nuevo/frames/
+bounce/clips/ab-nuevo/bake.json
+!bounce/clips/ab-mode.json
+
+**/__pycache__/
+
+# Cuentos Blox inputs (plan, script, story, mode); renders/segs out
+!bounce/clips/blox-mode.json
+!bounce/clips/blox1-balanza/
+!bounce/clips/blox1-balanza/**
+bounce/clips/blox1-balanza/segs/
+bounce/clips/blox1-balanza/frames/
+bounce/clips/blox1-balanza/audio/
+bounce/clips/blox1-balanza/timings.json
+!bounce/clips/blox2-campana/
+!bounce/clips/blox2-campana/**
+bounce/clips/blox2-campana/segs/
+bounce/clips/blox2-campana/frames/
+bounce/clips/blox2-campana/audio/
+bounce/clips/blox2-campana/timings.json
+bounce/clips/blox1-balanza/__pycache__/
+bounce/clips/blox2-campana/__pycache__/

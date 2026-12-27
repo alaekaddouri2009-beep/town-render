@@ -16,6 +16,9 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+if os.path.exists(os.path.join(ROOT, "bounce", "clips", "blox-mode.json")):
+    print("blox: overlay omitido, subs palabra amarillos de story_render")
+    raise SystemExit(0)
 W, H = 540, 960
 
 

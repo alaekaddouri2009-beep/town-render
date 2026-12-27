@@ -36,6 +36,13 @@ ap.add_argument("--grade", default="vivid", help="colour grade preset from grade
 ap.add_argument("--music-db", default="18", help="music bed level under the voice, dB")
 ap.add_argument("--speed", type=float, default=None, help="final playback speedup multiplier (default: settings.json video_speed or 1.2)")
 args = ap.parse_args()
+BLOX = os.path.exists(os.path.join(B, "clips", "blox-mode.json"))
+if BLOX:
+    args.speed = 1.0
+    args.music_db = "20"
+    # voz Blox original con eco generada en CI (piper+whisper), timings palabra
+    subprocess.run([sys.executable, "-m", "pip", "install", "-q", "numpy", "piper-tts", "faster-whisper"], check=True)
+    subprocess.run([sys.executable, os.path.join(HERE, "blox_voice.py"), os.path.abspath(args.clip)], check=True)
 clip = os.path.abspath(args.clip)
 
 spec = importlib.util.spec_from_file_location("story", os.path.join(clip, "story.py"))
@@ -110,7 +117,7 @@ if os.path.exists(cp):                         # show the spoken language
     c = json.load(open(cp, encoding="utf8"))
     words, times = c["words"], c["times"]
 caps = []
-if os.path.exists(os.path.join(clip, "no_word_captions")):
+if not BLOX and os.path.exists(os.path.join(clip, "no_word_captions")):
     words = []  # phrase captions come from overlay_post instead
 for k, w in enumerate(words):
     t0 = times[k][0]

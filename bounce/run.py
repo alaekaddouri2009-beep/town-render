@@ -63,6 +63,8 @@ def main():
     ap.add_argument("--quality", default=None, help="preview | final (renderer default: auto by resolution)")
     ap.add_argument("--look", default=None, help="look preset override: day | night | interior")
     args = ap.parse_args()
+    if os.path.exists(os.path.join(HERE, "clips", "blox-mode.json")):
+        args.res = "1080x1920"  # Cuentos Blox: nativo, nunca escalar
 
     sc = load_scene(args.scene)
     out = args.out or os.path.join(HERE, "out", sc.name)

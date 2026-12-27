@@ -881,7 +881,8 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
-                           world_az=sh.get("world_az", False))
+                           world_az=sh.get("world_az", False), dolly=sh.get("dolly"), orbit=sh.get("orbit"),
+                           orbit_drift=sh.get("orbit_drift"), drift=sh.get("drift"), roll=sh.get("roll", 0.0))
                 if not others or not _blocked(S, t, others):
                     break
                 S.cuts.pop()
@@ -889,7 +890,13 @@ def build_beat(plan, i):
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
+                           follow=sh.get("follow", False), world_az=sh.get("world_az", False),
+                           dolly=sh.get("dolly"), orbit=sh.get("orbit"), orbit_drift=sh.get("orbit_drift"),
+                           drift=sh.get("drift"), roll=sh.get("roll", 0.0))
+            if sh.get("handheld"):
+                C.handheld(c, t)
+            if "shake" in sh:
+                C.shake(c, at(sh["shake"]), at(sh["shake"]) + sh.get("shake_dur", 0.4))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
