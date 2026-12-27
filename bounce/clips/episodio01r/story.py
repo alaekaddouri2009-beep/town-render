@@ -1,5 +1,4 @@
-import os
-import sys
+import os,sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "tools"))
-import plan_story  # noqa: E402
+import plan_story
 FPS, SEGMENTS, frames_of, build = plan_story.load(os.path.dirname(os.path.abspath(__file__)))
