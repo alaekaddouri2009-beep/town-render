@@ -9,8 +9,8 @@
  },
  "beats": [
   {
-   "text": "En este pueblo, la balanza de la plaza no pesa kilos. ¡Pesa mentiras!",
-   "set": "pueblo_balanza",
+   "text": "En este pueblo, la campana de la torre solo suena si dices la verdad.",
+   "set": "pueblo_campana",
    "life": [
     6,
     3
@@ -21,7 +21,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -41,11 +41,11 @@
     {
      "who": "nino",
      "do": "face",
-     "face": "shock",
+     "face": "happy",
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
@@ -64,7 +64,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "alcalde"
      ],
      "size": "wide",
@@ -76,8 +76,8 @@
    ]
   },
   {
-   "text": "Si dices la verdad, tu platillo sube como una pluma.",
-   "set": "pueblo_balanza",
+   "text": "Si mientes, suena sola... ¡a las tres de la mañana!",
+   "set": "pueblo_campana",
    "life": [
     7,
     3
@@ -88,7 +88,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -101,54 +101,6 @@
     "vecina": [
      7.2,
      1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "rico"
-     ],
-     "size": "wide",
-     "height": "chest",
-     "az": -18,
-     "move": "push",
-     "amount": 0.22
-    }
-   ]
-  },
-  {
-   "text": "Pero si mientes... ¡bajas hasta el suelo de golpe!",
-   "set": "pueblo_balanza",
-   "life": [
-    3,
-    2
-   ],
-   "place": {
-    "nino": [
-     -2.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     2.2,
-     0.5,
      0
     ]
    },
@@ -160,7 +112,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -170,7 +122,55 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "Y si suena tres veces seguidas, todo el pueblo se duerme de pie.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
      ],
      "size": "medium",
      "height": "chest",
@@ -181,8 +181,8 @@
    ]
   },
   {
-   "text": "Los ricos viven en las casas de oro y nunca se pesan.",
-   "set": "pueblo_balanza",
+   "text": "Los ricos duermen en casas de oro con tapones en los oídos.",
+   "set": "pueblo_campana",
    "life": [
     4,
     2
@@ -193,7 +193,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -217,7 +217,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -227,7 +227,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "medium",
@@ -239,8 +239,8 @@
    ]
   },
   {
-   "text": "Los pobres nos pesamos cada mañana delante de todo el pueblo.",
-   "set": "pueblo_balanza",
+   "text": "Los pobres dormimos junto a la torre, y oímos cada campanada.",
+   "set": "pueblo_campana",
    "life": [
     6,
     3
@@ -251,7 +251,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -275,7 +275,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
@@ -294,7 +294,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "alcalde"
      ],
      "size": "wide",
@@ -306,8 +306,8 @@
    ]
   },
   {
-   "text": "Mi abuela guarda una pluma en el bolsillo, pa' acordarse de decir la verdad.",
-   "set": "pueblo_balanza",
+   "text": "Mi hermano pequeño colecciona tapones en un bote, pa' cuando suene.",
+   "set": "pueblo_campana",
    "life": [
     7,
     3
@@ -318,7 +318,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -342,7 +342,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -352,7 +352,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "wide",
@@ -364,8 +364,8 @@
    ]
   },
   {
-   "text": "Todos se ríen de ella. Siempre.",
-   "set": "pueblo_balanza",
+   "text": "Todos se ríen de él. Siempre.",
+   "set": "pueblo_campana",
    "life": [
     3,
     2
@@ -376,7 +376,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      2.2,
      0.5,
      0
@@ -390,7 +390,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -400,7 +400,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
+      "hermano"
      ],
      "size": "medium",
      "height": "chest",
@@ -411,8 +411,8 @@
    ]
   },
   {
-   "text": "Yo soy el más pequeño de mi clase, y también se ríen de mí.",
-   "set": "pueblo_balanza",
+   "text": "Una noche, el rico más rico hizo una fiesta en la plaza.",
+   "set": "pueblo_campana",
    "life": [
     4,
     2
@@ -423,7 +423,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -447,7 +447,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -457,7 +457,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "medium",
@@ -469,8 +469,8 @@
    ]
   },
   {
-   "text": "Una mañana, el alcalde se subió a la balanza pa' presumir.",
-   "set": "pueblo_balanza",
+   "text": "Y gritó: «¡Mi casa es la más grande del pueblo!»",
+   "set": "pueblo_campana",
    "life": [
     6,
     3
@@ -481,7 +481,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -505,13 +505,17 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
     {
      "who": "nino",
-     "do": "hop",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
      "at": "w3"
     }
    ],
@@ -520,7 +524,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "alcalde"
      ],
      "size": "wide",
@@ -532,8 +536,8 @@
    ]
   },
   {
-   "text": "«¡Yo nunca miento!», gritó delante de la multitud.",
-   "set": "pueblo_balanza",
+   "text": "¡DON! La campana sonó sola y nos despertó a todos.",
+   "set": "pueblo_campana",
    "life": [
     7,
     3
@@ -544,7 +548,247 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "rico",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "El alcalde corrió en pijama gritando: «¡Yo no fui!»",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "¡DON! Segunda campanada. La gente se dormía de pie en la calle.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "rico",
+     "do": "fall_back",
+     "at": "w1"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Solo faltaba una campanada pa' que todo el pueblo cayera dormido.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Mi hermano miró su bote de tapones y sonrió.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
      0,
      0.5,
      0
@@ -568,7 +812,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -578,7 +822,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "wide",
@@ -590,8 +834,8 @@
    ]
   },
   {
-   "text": "¡PLUM! Su platillo cayó tan rápido que se le voló el sombrero.",
-   "set": "pueblo_balanza",
+   "text": "«Si nadie oye la tercera, nadie se duerme», dijo.",
+   "set": "pueblo_campana",
    "life": [
     3,
     2
@@ -602,7 +846,237 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
+     2.2,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano"
+     ],
+     "size": "medium",
+     "height": "chest",
+     "az": 14,
+     "move": "push",
+     "amount": 0.25
+    }
+   ]
+  },
+  {
+   "text": "Repartió tapones a todo el pueblo, uno por uno.",
+   "set": "pueblo_campana",
+   "life": [
+    4,
+    2
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "medium",
+     "height": "high",
+     "az": 30,
+     "move": "orbit",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "text": "Hasta el alcalde se puso los suyos, todavía en pijama.",
+   "set": "pueblo_campana",
+   "life": [
+    6,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "alcalde": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "happy",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    },
+    {
+     "who": "nino",
+     "do": "point",
+     "xy": [
+      0,
+      -11
+     ],
+     "at": "w3"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "alcalde"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "move": "push",
+     "amount": 0.18
+    }
+   ]
+  },
+  {
+   "text": "Entonces el rico gritó otra mentira, más grande que la primera.",
+   "set": "pueblo_campana",
+   "life": [
+    7,
+    3
+   ],
+   "place": {
+    "nino": [
+     -4.2,
+     0.5,
+     0
+    ],
+    "hermano": [
+     0,
+     0.5,
+     0
+    ],
+    "rico": [
+     4.2,
+     0.5,
+     0
+    ],
+    "vecina": [
+     7.2,
+     1.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "nino",
+     "do": "face",
+     "face": "shock",
+     "at": "w2"
+    },
+    {
+     "who": "hermano",
+     "do": "nod",
+     "at": "w4"
+    }
+   ],
+   "shots": [
+    {
+     "at": "w0",
+     "on": [
+      "nino",
+      "hermano",
+      "rico"
+     ],
+     "size": "wide",
+     "height": "chest",
+     "az": -18,
+     "move": "push",
+     "amount": 0.22
+    }
+   ]
+  },
+  {
+   "text": "¡DON! La tercera campanada sonó... y nadie la oyó.",
+   "set": "pueblo_campana",
+   "life": [
+    3,
+    2
+   ],
+   "place": {
+    "nino": [
+     -2.2,
+     0.5,
+     0
+    ],
+    "hermano": [
      2.2,
      0.5,
      0
@@ -616,7 +1090,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
@@ -631,7 +1105,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
+      "hermano"
      ],
      "size": "medium",
      "height": "chest",
@@ -642,8 +1116,8 @@
    ]
   },
   {
-   "text": "El rico puso todas sus monedas en el otro platillo.",
-   "set": "pueblo_balanza",
+   "text": "Bueno, casi nadie. El rico no tenía tapones.",
+   "set": "pueblo_campana",
    "life": [
     4,
     2
@@ -654,7 +1128,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -678,7 +1152,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -688,7 +1162,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "medium",
@@ -700,8 +1174,8 @@
    ]
   },
   {
-   "text": "«Con oro, todo se equilibra», dijo riéndose.",
-   "set": "pueblo_balanza",
+   "text": "Se durmió de pie, en medio de la plaza, abrazado a su pastel.",
+   "set": "pueblo_campana",
    "life": [
     6,
     3
@@ -712,7 +1186,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -736,18 +1210,14 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
     {
-     "who": "nino",
-     "do": "point",
-     "xy": [
-      0,
-      -11
-     ],
-     "at": "w3"
+     "who": "alcalde",
+     "do": "fall_back",
+     "at": "w1"
     }
    ],
    "shots": [
@@ -755,7 +1225,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "alcalde"
      ],
      "size": "wide",
@@ -767,8 +1237,8 @@
    ]
   },
   {
-   "text": "Pero la balanza bajó más, porque eso también era mentira.",
-   "set": "pueblo_balanza",
+   "text": "A la mañana siguiente, tuvo que decir la verdad pa' despertarse.",
+   "set": "pueblo_campana",
    "life": [
     7,
     3
@@ -779,7 +1249,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -799,11 +1269,11 @@
     {
      "who": "nino",
      "do": "face",
-     "face": "shock",
+     "face": "happy",
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -813,7 +1283,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "wide",
@@ -825,8 +1295,8 @@
    ]
   },
   {
-   "text": "La plaza entera empezó a inclinarse como un barco.",
-   "set": "pueblo_balanza",
+   "text": "«¡Mi casa no es la más grande! ¡Es la de mi abuela!»",
+   "set": "pueblo_campana",
    "life": [
     3,
     2
@@ -837,7 +1307,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      2.2,
      0.5,
      0
@@ -847,11 +1317,11 @@
     {
      "who": "nino",
      "do": "face",
-     "face": "shock",
+     "face": "happy",
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -861,7 +1331,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
+      "hermano"
      ],
      "size": "medium",
      "height": "chest",
@@ -872,8 +1342,8 @@
    ]
   },
   {
-   "text": "Las casas de oro resbalaban y el mercado se caía a pedazos.",
-   "set": "pueblo_balanza",
+   "text": "La campana sonó suave, como riéndose, y el rico despertó.",
+   "set": "pueblo_campana",
    "life": [
     4,
     2
@@ -884,7 +1354,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -908,180 +1378,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "rico"
-     ],
-     "size": "medium",
-     "height": "high",
-     "az": 30,
-     "move": "orbit",
-     "amount": 0.1
-    }
-   ]
-  },
-  {
-   "text": "Mi abuela sacó su pluma y me la puso en la mano.",
-   "set": "pueblo_balanza",
-   "life": [
-    6,
-    3
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "alcalde": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    },
-    {
-     "who": "nino",
-     "do": "point",
-     "xy": [
-      0,
-      -11
-     ],
-     "at": "w3"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "alcalde"
-     ],
-     "size": "wide",
-     "height": "chest",
-     "az": 0,
-     "move": "push",
-     "amount": 0.18
-    }
-   ]
-  },
-  {
-   "text": "«Di una verdad pequeña», me dijo. «Las pequeñas pesan menos.»",
-   "set": "pueblo_balanza",
-   "life": [
-    7,
-    3
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "rico": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "rico"
-     ],
-     "size": "wide",
-     "height": "chest",
-     "az": -18,
-     "move": "push",
-     "amount": 0.22
-    }
-   ]
-  },
-  {
-   "text": "Me subí temblando y grité: «¡Tengo miedo!»",
-   "set": "pueblo_balanza",
-   "life": [
-    3,
-    2
-   ],
-   "place": {
-    "nino": [
-     -2.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     2.2,
-     0.5,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
@@ -1096,69 +1393,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
-     ],
-     "size": "medium",
-     "height": "chest",
-     "az": 14,
-     "move": "push",
-     "amount": 0.25
-    }
-   ]
-  },
-  {
-   "text": "Y mi platillo subió... ¡hasta tocar las banderines!",
-   "set": "pueblo_balanza",
-   "life": [
-    4,
-    2
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "rico": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    },
-    {
-     "who": "nino",
-     "do": "hop",
-     "at": "w3"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "medium",
@@ -1170,8 +1405,8 @@
    ]
   },
   {
-   "text": "El alcalde tuvo que decir su verdad delante de todos.",
-   "set": "pueblo_balanza",
+   "text": "Desde ese día, nadie se ríe del bote de mi hermano.",
+   "set": "pueblo_campana",
    "life": [
     6,
     3
@@ -1182,7 +1417,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -1206,7 +1441,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     },
@@ -1225,7 +1460,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "alcalde"
      ],
      "size": "wide",
@@ -1237,8 +1472,8 @@
    ]
   },
   {
-   "text": "«¡Me comí el pastel del pueblo yo solo!»",
-   "set": "pueblo_balanza",
+   "text": "Porque en este pueblo, la campana solo suena si dices la verdad.",
+   "set": "pueblo_campana",
    "life": [
     7,
     3
@@ -1249,7 +1484,7 @@
      0.5,
      0
     ],
-    "abuela": [
+    "hermano": [
      0,
      0.5,
      0
@@ -1273,7 +1508,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -1283,7 +1518,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela",
+      "hermano",
       "rico"
      ],
      "size": "wide",
@@ -1295,8 +1530,8 @@
    ]
   },
   {
-   "text": "La balanza se equilibró y la plaza dejó de inclinarse.",
-   "set": "pueblo_balanza",
+   "text": "Y el más pequeño es el que nos deja dormir.",
+   "set": "pueblo_campana",
    "life": [
     3,
     2
@@ -1307,242 +1542,7 @@
      0.5,
      0
     ],
-    "abuela": [
-     2.2,
-     0.5,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "shock",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    },
-    {
-     "who": "nino",
-     "do": "hop",
-     "at": "w3"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela"
-     ],
-     "size": "medium",
-     "height": "chest",
-     "az": 14,
-     "move": "push",
-     "amount": 0.25
-    }
-   ]
-  },
-  {
-   "text": "El rico se quedó sin monedas, pero con la casa en su sitio.",
-   "set": "pueblo_balanza",
-   "life": [
-    4,
-    2
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "rico": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "rico"
-     ],
-     "size": "medium",
-     "height": "high",
-     "az": 30,
-     "move": "orbit",
-     "amount": 0.1
-    }
-   ]
-  },
-  {
-   "text": "Desde ese día, nadie se ríe de la pluma de mi abuela.",
-   "set": "pueblo_balanza",
-   "life": [
-    6,
-    3
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "alcalde": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "happy",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    },
-    {
-     "who": "nino",
-     "do": "point",
-     "xy": [
-      0,
-      -11
-     ],
-     "at": "w3"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "alcalde"
-     ],
-     "size": "wide",
-     "height": "chest",
-     "az": 0,
-     "move": "push",
-     "amount": 0.18
-    }
-   ]
-  },
-  {
-   "text": "Porque en este pueblo, la balanza no pesa kilos. ¡Pesa mentiras!",
-   "set": "pueblo_balanza",
-   "life": [
-    7,
-    3
-   ],
-   "place": {
-    "nino": [
-     -4.2,
-     0.5,
-     0
-    ],
-    "abuela": [
-     0,
-     0.5,
-     0
-    ],
-    "rico": [
-     4.2,
-     0.5,
-     0
-    ],
-    "vecina": [
-     7.2,
-     1.6,
-     0
-    ]
-   },
-   "do": [
-    {
-     "who": "nino",
-     "do": "face",
-     "face": "shock",
-     "at": "w2"
-    },
-    {
-     "who": "abuela",
-     "do": "nod",
-     "at": "w4"
-    }
-   ],
-   "shots": [
-    {
-     "at": "w0",
-     "on": [
-      "nino",
-      "abuela",
-      "rico"
-     ],
-     "size": "wide",
-     "height": "chest",
-     "az": -18,
-     "move": "push",
-     "amount": 0.22
-    }
-   ]
-  },
-  {
-   "text": "Y la verdad más pequeña es la que nos salva.",
-   "set": "pueblo_balanza",
-   "life": [
-    3,
-    2
-   ],
-   "place": {
-    "nino": [
-     -2.2,
-     0.5,
-     0
-    ],
-    "abuela": [
+    "hermano": [
      2.2,
      0.5,
      0
@@ -1556,7 +1556,7 @@
      "at": "w2"
     },
     {
-     "who": "abuela",
+     "who": "hermano",
      "do": "nod",
      "at": "w4"
     }
@@ -1566,7 +1566,7 @@
      "at": "w0",
      "on": [
       "nino",
-      "abuela"
+      "hermano"
      ],
      "size": "medium",
      "height": "chest",

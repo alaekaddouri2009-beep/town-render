@@ -87,8 +87,13 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     src = sorted(glob.glob(os.path.join(clip, "segs", str(i), "frames", "*.png")))
     if len(src) != f1 - f0:
         print("segment %d has %d frames, expected %d" % (i, len(src), f1 - f0))
-    for k, s in enumerate(src[: f1 - f0]):
-        pairs.append((s, os.path.join(fdir, "%04d.png" % (f0 + k + 1))))
+    # sin huecos: rellenar/recortar cada segmento a su duración exacta y
+    # renumerar secuencial (un hueco corta el encode %04d en ese punto)
+    seg_src = src[: f1 - f0]
+    while seg_src and len(seg_src) < f1 - f0:
+        seg_src.append(seg_src[-1])
+    for s in seg_src:
+        pairs.append((s, os.path.join(fdir, "%04d.png" % (len(pairs) + 1))))
     bake = json.load(open(os.path.join(clip, "segs", str(i), "bake.json")))
     base = f0 / FPS
     fx, bed = foley.segment(bake, base, set_name, prev_set)
