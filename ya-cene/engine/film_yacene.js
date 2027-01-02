@@ -414,7 +414,7 @@ const camSettings=(i,q,target)=>{
 function poseAction(D,i,q,ts){
   const a=D.actors;
   const bob=.025*Math.sin(ts*2.8);
-  for(const n of Object.keys(a))a[n].root.position.y=a[n].baseY??0;
+  for(const n of Object.keys(a))if(a[n].root)a[n].root.position.y=a[n].baseY??0;
   if(i===0){a.vendor.root.position.y=0;pose(a.vendor,{lean:-.22*cl(q*1.4),headX:-.15});D.props.fallingStone.position.y=10.4-5.6*cl(q*1.2);D.props.fallingStone.rotation.z=.12*q;}
   if(i===1){a.vendor.root.rotation.z=.08*Math.sin(q*PI);D.props.waistCord.visible=true;}
   if(i===2){a.neighbors.forEach((n,j)=>{pose(n,{lean:.12,reach:.65,step:q+j*.12});n.root.rotation.y=Math.PI+.15*Math.sin(q*PI+j);});}
