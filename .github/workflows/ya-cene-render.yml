@@ -72,6 +72,10 @@ jobs:
           base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           mkdir -p out
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          node setup.mjs
+          printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
+          ffmpeg -version | head -1; ffprobe -version | head -1
           START=$(date +%s)
           node render.mjs video out/chunk_$(printf '%02d' ${{ matrix.chunk.i }}).mp4 1 ${{ matrix.chunk.start }} ${{ matrix.chunk.end }}
           END=$(date +%s); echo "CHUNK_SECONDS=$((END-START)) FRAMES=${{ matrix.chunk.frames }}"
@@ -106,6 +110,10 @@ jobs:
           base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           mkdir -p out/stills
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          node setup.mjs
+          printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
+          ffmpeg -version | head -1
           time node render.mjs still out/stills 0.5 7.2 14.5 29.5 38.5 55 74.5 82.5
           ls -lh out/stills
       - uses: actions/upload-artifact@v4
@@ -133,6 +141,7 @@ jobs:
       - name: Assemble and publish release assets
         run: |
           set -eux
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           find dl -type f | sort
           mkdir -p release
           if [ "$MODE" = "full" ]; then
