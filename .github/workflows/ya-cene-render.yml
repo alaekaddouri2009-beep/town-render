@@ -1,0 +1,151 @@
+name: YaCene render
+on:
+  push:
+    paths:
+      - '.github/workflows/ya-cene-render.yml'
+      - 'ya-cene/**'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ya-cene-render
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      matrix: ${{ steps.mode.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ya-cene
+      - id: mode
+        run: |
+          MODE=$(tr -d ' \n\r' < ya-cene/MODE.txt)
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(cat ya-cene/chunks-$MODE.json)" >> "$GITHUB_OUTPUT"
+          echo "MODE=$MODE"
+      - name: Prepare engine and bake shapes
+        working-directory: ya-cene/engine
+        run: |
+          cp vendor/three.core.js vendor/three.module.js
+          base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
+          printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
+          mkdir -p bake out
+          node --version; ffmpeg -version | head -1; which google-chrome chromium chromium-browser || true
+          time node bake.mjs
+          ls bake | wc -l; du -sh bake
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ya-cene-bake
+          path: ya-cene/engine/bake
+          retention-days: 3
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        chunk: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ya-cene
+      - uses: actions/download-artifact@v4
+        with:
+          name: ya-cene-bake
+          path: ya-cene/engine/bake
+      - name: Render chunk ${{ matrix.chunk.i }} seg ${{ matrix.chunk.seg }} ${{ matrix.chunk.start }}-${{ matrix.chunk.end }}
+        working-directory: ya-cene/engine
+        env:
+          FPS: '30'
+          S: '1'
+          Q: '1.2'
+          M: './film_yacene.js'
+          GPU: '1'
+        run: |
+          cp vendor/three.core.js vendor/three.module.js
+          base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
+          printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
+          mkdir -p out
+          START=$(date +%s)
+          node render.mjs video out/chunk_$(printf '%02d' ${{ matrix.chunk.i }}).mp4 1 ${{ matrix.chunk.start }} ${{ matrix.chunk.end }}
+          END=$(date +%s); echo "CHUNK_SECONDS=$((END-START)) FRAMES=${{ matrix.chunk.frames }}"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 out/chunk_$(printf '%02d' ${{ matrix.chunk.i }}).mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ya-cene-chunk-${{ matrix.chunk.i }}
+          path: ya-cene/engine/out/chunk_*.mp4
+          retention-days: 3
+  stills:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'probe'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ya-cene
+      - uses: actions/download-artifact@v4
+        with:
+          name: ya-cene-bake
+          path: ya-cene/engine/bake
+      - name: Key stills
+        working-directory: ya-cene/engine
+        env:
+          S: '1'
+          Q: '1.2'
+          M: './film_yacene.js'
+          GPU: '1'
+        run: |
+          cp vendor/three.core.js vendor/three.module.js
+          base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
+          printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
+          mkdir -p out/stills
+          time node render.mjs still out/stills 0.5 7.2 14.5 29.5 38.5 55 74.5 82.5
+          ls -lh out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ya-cene-stills
+          path: ya-cene/engine/out/stills
+          retention-days: 3
+  assemble:
+    needs: [prepare, render, stills]
+    if: always() && needs.render.result == 'success' && (needs.stills.result == 'success' || needs.stills.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MODE: ${{ needs.prepare.outputs.mode }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ya-cene
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ya-cene-*
+          path: dl
+          merge-multiple: true
+      - name: Assemble and publish release assets
+        run: |
+          set -eux
+          find dl -type f | sort
+          mkdir -p release
+          if [ "$MODE" = "full" ]; then
+            ls dl/chunk_*.mp4 | sort > list.txt
+            test "$(wc -l < list.txt)" = "40"
+            sed "s/^/file '/;s/$/'/" list.txt > concat.txt
+            ffmpeg -hide_banner -y -v error -f concat -safe 0 -i concat.txt -an -c:v libx264 -preset fast -crf 17 -pix_fmt yuv420p -r 30 -movflags +faststart release/ya-cene-picture.mp4
+            ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=noprint_wrappers=1 release/ya-cene-picture.mp4
+          else
+            cp dl/chunk_*.mp4 release/ 2>/dev/null || true
+            cp dl/*.jpg release/ 2>/dev/null || true
+          fi
+          ls -lh release
+          TAG="ya-cene-$MODE-${{ github.run_id }}"
+          gh release create "$TAG" release/* --title "YaCene $MODE ${{ github.run_id }}" --notes "YaCene render $MODE run ${{ github.run_id }}" --target "${{ github.sha }}"
+          echo "RELEASE_TAG=$TAG"
