@@ -30,7 +30,9 @@ jobs:
       - name: Prepare engine and bake shapes
         working-directory: ya-cene/engine
         run: |
-          cp vendor/three.core.js vendor/three.module.js
+          npm i --no-save --no-audit --no-fund three@0.188.0
+          cp node_modules/three/build/three.core.js node_modules/three/build/three.module.js vendor/
+          grep -c WebGLRenderer vendor/three.module.js
           base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           mkdir -p bake out
@@ -68,12 +70,14 @@ jobs:
           M: './film_yacene.js'
           GPU: '1'
         run: |
-          cp vendor/three.core.js vendor/three.module.js
           base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           mkdir -p out
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           node setup.mjs
+          npm i --no-save --no-audit --no-fund three@0.188.0
+          cp node_modules/three/build/three.core.js node_modules/three/build/three.module.js vendor/
+          grep -c WebGLRenderer vendor/three.module.js
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           ffmpeg -version | head -1; ffprobe -version | head -1
           START=$(date +%s)
@@ -106,12 +110,14 @@ jobs:
           M: './film_yacene.js'
           GPU: '1'
         run: |
-          cp vendor/three.core.js vendor/three.module.js
           base64 -d InterDisplay-Black.otf.b64 > InterDisplay-Black.otf
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           mkdir -p out/stills
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           node setup.mjs
+          npm i --no-save --no-audit --no-fund three@0.188.0
+          cp node_modules/three/build/three.core.js node_modules/three/build/three.module.js vendor/
+          grep -c WebGLRenderer vendor/three.module.js
           printf '{"soft":true,"lite":true,"card":"SwiftShader"}' > mode.json
           ffmpeg -version | head -1
           time node render.mjs still out/stills 0.5 7.2 14.5 29.5 38.5 55 74.5 82.5
